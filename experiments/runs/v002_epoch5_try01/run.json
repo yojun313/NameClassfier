@@ -1,0 +1,12 @@
+{
+  "run_id": "v002_epoch5_try01",
+  "experiment": "v002_epoch5",
+  "dataset": "names-v001",
+  "created_at": "2026-10-08T05:58:00.896709+00:00",
+  "status": "superseded",
+  "provenance": "captured_before_training",
+  "input_manifest_sha256": "12cf8737a5acbbd6aa5708026dd812a0bfa1c2c733e4e828fd0a7392f5b51e70",
+  "evaluations": [],
+  "superseded_by": "v002_balanced_try01",
+  "note": "epoch만 늘리는 예시는 폐기하고 v1 오류 분석에 기반한 balanced 실험으로 교체. 모델 학습 없음."
+}

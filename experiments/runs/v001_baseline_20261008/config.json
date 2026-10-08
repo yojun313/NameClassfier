@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "experiment": "v001_baseline",
+  "description": "첫 전체 학습 설정. 원본 라벨, soft BCE, 3 epoch, 2 GPU DDP.",
+  "dataset": "names-v001",
+  "gpus": "0,1",
+  "nproc_per_node": 2,
+  "training": {
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "revision": "main",
+    "max_length": 64,
+    "batch_size": 64,
+    "eval_batch_size": 64,
+    "gradient_accumulation": 1,
+    "epochs": 3,
+    "learning_rate": 0.0002,
+    "lora_rank": 16,
+    "precision": "auto",
+    "gradient_checkpointing": false,
+    "workers": 2,
+    "seed": 42
+  }
+}

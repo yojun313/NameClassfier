@@ -1,0 +1,20 @@
+{
+  "source/src/common.py": "173021dd573f4ae7facece238771a4392373e06ce1b813d24d6cac2850e33de8",
+  "source/src/evaluate.py": "294551f01953cda1e477b2ca5a644f115d3447ed1bb67782563205983e06994a",
+  "source/src/export_annotation_template.py": "0b9562490458d72b885c198ab362434eb247e0ac1c3bc16a7fc2cd62831bf494",
+  "source/src/predict.py": "2423e070332fa0252ea2df3fef720368df3bd5ffd7e68d8ff3765428c8726b4f",
+  "source/src/prepare_data.py": "f124da316ab7d8b2497184b6445d585840e4723a1f452bbb3e8a9ca5fba84cd3",
+  "source/src/train_classifier.py": "43b0c1b04660072c830a34bf168186861bcbc8de5371bf7c509c9df186e4f849",
+  "source/tools/analyze_finetuning_results.py": "7b1787413f645d3c09881af828ead77a179e17c599dc343d1feeb07b87bad289",
+  "source/tools/build_finetuning_presentation.py": "9f4ff2f10c88fc44202cd0e4fa62064e079dc0379f1b63d8164cf4f6e65854c3",
+  "source/tools/experiments.py": "ca853d5f508afaf6dc98f1eb49a62cd6b32be1cf4eac9dac8fed052ac7d97c7f",
+  "source/tools/migrate_baseline_run.py": "db0f2ec62a072cf66ebb2111fbc2743ee877ed7dbaaadb09227bd1d9e825cd65",
+  "source/tools/render_experiment_report.py": "556f0b88a3ece3169b1fb027b93680ce54de2834cc77e83cecf16529f69f89e1",
+  "source/pyproject.toml": "09a750146f173645351ded341a9addd0f5b26953a118b4334522b60fb284c76f",
+  "source/uv.lock": "e821e85dbb2dba266c8f0026a98b9c4f41174af0f010d0e7d02f50e7e477ccce",
+  "source/.python-version": "49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93",
+  "config.json": "6d3742cbdaef5b8c4eafc31fffeb769791d14e76c02d975aa93dd8f884d51e9c",
+  "dataset.json": "4ea7a301c05d61f90d8f632f0c7eccadeda293590bd4a151f8d19cd076edc346",
+  "dataset_manifest.json": "5eb45e33ddd9fb5f51718ebfe71c1844fdc1bb721372c908328a9324422bcfb7",
+  "environment.json": "6ff98dd3ce450550888c376d056b570cd679cabdd971991504436cc1b99693eb"
+}

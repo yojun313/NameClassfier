@@ -1,0 +1,27 @@
+{
+  "train": {
+    "train_runtime": 3229.6254,
+    "train_samples_per_second": 777.203,
+    "train_steps_per_second": 6.072,
+    "total_flos": 9.634081741891174e+16,
+    "train_loss": 0.21078825386612468,
+    "epoch": 5.0
+  },
+  "validation": {
+    "eval_loss": 0.030861154198646545,
+    "eval_mae": 0.012188097642626142,
+    "eval_rmse": 0.05429487614192213,
+    "eval_soft_bce": 0.030860209960469762,
+    "eval_low_count": 59055,
+    "eval_low_mae": 0.008797226376004103,
+    "eval_middle_count": 1140,
+    "eval_middle_mae": 0.12012571750758255,
+    "eval_high_count": 2556,
+    "eval_high_mae": 0.042391155547287375,
+    "eval_macro_mae": 0.05710469981029134,
+    "eval_runtime": 24.4929,
+    "eval_samples_per_second": 2562.003,
+    "eval_steps_per_second": 20.047,
+    "epoch": 5.0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "test-001",
+  "split": "test",
+  "started_at": "2026-10-08T07:27:05.660292+00:00",
+  "status": "completed",
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--project",
+    "/home/yojun/NameClassfier",
+    "python",
+    "/home/yojun/NameClassfier/experiments/runs/v002_balanced_try01/source/src/evaluate.py",
+    "--model-dir",
+    "/home/yojun/NameClassfier/experiments/runs/v002_balanced_try01/model/final",
+    "--test-file",
+    "/home/yojun/NameClassfier/data/versions/names-v001/test.jsonl",
+    "--output-dir",
+    "/home/yojun/NameClassfier/experiments/runs/v002_balanced_try01/evaluation/test-001",
+    "--batch-size",
+    "64",
+    "--save-predictions"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-10-08T07:27:58.232205+00:00"
+}

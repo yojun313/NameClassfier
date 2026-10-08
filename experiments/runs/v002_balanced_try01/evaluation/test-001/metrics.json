@@ -1,0 +1,22 @@
+{
+  "metrics": {
+    "test_loss": 0.030936749652028084,
+    "test_model_preparation_time": 0.01,
+    "test_mae": 0.01197460106637052,
+    "test_rmse": 0.053215271896195064,
+    "test_soft_bce": 0.03093676100462247,
+    "test_low_count": 59014,
+    "test_low_mae": 0.008565565529965246,
+    "test_middle_count": 1204,
+    "test_middle_mae": 0.11897250629467594,
+    "test_high_count": 2533,
+    "test_high_mae": 0.04053968012303896,
+    "test_macro_mae": 0.05602591731589338,
+    "test_runtime": 41.2475,
+    "test_samples_per_second": 1521.328,
+    "test_steps_per_second": 23.783
+  },
+  "rows": 62751,
+  "test_sha256": "8637f065fa9db760d097de4c437b75441140e1fa3ecda3c551ea04cc23e45151",
+  "score_calibrated": false
+}

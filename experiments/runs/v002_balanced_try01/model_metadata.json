@@ -1,0 +1,79 @@
+{
+  "task": "korean_linguistic_name_pattern",
+  "base_model": "Qwen/Qwen3-0.6B-Base",
+  "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "max_length": 64,
+  "score_calibrated": false,
+  "precision": "bf16",
+  "world_size": 2,
+  "arguments": {
+    "train_file": "/home/yojun/NameClassfier/data/versions/names-v001/train.jsonl",
+    "validation_file": "/home/yojun/NameClassfier/data/versions/names-v001/validation.jsonl",
+    "output_dir": "/home/yojun/NameClassfier/experiments/runs/v002_balanced_try01/model",
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "max_length": 64,
+    "batch_size": 64,
+    "eval_batch_size": 64,
+    "gradient_accumulation": 1,
+    "epochs": 5.0,
+    "learning_rate": 0.0001,
+    "lora_rank": 16,
+    "precision": "bf16",
+    "gradient_checkpointing": false,
+    "workers": 2,
+    "seed": 42,
+    "resume_from_checkpoint": null,
+    "low_loss_weight": 1.0,
+    "middle_loss_weight": 20.0,
+    "high_loss_weight": 3.0,
+    "mse_coefficient": 1.0,
+    "selection_metric": "macro_mae",
+    "early_stopping_patience": 2
+  },
+  "train_sha256": "cd53aa57d0751e0f216e51b359bec8bd8c22cb13a7636a429ee0d635ab76eece",
+  "validation_sha256": "19f0990c32477d9d1ca34ebd665340868c4d032cbc3fbd3233bee1a40940a393",
+  "train_metrics": {
+    "train_runtime": 3229.6254,
+    "train_samples_per_second": 777.203,
+    "train_steps_per_second": 6.072,
+    "total_flos": 9.634081741891174e+16,
+    "train_loss": 0.21078825386612468,
+    "epoch": 5.0
+  },
+  "validation_metrics": {
+    "eval_loss": 0.030861154198646545,
+    "eval_mae": 0.012188097642626142,
+    "eval_rmse": 0.05429487614192213,
+    "eval_soft_bce": 0.030860209960469762,
+    "eval_low_count": 59055,
+    "eval_low_mae": 0.008797226376004103,
+    "eval_middle_count": 1140,
+    "eval_middle_mae": 0.12012571750758255,
+    "eval_high_count": 2556,
+    "eval_high_mae": 0.042391155547287375,
+    "eval_macro_mae": 0.05710469981029134,
+    "eval_runtime": 24.4929,
+    "eval_samples_per_second": 2562.003,
+    "eval_steps_per_second": 20.047,
+    "epoch": 5.0
+  },
+  "training_objective": {
+    "loss": "weighted_soft_bce_plus_mse",
+    "weights": {
+      "low": 1.0,
+      "middle": 20.0,
+      "high": 3.0
+    },
+    "mse_coefficient": 1.0,
+    "weight_normalizer": 1.4306325508201947,
+    "train_bin_counts": {
+      "low": 472616,
+      "middle": 9258,
+      "high": 20141
+    },
+    "selection_metric": "macro_mae",
+    "evaluation_loss": "unweighted_soft_bce"
+  },
+  "peak_vram_gib_rank0": 4.124487400054932
+}
