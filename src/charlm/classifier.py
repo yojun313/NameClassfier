@@ -8,6 +8,7 @@ Classes: 0 non-Korean, 1 Korean, 2 Western given name + Korean surname.
   3. Calibration      multinomial logistic regression on 2 whole-name ratios + 7 per-word features,
                       fitted on validation -> P(0), P(1), P(2).
 """
+
 import numpy as np
 import pandas as pd
 from scipy.special import logsumexp
@@ -57,7 +58,11 @@ class WholeNameLMs:
         norms = list(norms)
         out = np.zeros((len(norms), 3))
         for y in (0, 1, 2):
-            parts = [self.prior[k] + self.lms[k].logprob(norms, n) for k in self.lms if k[0] == y]
+            parts = [
+                self.prior[k] + self.lms[k].logprob(norms, n)
+                for k in self.lms
+                if k[0] == y
+            ]
             out[:, y] = logsumexp(np.vstack(parts), axis=0)
         return out
 
@@ -83,7 +88,7 @@ class PerWordScores:
         r = self.korean.logprob(flat, n) - self.foreign.logprob(flat, n)
         out, i = [], 0
         for ws in split:
-            out.append(r[i:i + len(ws)])
+            out.append(r[i : i + len(ws)])
             i += len(ws)
         return out
 
@@ -93,9 +98,18 @@ class PerWordScores:
         split = [s.split() or [""] for s in norms]
         who = np.repeat(np.arange(len(split)), [len(t) for t in split])
         flat = [w for ws in split for w in ws]
-        s = pd.Series(self.korean.logprob(flat, n) - self.foreign.logprob(flat, n)).groupby(who)
-        return np.c_[s.max().values, s.min().values, s.mean().values, s.first().values, s.last().values,
-                     s.apply(lambda v: (v > 0).sum()).values, s.size().values.astype(float)]
+        s = pd.Series(
+            self.korean.logprob(flat, n) - self.foreign.logprob(flat, n)
+        ).groupby(who)
+        return np.c_[
+            s.max().values,
+            s.min().values,
+            s.mean().values,
+            s.first().values,
+            s.last().values,
+            s.apply(lambda v: (v > 0).sum()).values,
+            s.size().values.astype(float),
+        ]
 
 
 def feature_matrix(ll, word_feats=None):
@@ -118,14 +132,18 @@ class NamePatternClassifier:
 
     def _features(self, norms):
         ll = self.whole.loglik(norms, self.n)
-        return feature_matrix(ll, self.words.features(norms, self.words_n) if self.words else None)
+        return feature_matrix(
+            ll, self.words.features(norms, self.words_n) if self.words else None
+        )
 
     def fit(self, train, validation):
         """train / validation: DataFrames with columns norm, y, sub (see scripts/run_experiment.py:load)."""
         self.whole.fit(train)
         if self.words:
             self.words.fit(train)
-        self.calibrator = make_calibrator().fit(self._features(validation.norm.values), validation.y.values)
+        self.calibrator = make_calibrator().fit(
+            self._features(validation.norm.values), validation.y.values
+        )
         return self
 
     def predict_proba(self, names, normalized=False):

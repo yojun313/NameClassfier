@@ -25,7 +25,8 @@ def main():
         [Path(args.evaluation_dir).resolve()]
         if args.evaluation_dir
         else sorted(
-            p.parent for p in (ROOT / "results/qwen3_lora/evaluation").glob("*/metrics.json")
+            p.parent
+            for p in (ROOT / "results/qwen3_lora/evaluation").glob("*/metrics.json")
         )
     )
     for folder in folders:

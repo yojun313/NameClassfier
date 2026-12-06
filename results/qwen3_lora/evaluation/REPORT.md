@@ -6,6 +6,7 @@ This document summarizes the four evaluations in this folder (`internal-test-inc
 - Model: Qwen3-0.6B-Base + LoRA (rank 16) + 3-class head
 - Data: `korean-name-patterns` (after the 2026-12-04 revisions)
 - Threshold: 0.5 for all binary decisions
+- Code and data: https://github.com/yojun313/NameClassfier
 
 ## 1. Summary
 

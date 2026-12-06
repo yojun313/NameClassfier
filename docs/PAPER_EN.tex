@@ -27,9 +27,11 @@
 
 \begin{abstract}
 This paper addresses the problem of determining whether a name written in Roman letters follows Korean naming and romanization patterns. Since romanizations where a Korean surname is combined with a Western given name (David Kim) can be considered a Korean name or not depending on the purpose of use, the task was defined as a three-class classification by treating this as a separate class. A dataset of 4,788,667 entries was constructed, by adding synthetic names, romanization augmentation of Korean names, and rule-based labels to approximately 370,000 names of real people, and a shared test set of 30,000 entries was separated, whose names and name groups do not overlap with the training data. On this dataset, a classifier applying LoRA to Qwen3-0.6B, a generative classifier based on a character n-gram language model, and a linear SVM with character n-gram features plus style-profile scores were trained and evaluated using the same procedure. The macro F1 scores on the shared test set were 0.9959, 0.9896, and 0.9955, respectively. The difference in the number of errors between the pretrained language model and the linear SVM was 13 cases, and the character n-gram language model recorded a value 0.63 percentage points lower with 16 seconds of training on a CPU. For all three methods, 77--82\% of errors occurred in the Western given name + Korean surname class, and the specific names where errors were concentrated differed by method. Because 79\% of the test set consists of synthetic names and labels were assigned according to the same rules as the training data, the reported figures cannot be interpreted as performance in real-world usage.
+\par\smallskip\noindent Code and data are available at\\
+\url{https://github.com/yojun313/NameClassfier}
 \end{abstract}
 
-\noindent\textbf{Keywords:} name classification, romanization, character n-gram, LoRA, linear SVM
+\smallskip\noindent\textbf{Keywords:} name classification, romanization, character n-gram, LoRA, linear SVM
 
 \section{Introduction}\label{sec:1}
 
