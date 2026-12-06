@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "experiment": "qwen3-lora",
+  "task": "kr3",
+  "description": "3-class Korean name-pattern classification (0 non-Korean, 1 Korean, 2 Western given name + Korean surname); binary-base relabeled plus class-2 augmentation; checkpoint selected by validation macro F1.",
+  "dataset": "korean-name-patterns",
+  "gpus": "0,1",
+  "nproc_per_node": 2,
+  "training": {
+    "model": "Qwen/Qwen3-0.6B-Base",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "max_length": 64,
+    "batch_size": 64,
+    "eval_batch_size": 64,
+    "gradient_accumulation": 1,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "lora_rank": 16,
+    "precision": "bf16",
+    "gradient_checkpointing": false,
+    "workers": 2,
+    "seed": 42,
+    "class_weights": "1,1,1",
+    "selection_metric": "macro_f1",
+    "early_stopping_patience": 2
+  }
+}

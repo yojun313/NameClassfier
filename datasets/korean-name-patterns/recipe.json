@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "version": "korean-name-patterns",
+  "task": "korean_name_pattern_3class",
+  "base_version": "binary-base",
+  "label_policy": "datasets/label_policy",
+  "seed": 42,
+  "ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "augmentation": {
+    "rows": 200000,
+    "given_min_count": 50,
+    "styles": {
+      "given_surname": 0.6,
+      "surname_given": 0.12,
+      "given_SURNAME": 0.05,
+      "given_korean_surname": 0.12,
+      "korean_given_surname": 0.04,
+      "given_initial_surname": 0.07
+    }
+  },
+  "description": "3-class labels on top of binary-base: 0 non-Korean, 1 Korean, 2 Western given name + Korean surname"
+}

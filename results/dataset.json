@@ -1,0 +1,24 @@
+{
+  "id": "korean-name-patterns",
+  "registered_at": "2026-12-03T18:20:06.265611+00:00",
+  "source_sha256": "39763ce71cea61c91737dade1549716ef886a19dd9047c0a7c888a296053d13e",
+  "manifest_path": "datasets/korean-name-patterns/manifest.json",
+  "manifest_sha256": "951d1cf6a6df40346d9a0cdaa59d83b2c56721051497d20ca09dbb95c91d0935",
+  "splits": {
+    "train": {
+      "path": "datasets/korean-name-patterns/train.jsonl",
+      "sha256": "02469ec9fb0dc2c9ac6a969dd4fcb83792666df8a33e607f1cacc156a532bbbd",
+      "rows": 3883091
+    },
+    "validation": {
+      "path": "datasets/korean-name-patterns/validation.jsonl",
+      "sha256": "88b2dabc039882310276cc0d7a61364f351cc7b508e7e1130110fcb678781a7a",
+      "rows": 484344
+    },
+    "test": {
+      "path": "datasets/korean-name-patterns/test.jsonl",
+      "sha256": "83cf4cb6f0941ac22494cb962988a93d002029e176b4fee81ca7f08698c03af3",
+      "rows": 421232
+    }
+  }
+}

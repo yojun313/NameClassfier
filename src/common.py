@@ -74,9 +74,10 @@ def read_labeled_records(
             raise ValueError(
                 f"Record {index}: '{score_field}' must be a finite number in [0, 1]"
             )
-        records.append(
-            {"text": text, "pattern_score": float(score), "group_id": group_key(text)}
-        )
+        group = row.get("group_id", group_key(text))
+        if not isinstance(group, str) or not group:
+            raise ValueError(f"Record {index}: group_id must be a nonempty string")
+        records.append({"text": text, "pattern_score": float(score), "group_id": group})
     if not records:
         raise ValueError(f"No labeled records in {path}")
     if stats is not None:

@@ -1,0 +1,1130 @@
+{
+  "anna": {
+    "western_count": 1110,
+    "korean_synthetic_count": 45,
+    "korean_real_count": 2,
+    "western_per_million": 1475.95,
+    "korean_per_million": 215.17,
+    "korean_syllable_split": true
+  },
+  "rosa": {
+    "western_count": 905,
+    "korean_synthetic_count": 15,
+    "korean_real_count": 0,
+    "western_per_million": 1203.36,
+    "korean_per_million": 71.72,
+    "korean_syllable_split": true
+  },
+  "kim": {
+    "western_count": 756,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 4,
+    "western_per_million": 1005.24,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "sara": {
+    "western_count": 755,
+    "korean_synthetic_count": 31,
+    "korean_real_count": 4,
+    "western_per_million": 1003.91,
+    "korean_per_million": 148.23,
+    "korean_syllable_split": true
+  },
+  "ian": {
+    "western_count": 565,
+    "korean_synthetic_count": 19,
+    "korean_real_count": 2,
+    "western_per_million": 751.27,
+    "korean_per_million": 90.85,
+    "korean_syllable_split": true
+  },
+  "lee": {
+    "western_count": 555,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 2,
+    "western_per_million": 737.97,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "dana": {
+    "western_count": 498,
+    "korean_synthetic_count": 35,
+    "korean_real_count": 1,
+    "western_per_million": 662.18,
+    "korean_per_million": 167.35,
+    "korean_syllable_split": true
+  },
+  "simon": {
+    "western_count": 360,
+    "korean_synthetic_count": 10,
+    "korean_real_count": 2,
+    "western_per_million": 478.69,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "don": {
+    "western_count": 342,
+    "korean_synthetic_count": 952,
+    "korean_real_count": 2,
+    "western_per_million": 454.75,
+    "korean_per_million": 4551.97,
+    "korean_syllable_split": true
+  },
+  "nina": {
+    "western_count": 297,
+    "korean_synthetic_count": 5,
+    "korean_real_count": 0,
+    "western_per_million": 394.92,
+    "korean_per_million": 23.91,
+    "korean_syllable_split": true
+  },
+  "noah": {
+    "western_count": 289,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 2,
+    "western_per_million": 384.28,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "dan": {
+    "western_count": 270,
+    "korean_synthetic_count": 1188,
+    "korean_real_count": 7,
+    "western_per_million": 359.01,
+    "korean_per_million": 5680.41,
+    "korean_syllable_split": true
+  },
+  "mia": {
+    "western_count": 181,
+    "korean_synthetic_count": 32,
+    "korean_real_count": 1,
+    "western_per_million": 240.67,
+    "korean_per_million": 153.01,
+    "korean_syllable_split": true
+  },
+  "de": {
+    "western_count": 160,
+    "korean_synthetic_count": 50,
+    "korean_real_count": 0,
+    "western_per_million": 212.75,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "maya": {
+    "western_count": 142,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 0,
+    "western_per_million": 188.81,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "chong": {
+    "western_count": 137,
+    "korean_synthetic_count": 141,
+    "korean_real_count": 15,
+    "western_per_million": 182.17,
+    "korean_per_million": 674.19,
+    "korean_syllable_split": true
+  },
+  "son": {
+    "western_count": 112,
+    "korean_synthetic_count": 155,
+    "korean_real_count": 6,
+    "western_per_million": 148.92,
+    "korean_per_million": 741.13,
+    "korean_syllable_split": true
+  },
+  "monika": {
+    "western_count": 101,
+    "korean_synthetic_count": 5,
+    "korean_real_count": 0,
+    "western_per_million": 134.3,
+    "korean_per_million": 23.91,
+    "korean_syllable_split": true
+  },
+  "tan": {
+    "western_count": 96,
+    "korean_synthetic_count": 52,
+    "korean_real_count": 1,
+    "western_per_million": 127.65,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "tai": {
+    "western_count": 87,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 3,
+    "western_per_million": 115.68,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "hanna": {
+    "western_count": 85,
+    "korean_synthetic_count": 61,
+    "korean_real_count": 5,
+    "western_per_million": 113.02,
+    "korean_per_million": 291.67,
+    "korean_syllable_split": true
+  },
+  "kyong": {
+    "western_count": 85,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 13,
+    "western_per_million": 113.02,
+    "korean_per_million": 432.68,
+    "korean_syllable_split": true
+  },
+  "phil": {
+    "western_count": 80,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 3,
+    "western_per_million": 106.37,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "hang": {
+    "western_count": 78,
+    "korean_synthetic_count": 377,
+    "korean_real_count": 10,
+    "western_per_million": 103.72,
+    "korean_per_million": 1802.62,
+    "korean_syllable_split": true
+  },
+  "ira": {
+    "western_count": 77,
+    "korean_synthetic_count": 7,
+    "korean_real_count": 1,
+    "western_per_million": 102.39,
+    "korean_per_million": 33.47,
+    "korean_syllable_split": true
+  },
+  "cheri": {
+    "western_count": 72,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 95.74,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "myong": {
+    "western_count": 72,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 12,
+    "western_per_million": 95.74,
+    "korean_per_million": 399.4,
+    "korean_syllable_split": true
+  },
+  "mina": {
+    "western_count": 70,
+    "korean_synthetic_count": 117,
+    "korean_real_count": 12,
+    "western_per_million": 93.08,
+    "korean_per_million": 559.43,
+    "korean_syllable_split": true
+  },
+  "soon": {
+    "western_count": 69,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 45,
+    "western_per_million": 91.75,
+    "korean_per_million": 1497.75,
+    "korean_syllable_split": true
+  },
+  "mimi": {
+    "western_count": 68,
+    "korean_synthetic_count": 27,
+    "korean_real_count": 4,
+    "western_per_million": 90.42,
+    "korean_per_million": 133.13,
+    "korean_syllable_split": true
+  },
+  "yuri": {
+    "western_count": 61,
+    "korean_synthetic_count": 72,
+    "korean_real_count": 12,
+    "western_per_million": 81.11,
+    "korean_per_million": 399.4,
+    "korean_syllable_split": true
+  },
+  "mari": {
+    "western_count": 56,
+    "korean_synthetic_count": 20,
+    "korean_real_count": 0,
+    "western_per_million": 74.46,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "susanna": {
+    "western_count": 52,
+    "korean_synthetic_count": 5,
+    "korean_real_count": 2,
+    "western_per_million": 69.14,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "dara": {
+    "western_count": 52,
+    "korean_synthetic_count": 8,
+    "korean_real_count": 0,
+    "western_per_million": 69.14,
+    "korean_per_million": 38.25,
+    "korean_syllable_split": true
+  },
+  "ma": {
+    "western_count": 50,
+    "korean_synthetic_count": 431,
+    "korean_real_count": 0,
+    "western_per_million": 66.48,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "darin": {
+    "western_count": 49,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 65.15,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "ami": {
+    "western_count": 48,
+    "korean_synthetic_count": 17,
+    "korean_real_count": 1,
+    "western_per_million": 63.82,
+    "korean_per_million": 81.29,
+    "korean_syllable_split": true
+  },
+  "sana": {
+    "western_count": 42,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 0,
+    "western_per_million": 55.85,
+    "korean_per_million": 19.13,
+    "korean_syllable_split": true
+  },
+  "ina": {
+    "western_count": 40,
+    "korean_synthetic_count": 58,
+    "korean_real_count": 3,
+    "western_per_million": 53.19,
+    "korean_per_million": 277.33,
+    "korean_syllable_split": true
+  },
+  "jami": {
+    "western_count": 38,
+    "korean_synthetic_count": 9,
+    "korean_real_count": 0,
+    "western_per_million": 50.53,
+    "korean_per_million": 43.03,
+    "korean_syllable_split": true
+  },
+  "yon": {
+    "western_count": 34,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 2,
+    "western_per_million": 45.21,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "nia": {
+    "western_count": 33,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 43.88,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "moon": {
+    "western_count": 33,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 17,
+    "western_per_million": 43.88,
+    "korean_per_million": 565.82,
+    "korean_syllable_split": true
+  },
+  "hyon": {
+    "western_count": 30,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 12,
+    "western_per_million": 39.89,
+    "korean_per_million": 399.4,
+    "korean_syllable_split": true
+  },
+  "kong": {
+    "western_count": 29,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 2,
+    "western_per_million": 38.56,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "aja": {
+    "western_count": 29,
+    "korean_synthetic_count": 10,
+    "korean_real_count": 0,
+    "western_per_million": 38.56,
+    "korean_per_million": 47.81,
+    "korean_syllable_split": true
+  },
+  "dai": {
+    "western_count": 28,
+    "korean_synthetic_count": 7,
+    "korean_real_count": 2,
+    "western_per_million": 37.23,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "mee": {
+    "western_count": 28,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 6,
+    "western_per_million": 37.23,
+    "korean_per_million": 199.7,
+    "korean_syllable_split": true
+  },
+  "keon": {
+    "western_count": 27,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 10,
+    "western_per_million": 35.9,
+    "korean_per_million": 332.83,
+    "korean_syllable_split": true
+  },
+  "asa": {
+    "western_count": 27,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 35.9,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "la": {
+    "western_count": 26,
+    "korean_synthetic_count": 84,
+    "korean_real_count": 2,
+    "western_per_million": 34.57,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "rubi": {
+    "western_count": 26,
+    "korean_synthetic_count": 7,
+    "korean_real_count": 1,
+    "western_per_million": 34.57,
+    "korean_per_million": 33.47,
+    "korean_syllable_split": true
+  },
+  "jena": {
+    "western_count": 25,
+    "korean_synthetic_count": 9,
+    "korean_real_count": 0,
+    "western_per_million": 33.24,
+    "korean_per_million": 43.03,
+    "korean_syllable_split": true
+  },
+  "ari": {
+    "western_count": 24,
+    "korean_synthetic_count": 23,
+    "korean_real_count": 1,
+    "western_per_million": 31.91,
+    "korean_per_million": 109.97,
+    "korean_syllable_split": true
+  },
+  "una": {
+    "western_count": 23,
+    "korean_synthetic_count": 9,
+    "korean_real_count": 0,
+    "western_per_million": 30.58,
+    "korean_per_million": 43.03,
+    "korean_syllable_split": true
+  },
+  "sachiko": {
+    "western_count": 22,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 29.25,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "joi": {
+    "western_count": 22,
+    "korean_synthetic_count": 5,
+    "korean_real_count": 0,
+    "western_per_million": 29.25,
+    "korean_per_million": 23.91,
+    "korean_syllable_split": true
+  },
+  "suzy": {
+    "western_count": 21,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 2,
+    "western_per_million": 27.92,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "risa": {
+    "western_count": 19,
+    "korean_synthetic_count": 8,
+    "korean_real_count": 1,
+    "western_per_million": 25.26,
+    "korean_per_million": 38.25,
+    "korean_syllable_split": true
+  },
+  "gian": {
+    "western_count": 19,
+    "korean_synthetic_count": 7,
+    "korean_real_count": 0,
+    "western_per_million": 25.26,
+    "korean_per_million": 33.47,
+    "korean_syllable_split": true
+  },
+  "myoung": {
+    "western_count": 17,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 7,
+    "western_per_million": 22.6,
+    "korean_per_million": 232.98,
+    "korean_syllable_split": true
+  },
+  "insuk": {
+    "western_count": 17,
+    "korean_synthetic_count": 76,
+    "korean_real_count": 6,
+    "western_per_million": 22.6,
+    "korean_per_million": 363.39,
+    "korean_syllable_split": true
+  },
+  "pok": {
+    "western_count": 17,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 1,
+    "western_per_million": 22.6,
+    "korean_per_million": 33.28,
+    "korean_syllable_split": true
+  },
+  "hoan": {
+    "western_count": 16,
+    "korean_synthetic_count": 1,
+    "korean_real_count": 2,
+    "western_per_million": 21.27,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "yoan": {
+    "western_count": 16,
+    "korean_synthetic_count": 6,
+    "korean_real_count": 0,
+    "western_per_million": 21.27,
+    "korean_per_million": 28.69,
+    "korean_syllable_split": true
+  },
+  "rubin": {
+    "western_count": 16,
+    "korean_synthetic_count": 3,
+    "korean_real_count": 0,
+    "western_per_million": 21.27,
+    "korean_per_million": 14.34,
+    "korean_syllable_split": true
+  },
+  "juwan": {
+    "western_count": 15,
+    "korean_synthetic_count": 32,
+    "korean_real_count": 2,
+    "western_per_million": 19.95,
+    "korean_per_million": 153.01,
+    "korean_syllable_split": true
+  },
+  "jeni": {
+    "western_count": 15,
+    "korean_synthetic_count": 10,
+    "korean_real_count": 0,
+    "western_per_million": 19.95,
+    "korean_per_million": 47.81,
+    "korean_syllable_split": true
+  },
+  "kye": {
+    "western_count": 15,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 3,
+    "western_per_million": 19.95,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "rian": {
+    "western_count": 15,
+    "korean_synthetic_count": 16,
+    "korean_real_count": 0,
+    "western_per_million": 19.95,
+    "korean_per_million": 76.5,
+    "korean_syllable_split": true
+  },
+  "ban": {
+    "western_count": 15,
+    "korean_synthetic_count": 115,
+    "korean_real_count": 0,
+    "western_per_million": 19.95,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "yohan": {
+    "western_count": 15,
+    "korean_synthetic_count": 50,
+    "korean_real_count": 11,
+    "western_per_million": 19.95,
+    "korean_per_million": 366.12,
+    "korean_syllable_split": true
+  },
+  "rona": {
+    "western_count": 15,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 19.95,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "iran": {
+    "western_count": 15,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 0,
+    "western_per_million": 19.95,
+    "korean_per_million": 19.13,
+    "korean_syllable_split": true
+  },
+  "serina": {
+    "western_count": 14,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 18.62,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "pong": {
+    "western_count": 14,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 1,
+    "western_per_million": 18.62,
+    "korean_per_million": 33.28,
+    "korean_syllable_split": true
+  },
+  "nu": {
+    "western_count": 14,
+    "korean_synthetic_count": 190,
+    "korean_real_count": 1,
+    "western_per_million": 18.62,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "mayumi": {
+    "western_count": 14,
+    "korean_synthetic_count": 5,
+    "korean_real_count": 0,
+    "western_per_million": 18.62,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "kum": {
+    "western_count": 13,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 4,
+    "western_per_million": 17.29,
+    "korean_per_million": 133.13,
+    "korean_syllable_split": true
+  },
+  "nara": {
+    "western_count": 13,
+    "korean_synthetic_count": 42,
+    "korean_real_count": 8,
+    "western_per_million": 17.29,
+    "korean_per_million": 266.27,
+    "korean_syllable_split": true
+  },
+  "minna": {
+    "western_count": 12,
+    "korean_synthetic_count": 6,
+    "korean_real_count": 0,
+    "western_per_million": 15.96,
+    "korean_per_million": 28.69,
+    "korean_syllable_split": true
+  },
+  "dori": {
+    "western_count": 12,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 15.96,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "joung": {
+    "western_count": 12,
+    "korean_synthetic_count": 6,
+    "korean_real_count": 2,
+    "western_per_million": 15.96,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "sian": {
+    "western_count": 11,
+    "korean_synthetic_count": 14,
+    "korean_real_count": 3,
+    "western_per_million": 14.63,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "miya": {
+    "western_count": 11,
+    "korean_synthetic_count": 9,
+    "korean_real_count": 0,
+    "western_per_million": 14.63,
+    "korean_per_million": 43.03,
+    "korean_syllable_split": true
+  },
+  "tal": {
+    "western_count": 11,
+    "korean_synthetic_count": 8,
+    "korean_real_count": 4,
+    "western_per_million": 14.63,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "nami": {
+    "western_count": 11,
+    "korean_synthetic_count": 56,
+    "korean_real_count": 5,
+    "western_per_million": 14.63,
+    "korean_per_million": 267.76,
+    "korean_syllable_split": true
+  },
+  "danae": {
+    "western_count": 11,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 14.63,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "anja": {
+    "western_count": 10,
+    "korean_synthetic_count": 18,
+    "korean_real_count": 0,
+    "western_per_million": 13.3,
+    "korean_per_million": 86.07,
+    "korean_syllable_split": true
+  },
+  "jamin": {
+    "western_count": 10,
+    "korean_synthetic_count": 11,
+    "korean_real_count": 1,
+    "western_per_million": 13.3,
+    "korean_per_million": 52.6,
+    "korean_syllable_split": true
+  },
+  "choi": {
+    "western_count": 10,
+    "korean_synthetic_count": 11,
+    "korean_real_count": 0,
+    "western_per_million": 13.3,
+    "korean_per_million": 52.6,
+    "korean_syllable_split": true
+  },
+  "nang": {
+    "western_count": 10,
+    "korean_synthetic_count": 191,
+    "korean_real_count": 1,
+    "western_per_million": 13.3,
+    "korean_per_million": 0.0,
+    "korean_syllable_split": false
+  },
+  "jimi": {
+    "western_count": 9,
+    "korean_synthetic_count": 29,
+    "korean_real_count": 1,
+    "western_per_million": 11.97,
+    "korean_per_million": 138.66,
+    "korean_syllable_split": true
+  },
+  "inna": {
+    "western_count": 9,
+    "korean_synthetic_count": 5,
+    "korean_real_count": 1,
+    "western_per_million": 11.97,
+    "korean_per_million": 33.28,
+    "korean_syllable_split": true
+  },
+  "insook": {
+    "western_count": 9,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 6,
+    "western_per_million": 11.97,
+    "korean_per_million": 199.7,
+    "korean_syllable_split": true
+  },
+  "chana": {
+    "western_count": 9,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 0,
+    "western_per_million": 11.97,
+    "korean_per_million": 19.13,
+    "korean_syllable_split": true
+  },
+  "sok": {
+    "western_count": 9,
+    "korean_synthetic_count": 18,
+    "korean_real_count": 2,
+    "western_per_million": 11.97,
+    "korean_per_million": 86.07,
+    "korean_syllable_split": true
+  },
+  "tobin": {
+    "western_count": 8,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 2,
+    "western_per_million": 10.64,
+    "korean_per_million": 66.57,
+    "korean_syllable_split": true
+  },
+  "soonja": {
+    "western_count": 8,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 3,
+    "western_per_million": 10.64,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "boon": {
+    "western_count": 8,
+    "korean_synthetic_count": 1,
+    "korean_real_count": 3,
+    "western_per_million": 10.64,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "suha": {
+    "western_count": 8,
+    "korean_synthetic_count": 22,
+    "korean_real_count": 0,
+    "western_per_million": 10.64,
+    "korean_per_million": 105.19,
+    "korean_syllable_split": true
+  },
+  "eunjoo": {
+    "western_count": 8,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 6,
+    "western_per_million": 10.64,
+    "korean_per_million": 199.7,
+    "korean_syllable_split": true
+  },
+  "byong": {
+    "western_count": 8,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 6,
+    "western_per_million": 10.64,
+    "korean_per_million": 199.7,
+    "korean_syllable_split": true
+  },
+  "gaye": {
+    "western_count": 7,
+    "korean_synthetic_count": 3,
+    "korean_real_count": 0,
+    "western_per_million": 9.31,
+    "korean_per_million": 14.34,
+    "korean_syllable_split": true
+  },
+  "unsuk": {
+    "western_count": 7,
+    "korean_synthetic_count": 16,
+    "korean_real_count": 2,
+    "western_per_million": 9.31,
+    "korean_per_million": 76.5,
+    "korean_syllable_split": true
+  },
+  "suu": {
+    "western_count": 7,
+    "korean_synthetic_count": 5,
+    "korean_real_count": 0,
+    "western_per_million": 9.31,
+    "korean_per_million": 23.91,
+    "korean_syllable_split": true
+  },
+  "keum": {
+    "western_count": 7,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 4,
+    "western_per_million": 9.31,
+    "korean_per_million": 133.13,
+    "korean_syllable_split": true
+  },
+  "hyong": {
+    "western_count": 7,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 3,
+    "western_per_million": 9.31,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "suan": {
+    "western_count": 7,
+    "korean_synthetic_count": 27,
+    "korean_real_count": 1,
+    "western_per_million": 9.31,
+    "korean_per_million": 129.1,
+    "korean_syllable_split": true
+  },
+  "sammi": {
+    "western_count": 7,
+    "korean_synthetic_count": 5,
+    "korean_real_count": 0,
+    "western_per_million": 9.31,
+    "korean_per_million": 23.91,
+    "korean_syllable_split": true
+  },
+  "jehan": {
+    "western_count": 7,
+    "korean_synthetic_count": 3,
+    "korean_real_count": 1,
+    "western_per_million": 9.31,
+    "korean_per_million": 33.28,
+    "korean_syllable_split": true
+  },
+  "mose": {
+    "western_count": 7,
+    "korean_synthetic_count": 15,
+    "korean_real_count": 1,
+    "western_per_million": 9.31,
+    "korean_per_million": 71.72,
+    "korean_syllable_split": true
+  },
+  "jawan": {
+    "western_count": 6,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 1,
+    "western_per_million": 7.98,
+    "korean_per_million": 33.28,
+    "korean_syllable_split": true
+  },
+  "jaedon": {
+    "western_count": 6,
+    "korean_synthetic_count": 7,
+    "korean_real_count": 0,
+    "western_per_million": 7.98,
+    "korean_per_million": 33.47,
+    "korean_syllable_split": true
+  },
+  "juno": {
+    "western_count": 6,
+    "korean_synthetic_count": 32,
+    "korean_real_count": 1,
+    "western_per_million": 7.98,
+    "korean_per_million": 153.01,
+    "korean_syllable_split": true
+  },
+  "dusan": {
+    "western_count": 6,
+    "korean_synthetic_count": 9,
+    "korean_real_count": 0,
+    "western_per_million": 7.98,
+    "korean_per_million": 43.03,
+    "korean_syllable_split": true
+  },
+  "narin": {
+    "western_count": 6,
+    "korean_synthetic_count": 12,
+    "korean_real_count": 0,
+    "western_per_million": 7.98,
+    "korean_per_million": 57.38,
+    "korean_syllable_split": true
+  },
+  "kwi": {
+    "western_count": 6,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 3,
+    "western_per_million": 7.98,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "youngmi": {
+    "western_count": 6,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 4,
+    "western_per_million": 7.98,
+    "korean_per_million": 133.13,
+    "korean_syllable_split": true
+  },
+  "boun": {
+    "western_count": 6,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 0,
+    "western_per_million": 7.98,
+    "korean_per_million": 19.13,
+    "korean_syllable_split": true
+  },
+  "harumi": {
+    "western_count": 6,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 7.98,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "jihan": {
+    "western_count": 6,
+    "korean_synthetic_count": 27,
+    "korean_real_count": 4,
+    "western_per_million": 7.98,
+    "korean_per_million": 133.13,
+    "korean_syllable_split": true
+  },
+  "yoanna": {
+    "western_count": 6,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 1,
+    "western_per_million": 7.98,
+    "korean_per_million": 33.28,
+    "korean_syllable_split": true
+  },
+  "doi": {
+    "western_count": 6,
+    "korean_synthetic_count": 22,
+    "korean_real_count": 0,
+    "western_per_million": 7.98,
+    "korean_per_million": 105.19,
+    "korean_syllable_split": true
+  },
+  "oran": {
+    "western_count": 5,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "siri": {
+    "western_count": 5,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "yean": {
+    "western_count": 5,
+    "korean_synthetic_count": 7,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 33.47,
+    "korean_syllable_split": true
+  },
+  "dok": {
+    "western_count": 5,
+    "korean_synthetic_count": 16,
+    "korean_real_count": 2,
+    "western_per_million": 6.65,
+    "korean_per_million": 76.5,
+    "korean_syllable_split": true
+  },
+  "chaim": {
+    "western_count": 5,
+    "korean_synthetic_count": 7,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 33.47,
+    "korean_syllable_split": true
+  },
+  "bona": {
+    "western_count": 5,
+    "korean_synthetic_count": 18,
+    "korean_real_count": 3,
+    "western_per_million": 6.65,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "jehu": {
+    "western_count": 5,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "ona": {
+    "western_count": 5,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 1,
+    "western_per_million": 6.65,
+    "korean_per_million": 33.28,
+    "korean_syllable_split": true
+  },
+  "sira": {
+    "western_count": 5,
+    "korean_synthetic_count": 10,
+    "korean_real_count": 1,
+    "western_per_million": 6.65,
+    "korean_per_million": 47.81,
+    "korean_syllable_split": true
+  },
+  "arin": {
+    "western_count": 5,
+    "korean_synthetic_count": 21,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 100.41,
+    "korean_syllable_split": true
+  },
+  "sabin": {
+    "western_count": 5,
+    "korean_synthetic_count": 7,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 33.47,
+    "korean_syllable_split": true
+  },
+  "ima": {
+    "western_count": 5,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "mano": {
+    "western_count": 5,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 19.13,
+    "korean_syllable_split": true
+  },
+  "rida": {
+    "western_count": 5,
+    "korean_synthetic_count": 2,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 9.56,
+    "korean_syllable_split": true
+  },
+  "jonghee": {
+    "western_count": 5,
+    "korean_synthetic_count": 0,
+    "korean_real_count": 3,
+    "western_per_million": 6.65,
+    "korean_per_million": 99.85,
+    "korean_syllable_split": true
+  },
+  "sanam": {
+    "western_count": 5,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 0,
+    "western_per_million": 6.65,
+    "korean_per_million": 19.13,
+    "korean_syllable_split": true
+  },
+  "sonhui": {
+    "western_count": 5,
+    "korean_synthetic_count": 4,
+    "korean_real_count": 1,
+    "western_per_million": 6.65,
+    "korean_per_million": 33.28,
+    "korean_syllable_split": true
+  }
+}

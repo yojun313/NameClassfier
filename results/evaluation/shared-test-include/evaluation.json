@@ -1,0 +1,33 @@
+{
+  "id": "shared-test-include",
+  "split": "external_benchmark",
+  "started_at": "2026-12-04T06:59:37.425451+00:00",
+  "status": "completed",
+  "policy": "include",
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--project",
+    ".",
+    "python",
+    "results/source/src/evaluate.py",
+    "--model-dir",
+    "results/model/final",
+    "--test-file",
+    "testsets/shared-test-set/test.jsonl",
+    "--output-dir",
+    "results/evaluation/shared-test-include",
+    "--batch-size",
+    "64",
+    "--save-predictions",
+    "--policy",
+    "include",
+    "--text-field",
+    "text",
+    "--score-field",
+    "pattern_class"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-04T07:00:31.861233+00:00"
+}

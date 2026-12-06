@@ -1,0 +1,57 @@
+{
+  "id": "shared-test-set",
+  "path": "testsets/shared-test-set/test.jsonl",
+  "sha256": "a0c26d92b682ed7b9e4cf211948564477bce0b9eab03cd48e7d927cfc6e1a383",
+  "rows": 30000,
+  "text_field": "text",
+  "label_field": "pattern_class",
+  "created_at": "2026-12-03T18:20:06.169671+00:00",
+  "tool": "tools/make_shared_test_set.py",
+  "seed": 42,
+  "per_class": 10000,
+  "per_group": 3,
+  "source_version": "korean-name-patterns",
+  "source_split": "test",
+  "label_policy": "datasets/label_policy",
+  "classes": {
+    "0": "non_korean",
+    "1": "korean",
+    "2": "korean_surname_western_given"
+  },
+  "by_class": {
+    "0": 10000,
+    "1": 10000,
+    "2": 10000
+  },
+  "by_stratum": {
+    "class0_generated_source": 5000,
+    "class0_real_person": 5000,
+    "class1_generated_source": 8795,
+    "class1_real_person": 1205,
+    "class2_from_sources": 224,
+    "class2_synthetic_combination": 9776
+  },
+  "by_rule": {
+    "A2_synthetic_western_given_korean_surname": 9776,
+    "F0_foreign_source": 9982,
+    "F1_foreign_source_overlapping_surname_western_given": 7,
+    "F2_foreign_source_korean_surname_western_given": 213,
+    "F3_foreign_source_western_plus_other_given": 11,
+    "K1_korean_source": 10000,
+    "K2_korean_source_western_given": 11
+  },
+  "by_source": {
+    "aug_western_given_korean_surname": 9776,
+    "nvidia_foreign": 5203,
+    "nvidia_korean": 8805,
+    "sports_foreign": 1542,
+    "wikidata": 4674
+  },
+  "real_person_rows": 6216,
+  "name_groups": 14415,
+  "held_out_variants": {
+    "file": "held_out_variants.jsonl",
+    "rows": 32365,
+    "sha256": "0644cfa785a84ee216820936843f36c5344d14f1e090074fcf25a21c7c8f2ffa"
+  }
+}

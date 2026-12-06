@@ -1,0 +1,141 @@
+{
+  "task": "korean_name_pattern_3class",
+  "version": "korean-name-patterns",
+  "seed": 42,
+  "classes": {
+    "0": "non_korean",
+    "1": "korean",
+    "2": "korean_surname_western_given"
+  },
+  "label_field": "pattern_class",
+  "base_version": "binary-base",
+  "base_merged_sha256": "39763ce71cea61c91737dade1549716ef886a19dd9047c0a7c888a296053d13e",
+  "label_policy": "datasets/label_policy",
+  "label_policy_manifest_sha256": "932134a272fe0fa676a0e410e0bfd2273aa53e02f0576d3f017d1754b58d5121",
+  "recipe_sha256": "c4bfc55f1cf3bcb642105ef9c60cbf0ff759d96aa165b6732dc1f4c503a4f5f5",
+  "benchmark": {
+    "path": "testsets/binary-benchmark.jsonl",
+    "sha256": "afeb232eda0c2a5c88d5d4ca8c4dec84c2291ff9d0378772cde9b3128068c16b",
+    "rows": 30550
+  },
+  "rules": {
+    "A2_synthetic_western_given_korean_surname": 148526,
+    "F0_foreign_source": 2748227,
+    "F1_foreign_source_overlapping_surname_western_given": 2994,
+    "F2_foreign_source_korean_surname_western_given": 3585,
+    "F3_foreign_source_western_plus_other_given": 2562,
+    "K1_korean_source": 1882514,
+    "K2_korean_source_western_given": 259,
+    "X1_korean_source_western_given_unknown_surname": 34,
+    "X2_korean_source_western_given_overlapping_surname": 26,
+    "X3_foreign_source_korean_pattern_outside_east_asia": 2429,
+    "X4_korean_source_uncertain_given": 130,
+    "X5_foreign_source_korean_surname_uncertain_given": 410
+  },
+  "excluded": {
+    "X4_korean_source_uncertain_given": 130,
+    "X3_foreign_source_korean_pattern_outside_east_asia": 2429,
+    "X5_foreign_source_korean_surname_uncertain_given": 410,
+    "X2_korean_source_western_given_overlapping_surname": 26,
+    "X1_korean_source_western_given_unknown_surname": 34,
+    "A_duplicate_of_existing_name": 13145,
+    "A_benchmark_connected": 18,
+    "R1_class2_synthetic_surname_first": 28535,
+    "R2_class2_korean_source_surname_first": 259,
+    "R3_class2_foreign_source_surname_first": 28,
+    "C_common_test_rows": 30000,
+    "C_common_test_other_spellings": 32365
+  },
+  "split_method": "base rows keep the base connected-component split; augmentation rows split by Western given name",
+  "splits": {
+    "train": {
+      "rows": 3883091,
+      "labels": {
+        "0": 2210152,
+        "1": 1543719,
+        "2": 129220
+      },
+      "sources": {
+        "wikidata": 218519,
+        "sports_foreign": 85645,
+        "nvidia_foreign": 1928635,
+        "nvidia_korean": 1524288,
+        "aug_western_given_korean_surname": 126004
+      },
+      "sha256": "02469ec9fb0dc2c9ac6a969dd4fcb83792666df8a33e607f1cacc156a532bbbd"
+    },
+    "validation": {
+      "rows": 484344,
+      "labels": {
+        "0": 276787,
+        "1": 191939,
+        "2": 15618
+      },
+      "sources": {
+        "wikidata": 27735,
+        "sports_foreign": 10633,
+        "nvidia_foreign": 241367,
+        "nvidia_korean": 189398,
+        "aug_western_given_korean_surname": 15211
+      },
+      "sha256": "88b2dabc039882310276cc0d7a61364f351cc7b508e7e1130110fcb678781a7a"
+    },
+    "test": {
+      "rows": 421232,
+      "labels": {
+        "0": 266844,
+        "1": 146856,
+        "2": 7532
+      },
+      "sources": {
+        "wikidata": 22720,
+        "sports_foreign": 9319,
+        "nvidia_foreign": 236130,
+        "nvidia_korean": 145752,
+        "aug_western_given_korean_surname": 7311
+      },
+      "sha256": "83cf4cb6f0941ac22494cb962988a93d002029e176b4fee81ca7f08698c03af3"
+    }
+  },
+  "merged_rows": 4788667,
+  "merged_sha256": "b8dc193faa7e2cbcd4548b3ebcf888c717186bf1dd5a347d86cdc30fc3d60cc4",
+  "class2_order": "given_first",
+  "revisions": [
+    {
+      "at": "2026-12-03T18:09:13.439197+00:00",
+      "tool": "tools/prune_surname_first.py",
+      "change": "removed class-2 rows whose surname comes first; class 2 is fixed to given-name-first order",
+      "removed": {
+        "R1_class2_synthetic_surname_first": 28535,
+        "R2_class2_korean_source_surname_first": 259,
+        "R3_class2_foreign_source_surname_first": 28
+      },
+      "removed_rows_file": "removed_surname_first.jsonl",
+      "backup": "original_before_surname_first_removal",
+      "previous_merged_rows": 4879854
+    },
+    {
+      "at": "2026-12-03T18:20:06.169222+00:00",
+      "tool": "tools/make_shared_test_set.py",
+      "change": "moved 30000 test rows to the common test set shared-test-set; dropped 32365 other spellings of the same names from the test split",
+      "common_test": {
+        "id": "shared-test-set",
+        "path": "testsets/shared-test-set/test.jsonl",
+        "sha256": "a0c26d92b682ed7b9e4cf211948564477bce0b9eab03cd48e7d927cfc6e1a383",
+        "rows": 30000,
+        "text_field": "text",
+        "label_field": "pattern_class"
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "shared-test-set",
+      "path": "testsets/shared-test-set/test.jsonl",
+      "sha256": "a0c26d92b682ed7b9e4cf211948564477bce0b9eab03cd48e7d927cfc6e1a383",
+      "rows": 30000,
+      "text_field": "text",
+      "label_field": "pattern_class"
+    }
+  ]
+}

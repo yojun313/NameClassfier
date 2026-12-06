@@ -1,65 +1,47 @@
-# Python / uv virtual environments and caches
+# Python
 .venv/
-venv/
-env/
 __pycache__/
 *.py[cod]
-*.egg-info/
-build/
-dist/
-.pytest_cache/
 .ruff_cache/
-.mypy_cache/
-.cache/
-.coverage*
-htmlcov/
+.pytest_cache/
 
-# Credentials and local editor / OS files
+# Local files
 .env
 .env.*
 !.env.example
 .vscode/
 .idea/
 .DS_Store
-*.swp
-*.swo
+.trash/
 
-# Raw labels and prepared dataset payloads; retain version manifests
-/pcss.llm_names.json
-/data/raw/
-/data/versions/**/*.jsonl
-/data/versions/**/*.json
-!/data/versions/**/manifest.json
-/data/pattern_splits*
-/data/pattern_annotation*.jsonl
-/data/pattern_labels.jsonl
-
-# Model weights and checkpoint payloads, including legacy compatibility paths
-/artifacts/
-/experiments/runs/*/model/
-**/checkpoint-*/
+# Model weights live on the Hugging Face Hub (see README)
+/models/
+/hf_export/
+/results/model/
+/runs/
 *.safetensors
 *.bin
 *.pt
-*.pth
-*.ckpt
-*.onnx
 
-# Large generated predictions, logs and process locks
-/experiments/runs/*/evaluation/*/predictions.jsonl
-/reports/pattern-full-test
-/reports/pattern-test
-/experiments/runs/*/logs/
-/experiments/runs/*/.active.lock
+# Datasets are too large for Git. Only the shared test set is tracked.
+/datasets/**/*.jsonl
+/testsets/**/*.jsonl
+!/testsets/shared-test-set/test.jsonl
+
+# Large evaluation outputs and logs
+/results/evaluation/*/predictions.jsonl
+/results/evaluation/*/truth.jsonl
+/results/evaluation/*/viewer.json
+/results/logs/
 *.log
 
-# Rebuildable presentation and chart outputs
-/experiments/runs/*/analysis/**/figures/
-/experiments/runs/*/presentations/
-/reports/figures
-/presentations/
-*.pptx
-*.pdf
+# LaTeX build files
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
 
-# Keep pyproject.toml, uv.lock, .python-version, src/, tools/, configs/,
-# dataset manifests, run metadata, source snapshots, metrics.json and *.md in Git.
+# Local web viewer, not part of the release
+/test_server/

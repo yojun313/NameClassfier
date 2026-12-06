@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "task": "korean_name_pattern_3class",
+  "classes": {
+    "0": "non_korean",
+    "1": "korean",
+    "2": "korean_surname_western_given"
+  },
+  "western_countries": [
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "NZ",
+    "IE"
+  ],
+  "given_filter_groups": {
+    "east_asia": [
+      "CN",
+      "TW",
+      "VN",
+      "JP"
+    ],
+    "south_asia": [
+      "IN",
+      "PK",
+      "BD",
+      "LK",
+      "NP"
+    ],
+    "mena_other": [
+      "EG",
+      "SA",
+      "IR",
+      "TR",
+      "AE",
+      "IQ",
+      "SY",
+      "JO",
+      "MA",
+      "DZ",
+      "TN",
+      "ID",
+      "TH"
+    ]
+  },
+  "east_asian_countries": [
+    "CN",
+    "TW",
+    "HK",
+    "MO",
+    "SG",
+    "MY",
+    "VN",
+    "JP"
+  ],
+  "western_min_count": 5,
+  "western_vs_korean_rate": 20.0,
+  "western_vs_filter_group_rate": 1.0,
+  "filter_group_min_count": 5,
+  "non_western_rate_share": 0.2,
+  "korean_syllable_min_count": 5,
+  "decomposable_western_min_per_million": 100.0,
+  "surname_min_korean_share": 0.5,
+  "surname_min_real_korean_count": 5
+}

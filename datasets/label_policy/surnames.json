@@ -1,0 +1,3959 @@
+{
+  "kim": {
+    "real_korean": 3928,
+    "real_foreign": 48,
+    "synthetic_korean_names": 12671,
+    "korean_share": 0.9878,
+    "class2_eligible": true,
+    "hangul": [
+      "김"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        10
+      ],
+      [
+        "CN",
+        9
+      ],
+      [
+        "SG",
+        6
+      ],
+      [
+        "VN",
+        6
+      ]
+    ]
+  },
+  "lee": {
+    "real_korean": 2843,
+    "real_foreign": 776,
+    "synthetic_korean_names": 11085,
+    "korean_share": 0.7855,
+    "class2_eligible": true,
+    "hangul": [
+      "이"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        375
+      ],
+      [
+        "MY",
+        113
+      ],
+      [
+        "CN",
+        94
+      ],
+      [
+        "SG",
+        84
+      ]
+    ]
+  },
+  "park": {
+    "real_korean": 1645,
+    "real_foreign": 10,
+    "synthetic_korean_names": 8970,
+    "korean_share": 0.9937,
+    "class2_eligible": true,
+    "hangul": [
+      "박"
+    ],
+    "top_foreign_countries": [
+      [
+        "CA",
+        3
+      ],
+      [
+        "US",
+        3
+      ],
+      [
+        "GB",
+        2
+      ],
+      [
+        "AU",
+        1
+      ]
+    ]
+  },
+  "choi": {
+    "real_korean": 1048,
+    "real_foreign": 40,
+    "synthetic_korean_names": 7107,
+    "korean_share": 0.9628,
+    "class2_eligible": true,
+    "hangul": [
+      "최"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        19
+      ],
+      [
+        "HK",
+        8
+      ],
+      [
+        "MO",
+        5
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "kang": {
+    "real_korean": 711,
+    "real_foreign": 93,
+    "synthetic_korean_names": 5455,
+    "korean_share": 0.8839,
+    "class2_eligible": true,
+    "hangul": [
+      "강"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        57
+      ],
+      [
+        "TW",
+        16
+      ],
+      [
+        "MY",
+        10
+      ],
+      [
+        "SG",
+        5
+      ]
+    ]
+  },
+  "cho": {
+    "real_korean": 554,
+    "real_foreign": 36,
+    "synthetic_korean_names": 5807,
+    "korean_share": 0.9382,
+    "class2_eligible": true,
+    "hangul": [
+      "조"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        15
+      ],
+      [
+        "HK",
+        6
+      ],
+      [
+        "CN",
+        6
+      ],
+      [
+        "MY",
+        3
+      ]
+    ]
+  },
+  "jeong": {
+    "real_korean": 540,
+    "real_foreign": 0,
+    "synthetic_korean_names": 7194,
+    "korean_share": 0.9991,
+    "class2_eligible": true,
+    "hangul": [
+      "정"
+    ],
+    "top_foreign_countries": []
+  },
+  "han": {
+    "real_korean": 524,
+    "real_foreign": 318,
+    "synthetic_korean_names": 4392,
+    "korean_share": 0.6222,
+    "class2_eligible": true,
+    "hangul": [
+      "한"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        247
+      ],
+      [
+        "TW",
+        28
+      ],
+      [
+        "SG",
+        13
+      ],
+      [
+        "MY",
+        13
+      ]
+    ]
+  },
+  "jung": {
+    "real_korean": 513,
+    "real_foreign": 24,
+    "synthetic_korean_names": 7205,
+    "korean_share": 0.9545,
+    "class2_eligible": true,
+    "hangul": [
+      "정"
+    ],
+    "top_foreign_countries": [
+      [
+        "DE",
+        9
+      ],
+      [
+        "TW",
+        7
+      ],
+      [
+        "US",
+        3
+      ],
+      [
+        "FR",
+        2
+      ]
+    ]
+  },
+  "shin": {
+    "real_korean": 491,
+    "real_foreign": 20,
+    "synthetic_korean_names": 4925,
+    "korean_share": 0.96,
+    "class2_eligible": true,
+    "hangul": [
+      "신"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        7
+      ],
+      [
+        "MY",
+        6
+      ],
+      [
+        "JP",
+        2
+      ],
+      [
+        "CN",
+        2
+      ]
+    ]
+  },
+  "jang": {
+    "real_korean": 468,
+    "real_foreign": 6,
+    "synthetic_korean_names": 4905,
+    "korean_share": 0.9863,
+    "class2_eligible": true,
+    "hangul": [
+      "장"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        4
+      ],
+      [
+        "CN",
+        1
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "yoon": {
+    "real_korean": 430,
+    "real_foreign": 6,
+    "synthetic_korean_names": 4983,
+    "korean_share": 0.9851,
+    "class2_eligible": true,
+    "hangul": [
+      "윤"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        4
+      ],
+      [
+        "SG",
+        1
+      ],
+      [
+        "US",
+        1
+      ]
+    ]
+  },
+  "oh": {
+    "real_korean": 416,
+    "real_foreign": 11,
+    "synthetic_korean_names": 4359,
+    "korean_share": 0.9731,
+    "class2_eligible": true,
+    "hangul": [
+      "오"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        4
+      ],
+      [
+        "SG",
+        4
+      ],
+      [
+        "NL",
+        1
+      ],
+      [
+        "TW",
+        1
+      ]
+    ]
+  },
+  "song": {
+    "real_korean": 384,
+    "real_foreign": 310,
+    "synthetic_korean_names": 4138,
+    "korean_share": 0.5532,
+    "class2_eligible": true,
+    "hangul": [
+      "송"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        277
+      ],
+      [
+        "TW",
+        12
+      ],
+      [
+        "SG",
+        10
+      ],
+      [
+        "MY",
+        6
+      ]
+    ]
+  },
+  "hong": {
+    "real_korean": 375,
+    "real_foreign": 207,
+    "synthetic_korean_names": 3712,
+    "korean_share": 0.6441,
+    "class2_eligible": true,
+    "hangul": [
+      "홍"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        84
+      ],
+      [
+        "TW",
+        53
+      ],
+      [
+        "MY",
+        29
+      ],
+      [
+        "VN",
+        22
+      ]
+    ]
+  },
+  "hwang": {
+    "real_korean": 374,
+    "real_foreign": 24,
+    "synthetic_korean_names": 4115,
+    "korean_share": 0.9386,
+    "class2_eligible": true,
+    "hangul": [
+      "황"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        21
+      ],
+      [
+        "MY",
+        1
+      ],
+      [
+        "CN",
+        1
+      ],
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "seo": {
+    "real_korean": 363,
+    "real_foreign": 4,
+    "synthetic_korean_names": 4276,
+    "korean_share": 0.9878,
+    "class2_eligible": true,
+    "hangul": [
+      "서"
+    ],
+    "top_foreign_countries": [
+      [
+        "JP",
+        4
+      ]
+    ]
+  },
+  "yoo": {
+    "real_korean": 339,
+    "real_foreign": 1,
+    "synthetic_korean_names": 4784,
+    "korean_share": 0.9956,
+    "class2_eligible": true,
+    "hangul": [
+      "유"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "kwon": {
+    "real_korean": 322,
+    "real_foreign": 1,
+    "synthetic_korean_names": 4087,
+    "korean_share": 0.9954,
+    "class2_eligible": true,
+    "hangul": [
+      "권"
+    ],
+    "top_foreign_countries": [
+      [
+        "US",
+        1
+      ]
+    ]
+  },
+  "jo": {
+    "real_korean": 315,
+    "real_foreign": 5,
+    "synthetic_korean_names": 5806,
+    "korean_share": 0.9829,
+    "class2_eligible": true,
+    "hangul": [
+      "조"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        2
+      ],
+      [
+        "TW",
+        2
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "jeon": {
+    "real_korean": 298,
+    "real_foreign": 0,
+    "synthetic_korean_names": 4259,
+    "korean_share": 0.9983,
+    "class2_eligible": true,
+    "hangul": [
+      "전"
+    ],
+    "top_foreign_countries": []
+  },
+  "lim": {
+    "real_korean": 294,
+    "real_foreign": 284,
+    "synthetic_korean_names": 4984,
+    "korean_share": 0.5086,
+    "class2_eligible": true,
+    "hangul": [
+      "임"
+    ],
+    "top_foreign_countries": [
+      [
+        "SG",
+        127
+      ],
+      [
+        "MY",
+        112
+      ],
+      [
+        "TW",
+        17
+      ],
+      [
+        "CN",
+        10
+      ]
+    ]
+  },
+  "yang": {
+    "real_korean": 279,
+    "real_foreign": 1157,
+    "synthetic_korean_names": 3599,
+    "korean_share": 0.1945,
+    "class2_eligible": false,
+    "hangul": [
+      "양"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        772
+      ],
+      [
+        "TW",
+        352
+      ],
+      [
+        "MY",
+        14
+      ],
+      [
+        "SG",
+        8
+      ]
+    ]
+  },
+  "ahn": {
+    "real_korean": 272,
+    "real_foreign": 1,
+    "synthetic_korean_names": 4156,
+    "korean_share": 0.9945,
+    "class2_eligible": true,
+    "hangul": [
+      "안"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        1
+      ]
+    ]
+  },
+  "moon": {
+    "real_korean": 238,
+    "real_foreign": 11,
+    "synthetic_korean_names": 3350,
+    "korean_share": 0.954,
+    "class2_eligible": true,
+    "hangul": [
+      "문"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        4
+      ],
+      [
+        "BD",
+        1
+      ],
+      [
+        "MY",
+        1
+      ],
+      [
+        "RU",
+        1
+      ]
+    ]
+  },
+  "bae": {
+    "real_korean": 234,
+    "real_foreign": 4,
+    "synthetic_korean_names": 3027,
+    "korean_share": 0.9812,
+    "class2_eligible": true,
+    "hangul": [
+      "배"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        1
+      ],
+      [
+        "IR",
+        1
+      ],
+      [
+        "MY",
+        1
+      ],
+      [
+        "US",
+        1
+      ]
+    ]
+  },
+  "son": {
+    "real_korean": 227,
+    "real_foreign": 62,
+    "synthetic_korean_names": 3354,
+    "korean_share": 0.7845,
+    "class2_eligible": true,
+    "hangul": [
+      "손"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        53
+      ],
+      [
+        "JP",
+        2
+      ],
+      [
+        "CN",
+        2
+      ],
+      [
+        "CA",
+        1
+      ]
+    ]
+  },
+  "yun": {
+    "real_korean": 212,
+    "real_foreign": 45,
+    "synthetic_korean_names": 4976,
+    "korean_share": 0.8236,
+    "class2_eligible": true,
+    "hangul": [
+      "윤"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        25
+      ],
+      [
+        "TW",
+        9
+      ],
+      [
+        "MY",
+        4
+      ],
+      [
+        "SG",
+        4
+      ]
+    ]
+  },
+  "chung": {
+    "real_korean": 202,
+    "real_foreign": 155,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.5656,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "TW",
+        69
+      ],
+      [
+        "HK",
+        27
+      ],
+      [
+        "CN",
+        23
+      ],
+      [
+        "MY",
+        13
+      ]
+    ]
+  },
+  "baek": {
+    "real_korean": 183,
+    "real_foreign": 0,
+    "synthetic_korean_names": 2995,
+    "korean_share": 0.9973,
+    "class2_eligible": true,
+    "hangul": [
+      "백"
+    ],
+    "top_foreign_countries": []
+  },
+  "nam": {
+    "real_korean": 182,
+    "real_foreign": 50,
+    "synthetic_korean_names": 2507,
+    "korean_share": 0.7833,
+    "class2_eligible": true,
+    "hangul": [
+      "남"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        40
+      ],
+      [
+        "CN",
+        4
+      ],
+      [
+        "MY",
+        3
+      ],
+      [
+        "HK",
+        2
+      ]
+    ]
+  },
+  "an": {
+    "real_korean": 182,
+    "real_foreign": 133,
+    "synthetic_korean_names": 4155,
+    "korean_share": 0.5775,
+    "class2_eligible": true,
+    "hangul": [
+      "안"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        87
+      ],
+      [
+        "VN",
+        29
+      ],
+      [
+        "TW",
+        13
+      ],
+      [
+        "MY",
+        2
+      ]
+    ]
+  },
+  "cha": {
+    "real_korean": 179,
+    "real_foreign": 6,
+    "synthetic_korean_names": 2056,
+    "korean_share": 0.9651,
+    "class2_eligible": true,
+    "hangul": [
+      "차"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        3
+      ],
+      [
+        "CN",
+        2
+      ],
+      [
+        "IT",
+        1
+      ]
+    ]
+  },
+  "im": {
+    "real_korean": 179,
+    "real_foreign": 3,
+    "synthetic_korean_names": 4982,
+    "korean_share": 0.9809,
+    "class2_eligible": true,
+    "hangul": [
+      "임"
+    ],
+    "top_foreign_countries": [
+      [
+        "ID",
+        1
+      ],
+      [
+        "TH",
+        1
+      ],
+      [
+        "KH",
+        1
+      ]
+    ]
+  },
+  "ko": {
+    "real_korean": 179,
+    "real_foreign": 71,
+    "synthetic_korean_names": 3443,
+    "korean_share": 0.7151,
+    "class2_eligible": true,
+    "hangul": [
+      "고"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        51
+      ],
+      [
+        "CN",
+        10
+      ],
+      [
+        "HK",
+        5
+      ],
+      [
+        "SG",
+        2
+      ]
+    ]
+  },
+  "ha": {
+    "real_korean": 178,
+    "real_foreign": 86,
+    "synthetic_korean_names": 2295,
+    "korean_share": 0.6736,
+    "class2_eligible": true,
+    "hangul": [
+      "하"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        65
+      ],
+      [
+        "CN",
+        15
+      ],
+      [
+        "TW",
+        2
+      ],
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "ryu": {
+    "real_korean": 168,
+    "real_foreign": 6,
+    "synthetic_korean_names": 1776,
+    "korean_share": 0.9629,
+    "class2_eligible": true,
+    "hangul": [
+      "류"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        3
+      ],
+      [
+        "TW",
+        2
+      ],
+      [
+        "JP",
+        1
+      ]
+    ]
+  },
+  "yu": {
+    "real_korean": 156,
+    "real_foreign": 723,
+    "synthetic_korean_names": 4783,
+    "korean_share": 0.1778,
+    "class2_eligible": false,
+    "hangul": [
+      "유"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        510
+      ],
+      [
+        "TW",
+        178
+      ],
+      [
+        "HK",
+        19
+      ],
+      [
+        "SG",
+        7
+      ]
+    ]
+  },
+  "heo": {
+    "real_korean": 143,
+    "real_foreign": 0,
+    "synthetic_korean_names": 2772,
+    "korean_share": 0.9965,
+    "class2_eligible": true,
+    "hangul": [
+      "허"
+    ],
+    "top_foreign_countries": []
+  },
+  "choe": {
+    "real_korean": 138,
+    "real_foreign": 1,
+    "synthetic_korean_names": 7111,
+    "korean_share": 0.9893,
+    "class2_eligible": true,
+    "hangul": [
+      "최"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "min": {
+    "real_korean": 138,
+    "real_foreign": 48,
+    "synthetic_korean_names": 1936,
+    "korean_share": 0.7406,
+    "class2_eligible": true,
+    "hangul": [
+      "민"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        29
+      ],
+      [
+        "SG",
+        11
+      ],
+      [
+        "TW",
+        5
+      ],
+      [
+        "MY",
+        3
+      ]
+    ]
+  },
+  "jin": {
+    "real_korean": 127,
+    "real_foreign": 248,
+    "synthetic_korean_names": 1938,
+    "korean_share": 0.3391,
+    "class2_eligible": false,
+    "hangul": [
+      "진"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        214
+      ],
+      [
+        "TW",
+        16
+      ],
+      [
+        "SG",
+        9
+      ],
+      [
+        "MY",
+        8
+      ]
+    ]
+  },
+  "pak": {
+    "real_korean": 126,
+    "real_foreign": 10,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9234,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        3
+      ],
+      [
+        "TR",
+        3
+      ],
+      [
+        "HK",
+        1
+      ],
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "yi": {
+    "real_korean": 121,
+    "real_foreign": 130,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.4821,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        81
+      ],
+      [
+        "MY",
+        19
+      ],
+      [
+        "TW",
+        18
+      ],
+      [
+        "SG",
+        8
+      ]
+    ]
+  },
+  "kwak": {
+    "real_korean": 118,
+    "real_foreign": 0,
+    "synthetic_korean_names": 2097,
+    "korean_share": 0.9958,
+    "class2_eligible": true,
+    "hangul": [
+      "곽"
+    ],
+    "top_foreign_countries": []
+  },
+  "chang": {
+    "real_korean": 118,
+    "real_foreign": 680,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.1483,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "TW",
+        530
+      ],
+      [
+        "CN",
+        109
+      ],
+      [
+        "MY",
+        18
+      ],
+      [
+        "HK",
+        6
+      ]
+    ]
+  },
+  "na": {
+    "real_korean": 111,
+    "real_foreign": 27,
+    "synthetic_korean_names": 1825,
+    "korean_share": 0.8022,
+    "class2_eligible": true,
+    "hangul": [
+      "나"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        21
+      ],
+      [
+        "TW",
+        2
+      ],
+      [
+        "VN",
+        2
+      ],
+      [
+        "CA",
+        2
+      ]
+    ]
+  },
+  "noh": {
+    "real_korean": 110,
+    "real_foreign": 14,
+    "synthetic_korean_names": 2750,
+    "korean_share": 0.884,
+    "class2_eligible": true,
+    "hangul": [
+      "노"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        8
+      ],
+      [
+        "SG",
+        5
+      ],
+      [
+        "MX",
+        1
+      ]
+    ]
+  },
+  "ji": {
+    "real_korean": 103,
+    "real_foreign": 146,
+    "synthetic_korean_names": 1790,
+    "korean_share": 0.414,
+    "class2_eligible": false,
+    "hangul": [
+      "지"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        131
+      ],
+      [
+        "TW",
+        12
+      ],
+      [
+        "PK",
+        2
+      ],
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "joo": {
+    "real_korean": 102,
+    "real_foreign": 6,
+    "synthetic_korean_names": 2302,
+    "korean_share": 0.9404,
+    "class2_eligible": true,
+    "hangul": [
+      "주"
+    ],
+    "top_foreign_countries": [
+      [
+        "SG",
+        3
+      ],
+      [
+        "MY",
+        2
+      ],
+      [
+        "HU",
+        1
+      ]
+    ]
+  },
+  "woo": {
+    "real_korean": 101,
+    "real_foreign": 20,
+    "synthetic_korean_names": 2055,
+    "korean_share": 0.832,
+    "class2_eligible": true,
+    "hangul": [
+      "우"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        6
+      ],
+      [
+        "HK",
+        5
+      ],
+      [
+        "SG",
+        4
+      ],
+      [
+        "MY",
+        3
+      ]
+    ]
+  },
+  "won": {
+    "real_korean": 93,
+    "real_foreign": 2,
+    "synthetic_korean_names": 1611,
+    "korean_share": 0.974,
+    "class2_eligible": true,
+    "hangul": [
+      "원"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        1
+      ],
+      [
+        "PE",
+        1
+      ]
+    ]
+  },
+  "shim": {
+    "real_korean": 92,
+    "real_foreign": 3,
+    "synthetic_korean_names": 2567,
+    "korean_share": 0.9635,
+    "class2_eligible": true,
+    "hangul": [
+      "심"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        3
+      ]
+    ]
+  },
+  "go": {
+    "real_korean": 87,
+    "real_foreign": 12,
+    "synthetic_korean_names": 3443,
+    "korean_share": 0.875,
+    "class2_eligible": true,
+    "hangul": [
+      "고"
+    ],
+    "top_foreign_countries": [
+      [
+        "PH",
+        5
+      ],
+      [
+        "TW",
+        3
+      ],
+      [
+        "CN",
+        3
+      ],
+      [
+        "JP",
+        1
+      ]
+    ]
+  },
+  "sung": {
+    "real_korean": 86,
+    "real_foreign": 60,
+    "synthetic_korean_names": 2079,
+    "korean_share": 0.5884,
+    "class2_eligible": true,
+    "hangul": [
+      "성"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        48
+      ],
+      [
+        "CN",
+        6
+      ],
+      [
+        "VN",
+        4
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "chae": {
+    "real_korean": 86,
+    "real_foreign": 2,
+    "synthetic_korean_names": 1548,
+    "korean_share": 0.9719,
+    "class2_eligible": true,
+    "hangul": [
+      "채"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        1
+      ],
+      [
+        "CN",
+        1
+      ]
+    ]
+  },
+  "sin": {
+    "real_korean": 82,
+    "real_foreign": 41,
+    "synthetic_korean_names": 4922,
+    "korean_share": 0.6653,
+    "class2_eligible": true,
+    "hangul": [
+      "신"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        12
+      ],
+      [
+        "HK",
+        10
+      ],
+      [
+        "CN",
+        9
+      ],
+      [
+        "SG",
+        6
+      ]
+    ]
+  },
+  "sim": {
+    "real_korean": 73,
+    "real_foreign": 40,
+    "synthetic_korean_names": 2567,
+    "korean_share": 0.6447,
+    "class2_eligible": true,
+    "hangul": [
+      "심"
+    ],
+    "top_foreign_countries": [
+      [
+        "SG",
+        21
+      ],
+      [
+        "MY",
+        15
+      ],
+      [
+        "AU",
+        3
+      ],
+      [
+        "CN",
+        1
+      ]
+    ]
+  },
+  "bang": {
+    "real_korean": 69,
+    "real_foreign": 15,
+    "synthetic_korean_names": 1512,
+    "korean_share": 0.8176,
+    "class2_eligible": true,
+    "hangul": [
+      "방"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        9
+      ],
+      [
+        "CN",
+        2
+      ],
+      [
+        "DK",
+        2
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "koo": {
+    "real_korean": 67,
+    "real_foreign": 22,
+    "synthetic_korean_names": 2166,
+    "korean_share": 0.75,
+    "class2_eligible": true,
+    "hangul": [
+      "구"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        7
+      ],
+      [
+        "TW",
+        5
+      ],
+      [
+        "CN",
+        3
+      ],
+      [
+        "SG",
+        3
+      ]
+    ]
+  },
+  "chun": {
+    "real_korean": 67,
+    "real_foreign": 48,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.5819,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        15
+      ],
+      [
+        "TW",
+        13
+      ],
+      [
+        "HK",
+        11
+      ],
+      [
+        "MY",
+        4
+      ]
+    ]
+  },
+  "ju": {
+    "real_korean": 63,
+    "real_foreign": 44,
+    "synthetic_korean_names": 2300,
+    "korean_share": 0.588,
+    "class2_eligible": true,
+    "hangul": [
+      "주"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        29
+      ],
+      [
+        "TW",
+        12
+      ],
+      [
+        "SG",
+        2
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "mun": {
+    "real_korean": 61,
+    "real_foreign": 13,
+    "synthetic_korean_names": 3349,
+    "korean_share": 0.82,
+    "class2_eligible": true,
+    "hangul": [
+      "문"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        10
+      ],
+      [
+        "SG",
+        3
+      ]
+    ]
+  },
+  "jun": {
+    "real_korean": 60,
+    "real_foreign": 35,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.6302,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        19
+      ],
+      [
+        "MY",
+        8
+      ],
+      [
+        "SG",
+        4
+      ],
+      [
+        "TW",
+        3
+      ]
+    ]
+  },
+  "suh": {
+    "real_korean": 58,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9915,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "ham": {
+    "real_korean": 58,
+    "real_foreign": 9,
+    "synthetic_korean_names": 1153,
+    "korean_share": 0.8603,
+    "class2_eligible": true,
+    "hangul": [
+      "함"
+    ],
+    "top_foreign_countries": [
+      [
+        "AU",
+        3
+      ],
+      [
+        "NL",
+        2
+      ],
+      [
+        "VN",
+        1
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "so": {
+    "real_korean": 57,
+    "real_foreign": 32,
+    "synthetic_korean_names": 840,
+    "korean_share": 0.6389,
+    "class2_eligible": true,
+    "hangul": [
+      "소"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        20
+      ],
+      [
+        "HK",
+        6
+      ],
+      [
+        "TW",
+        3
+      ],
+      [
+        "PH",
+        1
+      ]
+    ]
+  },
+  "byun": {
+    "real_korean": 57,
+    "real_foreign": 0,
+    "synthetic_korean_names": 1578,
+    "korean_share": 0.9914,
+    "class2_eligible": true,
+    "hangul": [
+      "변"
+    ],
+    "top_foreign_countries": []
+  },
+  "yeo": {
+    "real_korean": 55,
+    "real_foreign": 44,
+    "synthetic_korean_names": 1135,
+    "korean_share": 0.555,
+    "class2_eligible": true,
+    "hangul": [
+      "여"
+    ],
+    "top_foreign_countries": [
+      [
+        "SG",
+        39
+      ],
+      [
+        "MY",
+        4
+      ],
+      [
+        "TW",
+        1
+      ]
+    ]
+  },
+  "seong": {
+    "real_korean": 51,
+    "real_foreign": 11,
+    "synthetic_korean_names": 2076,
+    "korean_share": 0.8175,
+    "class2_eligible": true,
+    "hangul": [
+      "성"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        10
+      ],
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "roh": {
+    "real_korean": 50,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9902,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "hyun": {
+    "real_korean": 50,
+    "real_foreign": 0,
+    "synthetic_korean_names": 1199,
+    "korean_share": 0.9902,
+    "class2_eligible": true,
+    "hangul": [
+      "현"
+    ],
+    "top_foreign_countries": []
+  },
+  "no": {
+    "real_korean": 50,
+    "real_foreign": 3,
+    "synthetic_korean_names": 2750,
+    "korean_share": 0.9352,
+    "class2_eligible": true,
+    "hangul": [
+      "노"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        2
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "eom": {
+    "real_korean": 48,
+    "real_foreign": 0,
+    "synthetic_korean_names": 1654,
+    "korean_share": 0.9898,
+    "class2_eligible": true,
+    "hangul": [
+      "엄"
+    ],
+    "top_foreign_countries": []
+  },
+  "cheon": {
+    "real_korean": 48,
+    "real_foreign": 1,
+    "synthetic_korean_names": 1460,
+    "korean_share": 0.97,
+    "class2_eligible": true,
+    "hangul": [
+      "천"
+    ],
+    "top_foreign_countries": [
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "gong": {
+    "real_korean": 41,
+    "real_foreign": 128,
+    "synthetic_korean_names": 1189,
+    "korean_share": 0.2441,
+    "class2_eligible": false,
+    "hangul": [
+      "공"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        118
+      ],
+      [
+        "TW",
+        8
+      ],
+      [
+        "SG",
+        2
+      ]
+    ]
+  },
+  "choo": {
+    "real_korean": 40,
+    "real_foreign": 46,
+    "synthetic_korean_names": 843,
+    "korean_share": 0.4655,
+    "class2_eligible": false,
+    "hangul": [
+      "추"
+    ],
+    "top_foreign_countries": [
+      [
+        "SG",
+        23
+      ],
+      [
+        "MY",
+        22
+      ],
+      [
+        "CN",
+        1
+      ]
+    ]
+  },
+  "seol": {
+    "real_korean": 39,
+    "real_foreign": 0,
+    "synthetic_korean_names": 679,
+    "korean_share": 0.9875,
+    "class2_eligible": true,
+    "hangul": [
+      "설"
+    ],
+    "top_foreign_countries": []
+  },
+  "byeon": {
+    "real_korean": 38,
+    "real_foreign": 0,
+    "synthetic_korean_names": 1578,
+    "korean_share": 0.9872,
+    "class2_eligible": true,
+    "hangul": [
+      "변"
+    ],
+    "top_foreign_countries": []
+  },
+  "do": {
+    "real_korean": 38,
+    "real_foreign": 20,
+    "synthetic_korean_names": 849,
+    "korean_share": 0.6525,
+    "class2_eligible": true,
+    "hangul": [
+      "도"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        17
+      ],
+      [
+        "TW",
+        1
+      ],
+      [
+        "IL",
+        1
+      ],
+      [
+        "TH",
+        1
+      ]
+    ]
+  },
+  "gu": {
+    "real_korean": 35,
+    "real_foreign": 206,
+    "synthetic_korean_names": 2166,
+    "korean_share": 0.1467,
+    "class2_eligible": false,
+    "hangul": [
+      "구"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        188
+      ],
+      [
+        "TW",
+        14
+      ],
+      [
+        "MY",
+        2
+      ],
+      [
+        "RU",
+        1
+      ]
+    ]
+  },
+  "ku": {
+    "real_korean": 34,
+    "real_foreign": 41,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.4539,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "TW",
+        24
+      ],
+      [
+        "CN",
+        10
+      ],
+      [
+        "MY",
+        4
+      ],
+      [
+        "HK",
+        2
+      ]
+    ]
+  },
+  "chong": {
+    "real_korean": 33,
+    "real_foreign": 135,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.1982,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "MY",
+        58
+      ],
+      [
+        "SG",
+        37
+      ],
+      [
+        "CN",
+        19
+      ],
+      [
+        "HK",
+        9
+      ]
+    ]
+  },
+  "huh": {
+    "real_korean": 33,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9853,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "jong": {
+    "real_korean": 32,
+    "real_foreign": 44,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.4221,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "NL",
+        34
+      ],
+      [
+        "TW",
+        3
+      ],
+      [
+        "SE",
+        1
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "koh": {
+    "real_korean": 32,
+    "real_foreign": 61,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.3457,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "SG",
+        44
+      ],
+      [
+        "MY",
+        14
+      ],
+      [
+        "TW",
+        1
+      ],
+      [
+        "CN",
+        1
+      ]
+    ]
+  },
+  "sohn": {
+    "real_korean": 32,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9848,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "paek": {
+    "real_korean": 32,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9848,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "you": {
+    "real_korean": 31,
+    "real_foreign": 80,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.2812,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        55
+      ],
+      [
+        "TW",
+        22
+      ],
+      [
+        "NG",
+        1
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "eun": {
+    "real_korean": 30,
+    "real_foreign": 1,
+    "synthetic_korean_names": 318,
+    "korean_share": 0.9531,
+    "class2_eligible": true,
+    "hangul": [
+      "은"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "seok": {
+    "real_korean": 29,
+    "real_foreign": 0,
+    "synthetic_korean_names": 875,
+    "korean_share": 0.9833,
+    "class2_eligible": true,
+    "hangul": [
+      "석"
+    ],
+    "top_foreign_countries": []
+  },
+  "chu": {
+    "real_korean": 29,
+    "real_foreign": 253,
+    "synthetic_korean_names": 843,
+    "korean_share": 0.1042,
+    "class2_eligible": false,
+    "hangul": [
+      "추"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        115
+      ],
+      [
+        "CN",
+        102
+      ],
+      [
+        "HK",
+        15
+      ],
+      [
+        "VN",
+        7
+      ]
+    ]
+  },
+  "yeon": {
+    "real_korean": 29,
+    "real_foreign": 0,
+    "synthetic_korean_names": 571,
+    "korean_share": 0.9833,
+    "class2_eligible": true,
+    "hangul": [
+      "연"
+    ],
+    "top_foreign_countries": []
+  },
+  "ma": {
+    "real_korean": 27,
+    "real_foreign": 621,
+    "synthetic_korean_names": 636,
+    "korean_share": 0.0424,
+    "class2_eligible": false,
+    "hangul": [
+      "마"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        532
+      ],
+      [
+        "TW",
+        59
+      ],
+      [
+        "HK",
+        18
+      ],
+      [
+        "MO",
+        5
+      ]
+    ]
+  },
+  "paik": {
+    "real_korean": 26,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9815,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "kong": {
+    "real_korean": 26,
+    "real_foreign": 147,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.1523,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        96
+      ],
+      [
+        "MY",
+        23
+      ],
+      [
+        "HK",
+        10
+      ],
+      [
+        "TW",
+        6
+      ]
+    ]
+  },
+  "ki": {
+    "real_korean": 24,
+    "real_foreign": 11,
+    "synthetic_korean_names": 475,
+    "korean_share": 0.6806,
+    "class2_eligible": true,
+    "hangul": [
+      "기"
+    ],
+    "top_foreign_countries": [
+      [
+        "HK",
+        5
+      ],
+      [
+        "CN",
+        5
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "hur": {
+    "real_korean": 24,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.98,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "pyo": {
+    "real_korean": 23,
+    "real_foreign": 0,
+    "synthetic_korean_names": 486,
+    "korean_share": 0.9792,
+    "class2_eligible": true,
+    "hangul": [
+      "표"
+    ],
+    "top_foreign_countries": []
+  },
+  "rhee": {
+    "real_korean": 23,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9792,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "yeom": {
+    "real_korean": 23,
+    "real_foreign": 0,
+    "synthetic_korean_names": 966,
+    "korean_share": 0.9792,
+    "class2_eligible": true,
+    "hangul": [
+      "염"
+    ],
+    "top_foreign_countries": []
+  },
+  "gang": {
+    "real_korean": 23,
+    "real_foreign": 11,
+    "synthetic_korean_names": 5455,
+    "korean_share": 0.6714,
+    "class2_eligible": true,
+    "hangul": [
+      "강"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        11
+      ]
+    ]
+  },
+  "chon": {
+    "real_korean": 22,
+    "real_foreign": 3,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.8654,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        2
+      ],
+      [
+        "VN",
+        1
+      ]
+    ]
+  },
+  "bak": {
+    "real_korean": 21,
+    "real_foreign": 6,
+    "synthetic_korean_names": 8969,
+    "korean_share": 0.7679,
+    "class2_eligible": true,
+    "hangul": [
+      "박"
+    ],
+    "top_foreign_countries": [
+      [
+        "DK",
+        2
+      ],
+      [
+        "AU",
+        1
+      ],
+      [
+        "US",
+        1
+      ],
+      [
+        "PL",
+        1
+      ]
+    ]
+  },
+  "myung": {
+    "real_korean": 21,
+    "real_foreign": 0,
+    "synthetic_korean_names": 503,
+    "korean_share": 0.9773,
+    "class2_eligible": true,
+    "hangul": [
+      "명"
+    ],
+    "top_foreign_countries": []
+  },
+  "sun": {
+    "real_korean": 20,
+    "real_foreign": 704,
+    "synthetic_korean_names": 649,
+    "korean_share": 0.0283,
+    "class2_eligible": false,
+    "hangul": [
+      "선"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        623
+      ],
+      [
+        "TW",
+        66
+      ],
+      [
+        "SG",
+        7
+      ],
+      [
+        "TR",
+        2
+      ]
+    ]
+  },
+  "um": {
+    "real_korean": 19,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.975,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "mo": {
+    "real_korean": 19,
+    "real_foreign": 77,
+    "synthetic_korean_names": 387,
+    "korean_share": 0.201,
+    "class2_eligible": false,
+    "hangul": [
+      "모"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        65
+      ],
+      [
+        "TW",
+        7
+      ],
+      [
+        "VN",
+        2
+      ],
+      [
+        "HK",
+        1
+      ]
+    ]
+  },
+  "hyeon": {
+    "real_korean": 18,
+    "real_foreign": 0,
+    "synthetic_korean_names": 1197,
+    "korean_share": 0.9737,
+    "class2_eligible": true,
+    "hangul": [
+      "현"
+    ],
+    "top_foreign_countries": []
+  },
+  "youn": {
+    "real_korean": 17,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9722,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "gil": {
+    "real_korean": 17,
+    "real_foreign": 59,
+    "synthetic_korean_names": 615,
+    "korean_share": 0.2273,
+    "class2_eligible": false,
+    "hangul": [
+      "길"
+    ],
+    "top_foreign_countries": [
+      [
+        "ES",
+        21
+      ],
+      [
+        "MX",
+        8
+      ],
+      [
+        "AR",
+        8
+      ],
+      [
+        "IL",
+        5
+      ]
+    ]
+  },
+  "ra": {
+    "real_korean": 16,
+    "real_foreign": 3,
+    "synthetic_korean_names": 454,
+    "korean_share": 0.825,
+    "class2_eligible": true,
+    "hangul": [
+      "라"
+    ],
+    "top_foreign_countries": [
+      [
+        "PL",
+        1
+      ],
+      [
+        "AR",
+        1
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "ok": {
+    "real_korean": 16,
+    "real_foreign": 4,
+    "synthetic_korean_names": 425,
+    "korean_share": 0.7857,
+    "class2_eligible": true,
+    "hangul": [
+      "옥"
+    ],
+    "top_foreign_countries": [
+      [
+        "TR",
+        4
+      ]
+    ]
+  },
+  "je": {
+    "real_korean": 15,
+    "real_foreign": 1,
+    "synthetic_korean_names": 406,
+    "korean_share": 0.9118,
+    "class2_eligible": true,
+    "hangul": [
+      "제"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        1
+      ]
+    ]
+  },
+  "maeng": {
+    "real_korean": 15,
+    "real_foreign": 0,
+    "synthetic_korean_names": 377,
+    "korean_share": 0.9688,
+    "class2_eligible": true,
+    "hangul": [
+      "맹"
+    ],
+    "top_foreign_countries": []
+  },
+  "gwon": {
+    "real_korean": 15,
+    "real_foreign": 0,
+    "synthetic_korean_names": 4087,
+    "korean_share": 0.9688,
+    "class2_eligible": true,
+    "hangul": [
+      "권"
+    ],
+    "top_foreign_countries": []
+  },
+  "tae": {
+    "real_korean": 15,
+    "real_foreign": 1,
+    "synthetic_korean_names": 169,
+    "korean_share": 0.9118,
+    "class2_eligible": true,
+    "hangul": [
+      "태"
+    ],
+    "top_foreign_countries": [
+      [
+        "TH",
+        1
+      ]
+    ]
+  },
+  "wi": {
+    "real_korean": 14,
+    "real_foreign": 0,
+    "synthetic_korean_names": 542,
+    "korean_share": 0.9667,
+    "class2_eligible": true,
+    "hangul": [
+      "위"
+    ],
+    "top_foreign_countries": []
+  },
+  "gwak": {
+    "real_korean": 14,
+    "real_foreign": 0,
+    "synthetic_korean_names": 2097,
+    "korean_share": 0.9667,
+    "class2_eligible": true,
+    "hangul": [
+      "곽"
+    ],
+    "top_foreign_countries": []
+  },
+  "ban": {
+    "real_korean": 13,
+    "real_foreign": 26,
+    "synthetic_korean_names": 510,
+    "korean_share": 0.3375,
+    "class2_eligible": false,
+    "hangul": [
+      "반"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        10
+      ],
+      [
+        "VN",
+        5
+      ],
+      [
+        "TW",
+        2
+      ],
+      [
+        "JP",
+        2
+      ]
+    ]
+  },
+  "kil": {
+    "real_korean": 13,
+    "real_foreign": 2,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.8438,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "DE",
+        1
+      ],
+      [
+        "TR",
+        1
+      ]
+    ]
+  },
+  "in": {
+    "real_korean": 13,
+    "real_foreign": 3,
+    "synthetic_korean_names": 367,
+    "korean_share": 0.7941,
+    "class2_eligible": true,
+    "hangul": [
+      "인"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        2
+      ],
+      [
+        "TH",
+        1
+      ]
+    ]
+  },
+  "back": {
+    "real_korean": 13,
+    "real_foreign": 7,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.6429,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "NL",
+        2
+      ],
+      [
+        "SE",
+        2
+      ],
+      [
+        "GB",
+        1
+      ],
+      [
+        "BR",
+        1
+      ]
+    ]
+  },
+  "baik": {
+    "real_korean": 13,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9643,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "geum": {
+    "real_korean": 13,
+    "real_foreign": 0,
+    "synthetic_korean_names": 429,
+    "korean_share": 0.9643,
+    "class2_eligible": true,
+    "hangul": [
+      "금"
+    ],
+    "top_foreign_countries": []
+  },
+  "tak": {
+    "real_korean": 13,
+    "real_foreign": 7,
+    "synthetic_korean_names": 376,
+    "korean_share": 0.6429,
+    "class2_eligible": true,
+    "hangul": [
+      "탁"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        3
+      ],
+      [
+        "TR",
+        2
+      ],
+      [
+        "MY",
+        1
+      ],
+      [
+        "HK",
+        1
+      ]
+    ]
+  },
+  "uhm": {
+    "real_korean": 12,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9615,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "pang": {
+    "real_korean": 12,
+    "real_foreign": 109,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.1025,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        71
+      ],
+      [
+        "SG",
+        12
+      ],
+      [
+        "MY",
+        9
+      ],
+      [
+        "TW",
+        8
+      ]
+    ]
+  },
+  "ye": {
+    "real_korean": 12,
+    "real_foreign": 232,
+    "synthetic_korean_names": 236,
+    "korean_share": 0.051,
+    "class2_eligible": false,
+    "hangul": [
+      "예"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        209
+      ],
+      [
+        "TW",
+        20
+      ],
+      [
+        "MY",
+        2
+      ],
+      [
+        "US",
+        1
+      ]
+    ]
+  },
+  "goo": {
+    "real_korean": 11,
+    "real_foreign": 1,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.8846,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "IR",
+        1
+      ]
+    ]
+  },
+  "bong": {
+    "real_korean": 11,
+    "real_foreign": 12,
+    "synthetic_korean_names": 258,
+    "korean_share": 0.4792,
+    "class2_eligible": false,
+    "hangul": [
+      "봉"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        8
+      ],
+      [
+        "VN",
+        2
+      ],
+      [
+        "CN",
+        2
+      ]
+    ]
+  },
+  "jee": {
+    "real_korean": 11,
+    "real_foreign": 4,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.7188,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "PK",
+        2
+      ],
+      [
+        "GB",
+        1
+      ],
+      [
+        "CN",
+        1
+      ]
+    ]
+  },
+  "keum": {
+    "real_korean": 11,
+    "real_foreign": 0,
+    "synthetic_korean_names": 429,
+    "korean_share": 0.9583,
+    "class2_eligible": true,
+    "hangul": [
+      "금"
+    ],
+    "top_foreign_countries": []
+  },
+  "sunwoo": {
+    "real_korean": 10,
+    "real_foreign": 0,
+    "synthetic_korean_names": 77,
+    "korean_share": 0.9545,
+    "class2_eligible": true,
+    "hangul": [
+      "선우"
+    ],
+    "top_foreign_countries": []
+  },
+  "kook": {
+    "real_korean": 10,
+    "real_foreign": 2,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.8077,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "IL",
+        1
+      ],
+      [
+        "AR",
+        1
+      ]
+    ]
+  },
+  "yuk": {
+    "real_korean": 10,
+    "real_foreign": 7,
+    "synthetic_korean_names": 425,
+    "korean_share": 0.5833,
+    "class2_eligible": true,
+    "hangul": [
+      "육"
+    ],
+    "top_foreign_countries": [
+      [
+        "HK",
+        3
+      ],
+      [
+        "CN",
+        3
+      ],
+      [
+        "TW",
+        1
+      ]
+    ]
+  },
+  "cheong": {
+    "real_korean": 9,
+    "real_foreign": 52,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.1532,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "SG",
+        19
+      ],
+      [
+        "MY",
+        14
+      ],
+      [
+        "CN",
+        9
+      ],
+      [
+        "MO",
+        7
+      ]
+    ]
+  },
+  "chin": {
+    "real_korean": 9,
+    "real_foreign": 130,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.0679,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "MY",
+        39
+      ],
+      [
+        "TW",
+        38
+      ],
+      [
+        "SG",
+        26
+      ],
+      [
+        "CN",
+        15
+      ]
+    ]
+  },
+  "pae": {
+    "real_korean": 9,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.95,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "myeong": {
+    "real_korean": 9,
+    "real_foreign": 0,
+    "synthetic_korean_names": 503,
+    "korean_share": 0.95,
+    "class2_eligible": true,
+    "hangul": [
+      "명"
+    ],
+    "top_foreign_countries": []
+  },
+  "ryoo": {
+    "real_korean": 9,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.95,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "yook": {
+    "real_korean": 9,
+    "real_foreign": 0,
+    "synthetic_korean_names": 425,
+    "korean_share": 0.95,
+    "class2_eligible": true,
+    "hangul": [
+      "육"
+    ],
+    "top_foreign_countries": []
+  },
+  "rho": {
+    "real_korean": 8,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9444,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "ga": {
+    "real_korean": 8,
+    "real_foreign": 2,
+    "synthetic_korean_names": 207,
+    "korean_share": 0.7727,
+    "class2_eligible": true,
+    "hangul": [
+      "가"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        1
+      ],
+      [
+        "VN",
+        1
+      ]
+    ]
+  },
+  "seon": {
+    "real_korean": 8,
+    "real_foreign": 0,
+    "synthetic_korean_names": 649,
+    "korean_share": 0.9444,
+    "class2_eligible": true,
+    "hangul": [
+      "선"
+    ],
+    "top_foreign_countries": []
+  },
+  "ro": {
+    "real_korean": 8,
+    "real_foreign": 2,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.7727,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "TW",
+        1
+      ],
+      [
+        "MX",
+        1
+      ]
+    ]
+  },
+  "eo": {
+    "real_korean": 8,
+    "real_foreign": 0,
+    "synthetic_korean_names": 341,
+    "korean_share": 0.9444,
+    "class2_eligible": true,
+    "hangul": [
+      "어"
+    ],
+    "top_foreign_countries": []
+  },
+  "kyung": {
+    "real_korean": 8,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9444,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "hyon": {
+    "real_korean": 8,
+    "real_foreign": 1,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.85,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "US",
+        1
+      ]
+    ]
+  },
+  "gi": {
+    "real_korean": 7,
+    "real_foreign": 1,
+    "synthetic_korean_names": 475,
+    "korean_share": 0.8333,
+    "class2_eligible": true,
+    "hangul": [
+      "기"
+    ],
+    "top_foreign_countries": [
+      [
+        "EG",
+        1
+      ]
+    ]
+  },
+  "youm": {
+    "real_korean": 7,
+    "real_foreign": 1,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.8333,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "SN",
+        1
+      ]
+    ]
+  },
+  "seung": {
+    "real_korean": 7,
+    "real_foreign": 0,
+    "synthetic_korean_names": 52,
+    "korean_share": 0.9375,
+    "class2_eligible": true,
+    "hangul": [
+      "승"
+    ],
+    "top_foreign_countries": []
+  },
+  "kweon": {
+    "real_korean": 7,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9375,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "suk": {
+    "real_korean": 6,
+    "real_foreign": 3,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.65,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "HR",
+        2
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "pyun": {
+    "real_korean": 6,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9286,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "gim": {
+    "real_korean": 6,
+    "real_foreign": 0,
+    "synthetic_korean_names": 12671,
+    "korean_share": 0.9286,
+    "class2_eligible": true,
+    "hangul": [
+      "김"
+    ],
+    "top_foreign_countries": []
+  },
+  "sul": {
+    "real_korean": 6,
+    "real_foreign": 1,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.8125,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "yum": {
+    "real_korean": 6,
+    "real_foreign": 2,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.7222,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        1
+      ],
+      [
+        "MO",
+        1
+      ]
+    ]
+  },
+  "yong": {
+    "real_korean": 6,
+    "real_foreign": 80,
+    "synthetic_korean_names": 295,
+    "korean_share": 0.0747,
+    "class2_eligible": false,
+    "hangul": [
+      "용"
+    ],
+    "top_foreign_countries": [
+      [
+        "MY",
+        36
+      ],
+      [
+        "CN",
+        21
+      ],
+      [
+        "SG",
+        15
+      ],
+      [
+        "TW",
+        4
+      ]
+    ]
+  },
+  "her": {
+    "real_korean": 6,
+    "real_foreign": 6,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.5,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "TW",
+        4
+      ],
+      [
+        "MY",
+        1
+      ],
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "joung": {
+    "real_korean": 6,
+    "real_foreign": 1,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.8125,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "IE",
+        1
+      ]
+    ]
+  },
+  "chi": {
+    "real_korean": 6,
+    "real_foreign": 155,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.0401,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "CN",
+        71
+      ],
+      [
+        "TW",
+        50
+      ],
+      [
+        "VN",
+        19
+      ],
+      [
+        "HK",
+        11
+      ]
+    ]
+  },
+  "goh": {
+    "real_korean": 6,
+    "real_foreign": 84,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.0714,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "SG",
+        43
+      ],
+      [
+        "MY",
+        36
+      ],
+      [
+        "AU",
+        2
+      ],
+      [
+        "TW",
+        2
+      ]
+    ]
+  },
+  "hahn": {
+    "real_korean": 5,
+    "real_foreign": 15,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.2619,
+    "class2_eligible": false,
+    "hangul": [],
+    "top_foreign_countries": [
+      [
+        "DE",
+        8
+      ],
+      [
+        "FR",
+        2
+      ],
+      [
+        "US",
+        2
+      ],
+      [
+        "SE",
+        1
+      ]
+    ]
+  },
+  "rha": {
+    "real_korean": 5,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9167,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "leem": {
+    "real_korean": 5,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9167,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "whang": {
+    "real_korean": 5,
+    "real_foreign": 0,
+    "synthetic_korean_names": 0,
+    "korean_share": 0.9167,
+    "class2_eligible": true,
+    "hangul": [],
+    "top_foreign_countries": []
+  },
+  "sagong": {
+    "real_korean": 4,
+    "real_foreign": 0,
+    "synthetic_korean_names": 85,
+    "korean_share": 0.9,
+    "class2_eligible": true,
+    "hangul": [
+      "사공"
+    ],
+    "top_foreign_countries": []
+  },
+  "jegal": {
+    "real_korean": 4,
+    "real_foreign": 0,
+    "synthetic_korean_names": 105,
+    "korean_share": 0.9,
+    "class2_eligible": true,
+    "hangul": [
+      "제갈"
+    ],
+    "top_foreign_countries": []
+  },
+  "hwangbo": {
+    "real_korean": 4,
+    "real_foreign": 0,
+    "synthetic_korean_names": 190,
+    "korean_share": 0.9,
+    "class2_eligible": true,
+    "hangul": [
+      "황보"
+    ],
+    "top_foreign_countries": []
+  },
+  "guk": {
+    "real_korean": 4,
+    "real_foreign": 0,
+    "synthetic_korean_names": 336,
+    "korean_share": 0.9,
+    "class2_eligible": true,
+    "hangul": [
+      "국"
+    ],
+    "top_foreign_countries": []
+  },
+  "namgung": {
+    "real_korean": 3,
+    "real_foreign": 0,
+    "synthetic_korean_names": 344,
+    "korean_share": 0.875,
+    "class2_eligible": true,
+    "hangul": [
+      "남궁"
+    ],
+    "top_foreign_countries": []
+  },
+  "seomun": {
+    "real_korean": 1,
+    "real_foreign": 0,
+    "synthetic_korean_names": 33,
+    "korean_share": 0.75,
+    "class2_eligible": true,
+    "hangul": [
+      "서문"
+    ],
+    "top_foreign_countries": []
+  },
+  "seonu": {
+    "real_korean": 1,
+    "real_foreign": 0,
+    "synthetic_korean_names": 77,
+    "korean_share": 0.75,
+    "class2_eligible": true,
+    "hangul": [
+      "선우"
+    ],
+    "top_foreign_countries": []
+  },
+  "pyeon": {
+    "real_korean": 1,
+    "real_foreign": 0,
+    "synthetic_korean_names": 316,
+    "korean_share": 0.75,
+    "class2_eligible": true,
+    "hangul": [
+      "편"
+    ],
+    "top_foreign_countries": []
+  },
+  "dan": {
+    "real_korean": 0,
+    "real_foreign": 24,
+    "synthetic_korean_names": 19,
+    "korean_share": 0.02,
+    "class2_eligible": false,
+    "hangul": [
+      "단"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        9
+      ],
+      [
+        "CN",
+        7
+      ],
+      [
+        "IL",
+        3
+      ],
+      [
+        "AU",
+        1
+      ]
+    ]
+  },
+  "gam": {
+    "real_korean": 0,
+    "real_foreign": 3,
+    "synthetic_korean_names": 110,
+    "korean_share": 0.125,
+    "class2_eligible": false,
+    "hangul": [
+      "감"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        3
+      ]
+    ]
+  },
+  "dong": {
+    "real_korean": 0,
+    "real_foreign": 233,
+    "synthetic_korean_names": 123,
+    "korean_share": 0.0021,
+    "class2_eligible": false,
+    "hangul": [
+      "동"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        202
+      ],
+      [
+        "TW",
+        16
+      ],
+      [
+        "VN",
+        11
+      ],
+      [
+        "SG",
+        2
+      ]
+    ]
+  },
+  "gyeon": {
+    "real_korean": 0,
+    "real_foreign": 0,
+    "synthetic_korean_names": 25,
+    "korean_share": 0.5,
+    "class2_eligible": true,
+    "hangul": [
+      "견"
+    ],
+    "top_foreign_countries": []
+  },
+  "si": {
+    "real_korean": 0,
+    "real_foreign": 16,
+    "synthetic_korean_names": 79,
+    "korean_share": 0.0294,
+    "class2_eligible": false,
+    "hangul": [
+      "시"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        10
+      ],
+      [
+        "VN",
+        3
+      ],
+      [
+        "TH",
+        1
+      ],
+      [
+        "TW",
+        1
+      ]
+    ]
+  },
+  "ho": {
+    "real_korean": 0,
+    "real_foreign": 329,
+    "synthetic_korean_names": 118,
+    "korean_share": 0.0015,
+    "class2_eligible": false,
+    "hangul": [
+      "호"
+    ],
+    "top_foreign_countries": [
+      [
+        "TW",
+        109
+      ],
+      [
+        "CN",
+        99
+      ],
+      [
+        "HK",
+        44
+      ],
+      [
+        "SG",
+        30
+      ]
+    ]
+  },
+  "bu": {
+    "real_korean": 0,
+    "real_foreign": 7,
+    "synthetic_korean_names": 199,
+    "korean_share": 0.0625,
+    "class2_eligible": false,
+    "hangul": [
+      "부"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        7
+      ]
+    ]
+  },
+  "paeng": {
+    "real_korean": 0,
+    "real_foreign": 0,
+    "synthetic_korean_names": 63,
+    "korean_share": 0.5,
+    "class2_eligible": true,
+    "hangul": [
+      "팽"
+    ],
+    "top_foreign_countries": []
+  },
+  "beom": {
+    "real_korean": 0,
+    "real_foreign": 0,
+    "synthetic_korean_names": 61,
+    "korean_share": 0.5,
+    "class2_eligible": true,
+    "hangul": [
+      "범"
+    ],
+    "top_foreign_countries": []
+  },
+  "gyeong": {
+    "real_korean": 0,
+    "real_foreign": 0,
+    "synthetic_korean_names": 305,
+    "korean_share": 0.5,
+    "class2_eligible": true,
+    "hangul": [
+      "경"
+    ],
+    "top_foreign_countries": []
+  },
+  "dang": {
+    "real_korean": 0,
+    "real_foreign": 26,
+    "synthetic_korean_names": 27,
+    "korean_share": 0.0185,
+    "class2_eligible": false,
+    "hangul": [
+      "당"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        16
+      ],
+      [
+        "CN",
+        7
+      ],
+      [
+        "TH",
+        1
+      ],
+      [
+        "TW",
+        1
+      ]
+    ]
+  },
+  "bok": {
+    "real_korean": 0,
+    "real_foreign": 1,
+    "synthetic_korean_names": 195,
+    "korean_share": 0.25,
+    "class2_eligible": false,
+    "hangul": [
+      "복"
+    ],
+    "top_foreign_countries": [
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "gal": {
+    "real_korean": 0,
+    "real_foreign": 19,
+    "synthetic_korean_names": 37,
+    "korean_share": 0.025,
+    "class2_eligible": false,
+    "hangul": [
+      "갈"
+    ],
+    "top_foreign_countries": [
+      [
+        "IL",
+        7
+      ],
+      [
+        "HU",
+        7
+      ],
+      [
+        "FR",
+        2
+      ],
+      [
+        "ES",
+        1
+      ]
+    ]
+  },
+  "jwa": {
+    "real_korean": 0,
+    "real_foreign": 0,
+    "synthetic_korean_names": 64,
+    "korean_share": 0.5,
+    "class2_eligible": true,
+    "hangul": [
+      "좌"
+    ],
+    "top_foreign_countries": []
+  },
+  "sa": {
+    "real_korean": 0,
+    "real_foreign": 22,
+    "synthetic_korean_names": 191,
+    "korean_share": 0.0217,
+    "class2_eligible": false,
+    "hangul": [
+      "사"
+    ],
+    "top_foreign_countries": [
+      [
+        "BR",
+        15
+      ],
+      [
+        "VN",
+        4
+      ],
+      [
+        "CN",
+        1
+      ],
+      [
+        "PK",
+        1
+      ]
+    ]
+  },
+  "bin": {
+    "real_korean": 0,
+    "real_foreign": 29,
+    "synthetic_korean_names": 98,
+    "korean_share": 0.0167,
+    "class2_eligible": false,
+    "hangul": [
+      "빈"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        13
+      ],
+      [
+        "SG",
+        8
+      ],
+      [
+        "MY",
+        3
+      ],
+      [
+        "IL",
+        2
+      ]
+    ]
+  },
+  "gan": {
+    "real_korean": 0,
+    "real_foreign": 79,
+    "synthetic_korean_names": 47,
+    "korean_share": 0.0063,
+    "class2_eligible": false,
+    "hangul": [
+      "간"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        39
+      ],
+      [
+        "MY",
+        23
+      ],
+      [
+        "SG",
+        9
+      ],
+      [
+        "TW",
+        5
+      ]
+    ]
+  },
+  "sang": {
+    "real_korean": 0,
+    "real_foreign": 22,
+    "synthetic_korean_names": 36,
+    "korean_share": 0.0217,
+    "class2_eligible": false,
+    "hangul": [
+      "상"
+    ],
+    "top_foreign_countries": [
+      [
+        "VN",
+        11
+      ],
+      [
+        "CN",
+        6
+      ],
+      [
+        "MY",
+        2
+      ],
+      [
+        "SG",
+        1
+      ]
+    ]
+  },
+  "wang": {
+    "real_korean": 0,
+    "real_foreign": 2584,
+    "synthetic_korean_names": 432,
+    "korean_share": 0.0002,
+    "class2_eligible": false,
+    "hangul": [
+      "왕"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        1989
+      ],
+      [
+        "TW",
+        558
+      ],
+      [
+        "SG",
+        10
+      ],
+      [
+        "HK",
+        7
+      ]
+    ]
+  },
+  "du": {
+    "real_korean": 0,
+    "real_foreign": 222,
+    "synthetic_korean_names": 109,
+    "korean_share": 0.0022,
+    "class2_eligible": false,
+    "hangul": [
+      "두"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        188
+      ],
+      [
+        "TW",
+        17
+      ],
+      [
+        "VN",
+        14
+      ],
+      [
+        "MY",
+        1
+      ]
+    ]
+  },
+  "hyeong": {
+    "real_korean": 0,
+    "real_foreign": 0,
+    "synthetic_korean_names": 140,
+    "korean_share": 0.5,
+    "class2_eligible": true,
+    "hangul": [
+      "형"
+    ],
+    "top_foreign_countries": []
+  },
+  "mok": {
+    "real_korean": 0,
+    "real_foreign": 21,
+    "synthetic_korean_names": 171,
+    "korean_share": 0.0227,
+    "class2_eligible": false,
+    "hangul": [
+      "목"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        8
+      ],
+      [
+        "HK",
+        5
+      ],
+      [
+        "SG",
+        3
+      ],
+      [
+        "TW",
+        2
+      ]
+    ]
+  },
+  "pi": {
+    "real_korean": 0,
+    "real_foreign": 3,
+    "synthetic_korean_names": 140,
+    "korean_share": 0.125,
+    "class2_eligible": false,
+    "hangul": [
+      "피"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        2
+      ],
+      [
+        "ES",
+        1
+      ]
+    ]
+  },
+  "eum": {
+    "real_korean": 0,
+    "real_foreign": 0,
+    "synthetic_korean_names": 106,
+    "korean_share": 0.5,
+    "class2_eligible": true,
+    "hangul": [
+      "음"
+    ],
+    "top_foreign_countries": []
+  },
+  "on": {
+    "real_korean": 0,
+    "real_foreign": 5,
+    "synthetic_korean_names": 101,
+    "korean_share": 0.0833,
+    "class2_eligible": false,
+    "hangul": [
+      "온"
+    ],
+    "top_foreign_countries": [
+      [
+        "CN",
+        2
+      ],
+      [
+        "HK",
+        1
+      ],
+      [
+        "MY",
+        1
+      ],
+      [
+        "VN",
+        1
+      ]
+    ]
+  }
+}

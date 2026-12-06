@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-30T14:08:39.748980+00:00",
+  "task": "korean_name_pattern_3class",
+  "registry_sha256": "d8d8f68fcbda0bea1fd321465b26390c388649dc9c436da682c786eef8f605e7",
+  "origin_sha256": {
+    "wikidata": "38c303cd386b2ef9aabba46af30cc7e829538d8b556c582f614cdf3838d0e2af",
+    "sports_foreign": "547deb162f9fccc0997e789606fcb7f686acb72923b7804bf632cdb9be6a1ab3",
+    "nvidia_foreign": "6be7f29159f6439256751df3435e84fd8f6523a5c0df3b6d4b07d2633c757e88",
+    "nvidia_korean": "5dbf38ec771e92313a0df69e308910d1450e2a427a0f96576812835c917ab97c"
+  },
+  "counts": {
+    "korean_surname_keys": 200,
+    "class2_eligible_surnames": 152,
+    "western_given": 7677,
+    "ambiguous_given": 141,
+    "uncertain_given": 1139,
+    "korean_given_synthetic_joined": 21013,
+    "korean_given_real_tokens": 10820,
+    "korean_real_syllables": 422,
+    "western_given_tokens_total": 752059,
+    "filter_group_tokens_total": {
+      "east_asia": 104827,
+      "south_asia": 509486,
+      "mena_other": 51239
+    }
+  },
+  "files": {
+    "policy.json": "43c24abd58a695b4de35dc185bce48540f402a8f4f4559d68eba573a90025902",
+    "surnames.json": "f02c280b675991919870231aa4987fd9023de614b1d6ecb013e804ec9c627491",
+    "western_given.json": "d1931c87a44223265c9340a98b42446b4533fa9d2886fb65124404cfe225cc9d",
+    "ambiguous_given.json": "295dd9b974b905997e0c36cc2ed94f1d521f3d38031f2df7f86b29aeba987735",
+    "uncertain_given.json": "835c8c5ac13d675e2c9356848d402c989643496ef8952355f7021c3c95c7a73e",
+    "korean_given.json": "b08142df21e0b13f0af65dc7993dc89265fa697ed50902ee24d48ad838ed5f4e"
+  }
+}

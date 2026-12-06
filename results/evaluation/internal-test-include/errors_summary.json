@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-06T16:19:52.995203+00:00",
+  "model_run": "qwen3-lora",
+  "evaluation_id": "internal-test-include",
+  "benchmark_path": "results/evaluation/internal-test-include/truth.jsonl",
+  "benchmark_sha256": "5f284e8154646b9d69b358c6db5308903f9d2b5571596803506463d59bbabf9b",
+  "predictions_sha256": "73f745245b74308fd73fb76fb853fa7d2494f9824743cca0b1672f6f3ba3ab9d",
+  "text_field": "text",
+  "score_field": "policy_label",
+  "threshold": 0.5,
+  "total_rows": 421232,
+  "error_rows": 351,
+  "error_rate": 0.0008332700269685114,
+  "confusion_matrix": {
+    "tp": 154271,
+    "tn": 266610,
+    "fp": 234,
+    "fn": 117
+  },
+  "files": {
+    "errors.jsonl": {
+      "sha256": "62adf463468d4b1b9afa6ab7d056c3d55b292c9e48bb3b499e1df01071ddbfe7"
+    },
+    "false_negatives.jsonl": {
+      "sha256": "c75b8e8a848dfa0bfab43f84837ca599f560ab22ee0f77116bb23ee4bc01f775"
+    },
+    "false_positives.jsonl": {
+      "sha256": "c53062ebf911aa120985ecc3eaa295eb1813deb4c753c89b6063da52b7c505ee"
+    },
+    "ERRORS.md": {
+      "sha256": "bdff08e5d8f321b7fe531dde817bc4e2a045d4f90cf28d35c88180da7e97c629"
+    }
+  }
+}
