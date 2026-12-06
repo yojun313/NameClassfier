@@ -1,0 +1,35 @@
+# From the repository root:
+#   docker compose -f web/docker-compose.yml up -d --build
+# The first start downloads the model (1.2 GB) into the `hf-cache` volume.
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+      args:
+        TORCH_INDEX: ${TORCH_INDEX:-https://download.pytorch.org/whl/cpu}
+    image: name-pattern-web
+    restart: unless-stopped
+    ports:
+      - "${PUBLISH_PORT:-8000}:8000"
+    environment:
+      MODEL: ${MODEL:-yojun313/korean-name-pattern-qwen3-0.6b}
+      DEVICE: ${DEVICE:-auto}
+      MAX_NAMES: ${MAX_NAMES:-1000}
+      ALLOW_ORIGINS: ${ALLOW_ORIGINS:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - hf-cache:/cache
+      # To serve a model from disk instead of the Hub, mount it and set MODEL=/model:
+      # - ../models/korean-name-pattern-qwen3-0.6b:/model:ro
+    # GPU: build with TORCH_INDEX=https://download.pytorch.org/whl/cu126 and uncomment.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  hf-cache:

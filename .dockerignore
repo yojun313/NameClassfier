@@ -1,0 +1,6 @@
+# Only predict.py and web/ are needed to build the web image.
+*
+!predict.py
+!web/app.py
+!web/requirements.txt
+!web/static/

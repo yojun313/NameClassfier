@@ -33,6 +33,7 @@ The model is Qwen3-0.6B-Base with a LoRA adapter and a 3-class head. On a held-o
 - [Results](#results)
 - [Data](#data)
 - [Training and evaluation](#training-and-evaluation)
+- [Web app](#web-app)
 - [Publishing the model](#publishing-the-model)
 - [Character n-gram language model](#character-n-gram-language-model)
 - [Repository layout](#repository-layout)
@@ -298,6 +299,21 @@ uv run python src/qwen3_lora/evaluate.py \
 shares a name or a name group with the training data, and it writes metrics and per-name
 predictions. `predict.py --eval` is the lighter check on the published model.
 
+## Web app
+
+`web/` is a small site for the model: classify pasted names or a `.txt` / `.csv` file, switch the
+policy and threshold, download the table, browse the test-set results and every misclassified
+name, and call the same JSON API from scripts.
+
+```bash
+uv run --group web python web/app.py                      # http://localhost:8000
+docker compose -f web/docker-compose.yml up -d --build    # on another server, nothing else needed
+```
+
+The Docker image holds only `predict.py` and `web/` with CPU PyTorch, and downloads the model from
+the Hub on first start. Settings, GPU use, systemd and an nginx example are in
+[`web/README.md`](web/README.md).
+
 ## Publishing the model
 
 ```bash
@@ -370,6 +386,7 @@ results/
   charlm/                  metrics, validation tables and per-name predictions
 datasets/                  labeling rules, dataset card and manifests (data files are not in Git)
 testsets/                  shared test set
+web/                       web app: FastAPI server, static page, Dockerfile, deployment examples
 presentations/             slides (pptx, pdf) and speaker scripts
 docs/                      paper, character n-gram LM report
 ```

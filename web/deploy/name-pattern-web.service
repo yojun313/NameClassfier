@@ -1,0 +1,20 @@
+# systemd unit for running the web app without Docker.
+# Edit User and WorkingDirectory, then:
+#   sudo cp web/deploy/name-pattern-web.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now name-pattern-web
+[Unit]
+Description=Korean name-pattern classifier web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/NameClassfier
+ExecStart=/opt/NameClassfier/.venv/bin/python web/app.py
+Restart=on-failure
+RestartSec=5
+# Settings are read from web/.env; values set here take precedence.
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

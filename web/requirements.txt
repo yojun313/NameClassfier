@@ -1,0 +1,7 @@
+# Runtime dependencies of the web app (used by the Dockerfile).
+# PyTorch is installed separately so that the CPU or CUDA build can be chosen.
+transformers>=4.56,<5
+safetensors>=0.4
+huggingface_hub>=0.30
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
