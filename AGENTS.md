@@ -1,11 +1,13 @@
 # Working rules for this repository
 
 - Everything in the repository is written in English: code, comments, documentation, commit messages.
-- The released model is `results`. Do not overwrite its files. A new training
-  run writes to a new folder (for example `runs/<name>/`), never into `results/`.
+- Code, tools and results are grouped by method: `src/<method>/`, `tools/<method>/`, `results/<method>/`.
+  The methods are `qwen3_lora` and `charlm`.
+- The released results are under `results/`. Do not overwrite them. A new training
+  run writes to a new folder (for example `runs/<name>/`), never into `results/qwen3_lora/`.
 - The owner starts GPU training and GPU evaluation himself. Do not launch either unless asked.
 - Classes: 0 non-Korean, 1 Korean, 2 Western given name + Korean surname. Labels come from
-  `tools/three_class_labels.py` and the dictionaries in `datasets/label_policy/`, never
+  `tools/data/three_class_labels.py` and the dictionaries in `datasets/label_policy/`, never
   from a model. A change to the rules or thresholds means a new policy ID and a new dataset version.
 - Binary decisions are derived from the class probabilities: include = P(1) + P(2), exclude = P(1),
   threshold 0.5.

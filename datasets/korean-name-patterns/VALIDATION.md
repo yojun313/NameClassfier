@@ -273,7 +273,7 @@ uv run --locked python tools/audit_labels.py sample
 Reads all three splits without the LLM and checks the 8 items in 3.1.
 
 - Rule-to-label mapping: K1→1, K2·F2·A2→2, F0·F1·F3→0
-- Same-spelling comparison uses `group_key` in `src/common.py` (a spelling key with case and similar differences normalized).
+- Same-spelling comparison uses `group_key` in `src/qwen3_lora/common.py` (a spelling key with case and similar differences normalized).
 - The check passes when the violation count is 0 on every item.
 
 ### 4.5 `lexicon` · dictionary audit
@@ -569,9 +569,9 @@ The surname-first class 2 problem did not surface in the LLM audit. Looking at a
 
 ### When fixing labels
 
-The principle is to create a new policy and a new dataset version. However, for the 2026-12-04 removal of surname-first class 2 rows, by a project decision the version ID was not changed and this folder was edited directly (`tools/prune_surname_first.py`). The dictionaries and rules of the label policy are unchanged.
+The principle is to create a new policy and a new dataset version. However, for the 2026-12-04 removal of surname-first class 2 rows, by a project decision the version ID was not changed and this folder was edited directly (`tools/data/prune_surname_first.py`). The dictionaries and rules of the label policy are unchanged.
 
-Rebuilding this version with `tools/three_class_labels.py build` gives the state before the removal, because `recipe.json` still contains the `surname + given name` form. After a rebuild, `tools/prune_surname_first.py` must be run to match the current state.
+Rebuilding this version with `tools/data/three_class_labels.py build` gives the state before the removal, because `recipe.json` still contains the `surname + given name` form. After a rebuild, `tools/data/prune_surname_first.py` must be run to match the current state.
 
 Changes to the dictionaries or rules follow the sequence below.
 
@@ -584,7 +584,7 @@ uv run --locked python tools/audit_labels.py invariants --dataset <new version>
 uv run --locked python tools/audit_labels.py sample --dataset <new version>
 ```
 
-For creating policies and dataset versions, see `tools/three_class_labels.py` and `datasets/label_policy/README.md`. The binary base dataset and the raw sources are not included in this release, so the dataset cannot be rebuilt from this repository alone.
+For creating policies and dataset versions, see `tools/data/three_class_labels.py` and `datasets/label_policy/README.md`. The binary base dataset and the raw sources are not included in this release, so the dataset cannot be rebuilt from this repository alone.
 
 ## 10. Change log
 

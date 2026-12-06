@@ -10,7 +10,7 @@ Prediction target: three-class classification of the Korean naming and romanizat
 
 - Base: an earlier binary-labeled (0/1) version of the same sources. The split of each base row and the exclusion of the binary benchmark are kept as they were. The base version and the raw sources are not included in this release, so the dataset cannot be rebuilt from this repository alone.
 - Label policy: `datasets/label_policy`. Labels were assigned from the source class and dictionary rules. No model was used.
-- Build tool: `tools/three_class_labels.py`. The recipe is `recipe.json`.
+- Build tool: `tools/data/three_class_labels.py`. The recipe is `recipe.json`.
 - Label validation results and method: [VALIDATION.md](VALIDATION.md)
 - Two revisions on 2026-12-04: 28,822 class 2 rows with the surname first were removed, and 62,365 rows were taken out of the test split to create the three-class shared test set `testsets/shared-test-set`. All figures below are after both revisions. Details are in [Word order of class 2](#word-order-of-class-2), [Shared test set](#shared-test-set) and [Revision history](#revision-history).
 
@@ -157,7 +157,7 @@ Both are "Korean surname spelling + Western word", so the string alone cannot te
 
 - Rows were drawn by name group. The other 32,365 spellings of the drawn names were also removed from the test split, so the names in the shared test set appear nowhere in the train, validation or test split of this version.
 - Train and validation were not changed. Only the test split shrank, from 483,597 rows to 421,232 rows.
-- It is recorded under `benchmarks` in the `manifest.json` of this version. A model trained on this version can be evaluated on it with `src/evaluate.py`.
+- It is recorded under `benchmarks` in the `manifest.json` of this version. A model trained on this version can be evaluated on it with `src/qwen3_lora/evaluate.py`.
 - The composition, fields, evaluation commands and limitations are in `testsets/shared-test-set/README.md`.
 
 ## Limitations of this composition
@@ -229,7 +229,7 @@ Main fields:
 
 ### 2026-12-04: removal of surname-first rows from class 2
 
-- Tool: `tools/prune_surname_first.py`. The version ID was not changed and the files in this folder were edited directly.
+- Tool: `tools/data/prune_surname_first.py`. The version ID was not changed and the files in this folder were edited directly.
 - Removed: 28,822 rows (R1 28,535 / R2 259 / R3 28). Total 4,879,854 rows → 4,851,032 rows, class 2 191,195 rows → 162,373 rows (before the shared test set was separated).
 - Rows removed per split: train 22,934 / validation 2,778 / test 3,110. The split assignment of the remaining rows is unchanged.
 - Changed files: `dataset.jsonl`, `train.jsonl`, `validation.jsonl`, `test.jsonl`, and the hashes and row counts in `manifest.json`. The per-class copy of class 2 and the dataset registry entry were also updated at the time. Neither is included in this release.
@@ -237,7 +237,7 @@ Main fields:
 
 ### 2026-12-04: separation of the shared test set
 
-- Tool: `tools/make_shared_test_set.py`. It was run after the removal above.
+- Tool: `tools/data/make_shared_test_set.py`. It was run after the removal above.
 - 62,365 rows were removed from the test split: the 30,000 rows of the shared test set and 32,365 other spellings of those names. Total 4,851,032 rows → 4,788,667 rows, test 483,597 rows → 421,232 rows.
 - Train and validation were not changed.
 - Changed files: `dataset.jsonl`, `test.jsonl`, `manifest.json` (`benchmarks` entry added). The three per-class copies and the dataset registry entry were also updated at the time. Neither is included in this release.

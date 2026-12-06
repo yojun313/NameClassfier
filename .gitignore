@@ -17,7 +17,7 @@ __pycache__/
 # Model weights live on the Hugging Face Hub (see README)
 /models/
 /hf_export/
-/results/model/
+/results/qwen3_lora/model/
 /runs/
 *.safetensors
 *.bin
@@ -29,10 +29,10 @@ __pycache__/
 !/testsets/shared-test-set/test.jsonl
 
 # Large evaluation outputs and logs
-/results/evaluation/*/predictions.jsonl
-/results/evaluation/*/truth.jsonl
-/results/evaluation/*/viewer.json
-/results/logs/
+/results/qwen3_lora/evaluation/*/predictions.jsonl
+/results/qwen3_lora/evaluation/*/truth.jsonl
+/results/qwen3_lora/evaluation/*/viewer.json
+/results/qwen3_lora/logs/
 *.log
 
 # LaTeX build files
@@ -45,3 +45,8 @@ __pycache__/
 
 # Local web viewer, not part of the release
 /test_server/
+
+# Character n-gram LM: regenerable outputs
+/results/charlm/cache/
+/results/charlm/model.pkl
+/results/charlm/test_predictions.csv

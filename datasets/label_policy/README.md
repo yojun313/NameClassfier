@@ -1,6 +1,6 @@
 # Three-class label policy
 
-Generated and used by `tools/three_class_labels.py`. Labels are assigned from the source class and dictionary rules. No model is used.
+Generated and used by `tools/data/three_class_labels.py`. Labels are assigned from the source class and dictionary rules. No model is used.
 
 | Class | Meaning | Examples |
 |---|---|---|
@@ -46,9 +46,9 @@ Excluded rows are kept with their reason in `excluded_by_policy.jsonl` of the da
 ## Commands
 
 ```bash
-uv run --locked python tools/three_class_labels.py policy --output datasets/label_policy_new
-uv run --locked python tools/three_class_labels.py stats --recipe datasets/korean-name-patterns/recipe.json
-uv run --locked python tools/three_class_labels.py build --recipe datasets/korean-name-patterns/recipe.json
+uv run --locked python tools/data/three_class_labels.py policy --output datasets/label_policy_new
+uv run --locked python tools/data/three_class_labels.py stats --recipe datasets/korean-name-patterns/recipe.json
+uv run --locked python tools/data/three_class_labels.py build --recipe datasets/korean-name-patterns/recipe.json
 ```
 
 Policies and dataset versions are not overwritten. A change to a rule or threshold requires a new policy ID and a new dataset version.
@@ -58,4 +58,4 @@ The binary base dataset and the raw sources are not included in this release, so
 ## Decision log
 
 - 2026-12-02: Names that contain both a Western given name and a Korean given name (`Daniel Minsoo Kim`, `Minsoo Daniel Kim`) stay in class 2. In label validation the LLM mostly judged this type as class 1 (34% agreement on synthetic rows with three or more words), but the criterion "class 2 if the given-name part contains a Western given name and the surname is class-2-eligible" is applied as is. The same definition was added to the LLM judging criteria of the validation script (not included in this release). The validation result from before this change (the `sample` audit on the test split with `codex/gpt-5.6-luna`) was judged without this definition.
-- 2026-12-04: Class 2 contains only spellings with the given name first and the surname last. This matches the assumption that the input is in `given name + surname` order. Surname-first class 2 names (`Lee Vicki`) have the same shape as foreign-source names such as `Kim Wilson` (last word is the surname, class 0), so the labels conflicted. The 28,822 affected rows were removed from `korean-name-patterns`: 28,535 synthetic rows of the `surname_given` form (R1), 259 Korean-source K2 rows with the surname first (R2), and 28 foreign-source F2 rows with the surname first (R3). They were excluded, not moved to class 0. Class 1 keeps both word orders. By a project decision, no new version was created and `korean-name-patterns` was edited directly (`tools/prune_surname_first.py`). The dictionaries and rule files in this policy folder were not changed. As a result, running only `three_class_labels.py build` produces the state before the removal, and the prune tool must be run afterwards. In the next policy (a new policy), `surname_given` will be dropped from the synthetic forms and a surname-position condition will be added to rules K2 and F2.
+- 2026-12-04: Class 2 contains only spellings with the given name first and the surname last. This matches the assumption that the input is in `given name + surname` order. Surname-first class 2 names (`Lee Vicki`) have the same shape as foreign-source names such as `Kim Wilson` (last word is the surname, class 0), so the labels conflicted. The 28,822 affected rows were removed from `korean-name-patterns`: 28,535 synthetic rows of the `surname_given` form (R1), 259 Korean-source K2 rows with the surname first (R2), and 28 foreign-source F2 rows with the surname first (R3). They were excluded, not moved to class 0. Class 1 keeps both word orders. By a project decision, no new version was created and `korean-name-patterns` was edited directly (`tools/data/prune_surname_first.py`). The dictionaries and rule files in this policy folder were not changed. As a result, running only `three_class_labels.py build` produces the state before the removal, and the prune tool must be run afterwards. In the next policy (a new policy), `surname_given` will be dropped from the synthetic forms and a surname-position condition will be added to rules K2 and F2.

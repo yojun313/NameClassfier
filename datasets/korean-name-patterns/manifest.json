@@ -103,7 +103,7 @@
   "revisions": [
     {
       "at": "2026-12-03T18:09:13.439197+00:00",
-      "tool": "tools/prune_surname_first.py",
+      "tool": "tools/data/prune_surname_first.py",
       "change": "removed class-2 rows whose surname comes first; class 2 is fixed to given-name-first order",
       "removed": {
         "R1_class2_synthetic_surname_first": 28535,
@@ -116,7 +116,7 @@
     },
     {
       "at": "2026-12-03T18:20:06.169222+00:00",
-      "tool": "tools/make_shared_test_set.py",
+      "tool": "tools/data/make_shared_test_set.py",
       "change": "moved 30000 test rows to the common test set shared-test-set; dropped 32365 other spellings of the same names from the test split",
       "common_test": {
         "id": "shared-test-set",

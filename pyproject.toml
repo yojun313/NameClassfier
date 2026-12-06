@@ -29,3 +29,9 @@ reporting = [
     "matplotlib==3.11.2",
     "python-pptx==1.0.2",
 ]
+# Only for char_ngram_lm/ (the character n-gram language model).
+charlm = [
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+]

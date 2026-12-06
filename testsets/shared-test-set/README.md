@@ -3,7 +3,7 @@
 A test set for comparing models and methods on the same basis. None of its names appear in the train, validation or internal test split of `korean-name-patterns`.
 
 - File: `test.jsonl` (30,000 rows, 10,000 per class)
-- Created: 2026-12-04 with `tools/make_shared_test_set.py`, seed 42
+- Created: 2026-12-04 with `tools/data/make_shared_test_set.py`, seed 42
 - Labels: rules and dictionaries of `datasets/label_policy`. The labels were not assigned by people.
 - The existing binary benchmark `testsets/binary-benchmark.jsonl` (30,550 rows) is unchanged and shares no names with this file.
 
@@ -61,10 +61,10 @@ If you train on other data, you must remove the names in this file and in `held_
 For the three-class model trained on `korean-name-patterns`:
 
 ```bash
-uv run python src/evaluate.py --model-dir results/model/final --test-file testsets/shared-test-set/test.jsonl --output-dir <output dir> --policy include
+uv run python src/qwen3_lora/evaluate.py --model-dir results/qwen3_lora/model/final --test-file testsets/shared-test-set/test.jsonl --output-dir <output dir> --policy include
 ```
 
-Run it again with `--policy exclude` and a different output directory for the exclude policy. The stored results in `results/evaluation/` are `shared-test-include` and `shared-test-exclude`, and each folder contains the error files. The model is also available on Hugging Face as `yojun313/korean-name-pattern-qwen3-0.6b`.
+Run it again with `--policy exclude` and a different output directory for the exclude policy. The stored results in `results/qwen3_lora/evaluation/` are `shared-test-include` and `shared-test-exclude`, and each folder contains the error files. The model is also available on Hugging Face as `yojun313/korean-name-pattern-qwen3-0.6b`.
 
 Quick check:
 
