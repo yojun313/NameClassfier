@@ -1,6 +1,6 @@
 # 로마자 이름의 한국어 작명·표기 패턴 3분류: 데이터 구축과 세 가지 분류 방법의 비교
 
-Mose Kim, Yojun Moon, Minsu Kim
+Yojun Moon, Mose Kim, Minsu Kim
 
 POSTECH CSED490E Introduction to Natural Language Processing
 

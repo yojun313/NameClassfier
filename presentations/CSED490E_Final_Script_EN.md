@@ -113,16 +113,22 @@ Most of the test set is synthetic, so here are the real people only. On the 1,20
 
 Two gaps remain. Only 11 real people are in class 2, so we cannot say how well real overseas-Korean names are handled. And on our older binary benchmark of real people, only the character model has been run; it reaches F1 0.968, with most false positives on Chinese names.
 
-## Slide 20 — Limitations (0:40)
+## Slide 20 — PCSS run (0:45)
 
-The limitations follow from that. The test set is mostly synthetic and labeled by the same rules as the training data, so these numbers are not performance in use. The classes are balanced, while DBLP is mostly non-Korean, so precision will be lower. We have no human-labeled reference. Class 2 covers only the given-name-first order. And we have not yet tested on real DBLP names or against the Grok API.
+Finally, we ran the Qwen model on the real PCSS list: 4.1 million DBLP author names. About 3% come out Korean and 0.27% as class 2. The whole list took about 31 minutes; a single RTX A4000 classifies more than 3,000 names per second, and a 48-core CPU about 270.
 
-## Slide 21 — Conclusions (0:50)
+For 616 thousand of these names we have the current Grok score, and the two agree on 99.3%. Of the 2,595 names the model newly counts as Korean, 856 are class 2, such as Rachel Lee, which Grok scored around 0.3 or 0.4. That is the policy difference, not an error. Some new class-1 calls are Chinese names, our known weak spot, and among the dropped names there are both corrections, like Kim Bruce, and misses. Nobody has reviewed these disagreements yet.
+
+## Slide 21 — Limitations (0:40)
+
+The limitations follow from that. The test set is mostly synthetic and labeled by the same rules as the training data, so these numbers are not performance in use. The classes are balanced, while DBLP is mostly non-Korean, so precision will be lower. We have no human-labeled reference. Class 2 covers only the given-name-first order. And on real DBLP names we have only measured agreement with Grok; nobody has checked the disagreements by hand.
+
+## Slide 22 — Conclusions (0:50)
 
 To conclude. We built a three-class dataset of 4.79 million names and a shared test set with no overlap with the training data, and compared three methods under one protocol.
 
 All three reach a macro F1 of about 0.99. The pretrained model and the feature-engineered linear model are indistinguishable here, and a character language model comes within 0.6 points after 16 seconds of training. For this task, reading the name word by word mattered more than pretraining: that single idea lifted class-2 F1 in both lightweight models. The errors that remain come from the task itself.
 
-## Slide 22 — Closing (0:10)
+## Slide 23 — Closing (0:10)
 
 That is all from us. Thank you for listening. We are happy to take questions.

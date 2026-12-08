@@ -1,6 +1,6 @@
 # Three-Class Classification of Korean Naming and Romanization Patterns in Romanized Names: Data Construction and Comparison of Three Classification Methods
 
-Mose Kim, Yojun Moon, Minsu Kim
+Yojun Moon, Mose Kim, Minsu Kim
 
 POSTECH CSED490E Introduction to Natural Language Processing
 

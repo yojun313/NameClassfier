@@ -455,7 +455,7 @@ text(
     5.65,
     10,
     0.7,
-    ["Introduction to Natural Language Processing", "Mose Kim, Yojun Moon, Minsu Kim"],
+    ["Introduction to Natural Language Processing", "Yojun Moon, Mose Kim, Minsu Kim"],
     15,
     "C2CDE0",
 )
@@ -1718,7 +1718,109 @@ text(
     space=5,
 )
 
-# 20 ─ Limitations
+# 20 ─ PCSS run
+s = new("Qwen + LoRA on all 4.1 million PCSS author names")
+text(s, X0, 1.55, 5.6, 0.25, "Predicted class, 4,112,253 DBLP names", 12, MUTED, True)
+yb = table(
+    s,
+    X0,
+    1.9,
+    [3.8, 1.2, 0.95],
+    [
+        ["Class", "Names", "Share"],
+        ["0  non-Korean", "3,978,130", "96.74%"],
+        ["1  Korean", "123,039", "2.99%"],
+        ["2  Western given + Korean surname", "11,084", "0.27%"],
+    ],
+    14,
+    0.44,
+    [L, R, R],
+)
+text(s, X0, yb + 0.4, 5.6, 0.25, "Speed", 12, MUTED, True)
+yb = table(
+    s,
+    X0,
+    yb + 0.75,
+    [3.95, 2.0],
+    [
+        ["Hardware", "Names per second"],
+        ["GPU, RTX A4000", "{{3,000+}}"],
+        ["CPU, Xeon Gold 6442Y (48 cores)", "about 270"],
+    ],
+    14,
+    0.44,
+    [L, R],
+)
+text(
+    s,
+    X0,
+    yb + 0.15,
+    5.6,
+    0.5,
+    "The whole list took 1,833 s, about 31 minutes, with no external request.",
+    13,
+    INK,
+)
+
+x, w = 6.95, 5.73
+text(s, x, 1.55, w, 0.25, "Against the current Grok scores (Korean if score ≥ 0.5)", 12, MUTED, True)
+text(s, x, 1.85, 2.2, 0.75, "99.34%", 36, RED, True)
+text(
+    s,
+    x + 2.3,
+    1.93,
+    w - 2.3,
+    0.7,
+    "same decision on the 616,508 names that already had a score (include policy, P(1) + P(2) ≥ 0.5)",
+    13,
+    INK,
+)
+yb = table(
+    s,
+    x,
+    2.85,
+    [4.33, 1.4],
+    [
+        ["Decision changed", "Names"],
+        ["Newly counted as Korean", "2,595"],
+        ["      predicted class 1", "1,734"],
+        ["      predicted class 2", "856"],
+        ["      predicted class 0, but P(1) + P(2) ≥ 0.5", "5"],
+        ["No longer counted as Korean", "1,459"],
+    ],
+    14,
+    0.37,
+    [L, R],
+    bold={(1, 0), (5, 0), (1, 1), (5, 1)},
+    color={(i, j): MUTED for i in (2, 3, 4) for j in (0, 1)},
+)
+text(
+    s,
+    x,
+    yb + 0.15,
+    w,
+    1.7,
+    [
+        "**Class 2 is mostly a policy difference.** Rachel Lee, William Seo: Grok gave most of these 0.3–0.4.",
+        "**Some new class-1 calls are Chinese names,** such as Junyu Wang and Huihui Sun, the known weak spot.",
+        "**Dropped names go both ways.** Kim Bruce and Lee Spector are right; Jinkyu Yim and S. H. Rhee look like misses.",
+    ],
+    12,
+    INK,
+    space=6,
+)
+text(
+    s,
+    X0,
+    6.74,
+    W0,
+    0.3,
+    "3,495,745 names had no Grok score. The disagreements have not been reviewed by a person; the examples were picked by hand.",
+    10,
+    MUTED,
+)
+
+# 21 ─ Limitations
 s = new("Limitations")
 rows = [
     [
@@ -1742,8 +1844,8 @@ rows = [
         "Some features were designed after looking at errors on the shared test set.",
     ],
     [
-        "No end-to-end comparison",
-        "We did not evaluate on real DBLP names or against the Grok API workflow.",
+        "No human check on real names",
+        "On real DBLP names we only measured agreement with the Grok scores; nobody has reviewed the disagreements.",
     ],
 ]
 table(
@@ -1759,7 +1861,7 @@ table(
     heights=[0.78, 0.78, 0.95, 0.72, 0.72, 0.72],
 )
 
-# 21 ─ Conclusions
+# 22 ─ Conclusions
 s = new("Conclusions")
 items = [
     (
@@ -1805,7 +1907,7 @@ text(
     True,
 )
 
-# 22 ─ Closing (same treatment as the cover)
+# 23 ─ Closing (same treatment as the cover)
 s = new()
 s.background.fill.fore_color.rgb = rgb(INK)
 rect(s, 10, -1, 5.6, 5.6, "263756", None, oval=True)
@@ -1819,7 +1921,7 @@ text(
     5.65,
     10,
     0.7,
-    ["Korean Name-Pattern Classification", "Mose Kim, Yojun Moon, Minsu Kim"],
+    ["Korean Name-Pattern Classification", "Yojun Moon, Mose Kim, Minsu Kim"],
     15,
     "C2CDE0",
 )

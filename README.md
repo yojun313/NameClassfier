@@ -462,7 +462,7 @@ class 2, but on different names. The paper and the slides go through the compari
 
 ## Acknowledgements
 
-Course project for CSED490E, Introduction to Natural Language Processing, at POSTECH, by Mose Kim,
-Yojun Moon and Minsu Kim. Yojun Moon built the dataset, the shared test set and the Qwen3 + LoRA
+Course project for CSED490E, Introduction to Natural Language Processing, at POSTECH, by Yojun Moon,
+Mose Kim and Minsu Kim. Yojun Moon built the dataset, the shared test set and the Qwen3 + LoRA
 model; Mose Kim built the character n-gram language model; Minsu Kim built the linear SVM. The base model is
 [Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base) (Apache-2.0).
