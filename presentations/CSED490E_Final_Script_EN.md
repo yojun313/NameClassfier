@@ -1,134 +1,255 @@
-# CSED490E Final Presentation — Speaker Script (English)
+# **CSED490E Final Presentation — Speaker Script (English)**
 
-About 15 minutes at a normal speaking pace (roughly 2,000 words). Times in parentheses are targets per slide.
-The same text is stored in the speaker notes of `CSED490E_NameClassifier_Final.pptx`.
+## **Slide 1 — Title (0:20)**
 
-## Slide 1 — Title (0:20)
+Hello, today we're going to present our project on Korean name-pattern classification.
 
-Hello, we are presenting our project on Korean name-pattern classification. The talk has three parts: how we built the dataset and a shared test set, the three models we trained on it, and what the comparison tells us.
+I'll start by explaining how we built our dataset and test set. Then, we'll introduce the three models we trained and compare their performance.
 
-## Slide 2 — Motivation (0:45)
+## **Slide 2 — Motivation (0:45)**
 
-The starting point is PCSS, a POSTECH service for finding computer science researchers. To find Korean researchers, it takes author names from DBLP, sends each name to the Grok API, and a researcher reviews the candidates that come back.
+Our project started with PCSS, a service at POSTECH for finding computer science researchers. To identify Korean researchers, PCSS takes author names from DBLP and sends them to the Grok API one by one. A researcher then manually reviews the candidates.
 
-We wanted to replace that API call with a local model that looks only at the name string. Recall matters most here. If the model misses a name, nobody ever reviews it, but a false alarm is simply removed by the reviewer. I should say that we did not measure the cost of the current workflow, so this is our motivation, not a result.
+We wanted to see if we could replace the Grok API with a local model that uses only the author's name.
 
-## Slide 3 — Task (0:40)
+In this task, recall is especially important. If the model misses a Korean name, that researcher never gets reviewed. On the other hand, if the model incorrectly flags a name, the reviewer can simply filter it out.
 
-The input is one romanized name and the output is a naming pattern. Kim Minsoo and Min-soo Kim follow the Korean pattern. Wei Zhang and Susan Gilbert do not.
+## **Slide 3 — Task (0:40)**
 
-Two things to keep in mind. The label describes how the name is spelled; it is not a verified nationality. And the model sees nothing but the name. The difficult case is the last row, David Kim: a Western given name with a Korean surname. Whether that should count depends on who is using the system.
+The input to our model is a single romanized name. What we want to classify is the naming pattern.
 
-## Slide 4 — Three classes, two policies (0:45)
+For example, Kim Minsoo and Min-soo Kim follow a Korean naming pattern, while Wei Zhang and Susan Gilbert do not.
 
-So we did not force that decision into the labels. We use three classes: not Korean, Korean, and a third class for a Western given name followed by a Korean surname.
+One important point here is that we're classifying names, not determining people's actual nationality. The model has no information other than the name itself.
 
-The model outputs three probabilities, and the binary decision is made afterwards. If you want to include overseas-style names, the score is P(1) plus P(2). If you want to exclude them, the score is P(1). Both use a threshold of 0.5, so one model serves both policies. This is a change from our proposal, where the target was a continuous score, and the set of methods also changed.
+Now, look at the last example, David Kim. It has a Western given name and a Korean surname. Whether we should include this type of name depends on how the model will be used.
 
-## Slide 5 — Data (0:50)
+## **Slide 4 — Three classes, two policies (0:45)**
 
-The dataset has 4.79 million names from five sources. The core is real people: Wikidata, labeled by nationality, and official athlete lists. On top of that we added synthetic personas from NVIDIA for many countries, and synthetic Korean names.
+Instead of treating David Kim as either Korean or non-Korean, we decided to use three classes.
 
-Real Korean names were scarce, only about 23 thousand, so each synthetic Korean name was written in several romanizations. The surname can be Gang or Kang, the given name can be joined, hyphenated or split, and either part can come first. That gives about twelve spellings per name. In the end only 7.8 percent of the rows are real people, and none of the labels came from an LLM.
+Class 0 is non-Korean, class 1 is Korean, and class 2 is a Western given name followed by a Korean surname.
 
-## Slide 6 — Splits and labels (0:50)
+The model outputs a probability for each class, and we make the binary decision afterwards.
 
-With twelve spellings of the same name, a random split would leak. So we link all spellings of a name into one group and put the whole group into a single split. We also removed any group that touches our older binary benchmark, and groups whose labels disagreed.
+If we want to include overseas-style names, we add the probabilities of classes 1 and 2. If we want to exclude them, we only use the probability of class 1. In both cases, the threshold is 0.5.
 
-The three-class labels come from rules: the source tells us Korean or foreign, and two dictionaries, Korean surnames and Western given names, decide class 2. The sources had fewer than four thousand class-2 names, so we synthesized about 148 thousand. Two borderline rules are worth mentioning. Jacob Chang is class 0, because Chang is rarely Korean, and Kim Wilson is class 0, because the last token is the surname.
+This is slightly different from our original proposal, where we planned to predict a continuous score. The methods we ended up using also changed.
 
-## Slide 7 — Shared test set (0:50)
+## **Slide 5 — Data (0:50)**
 
-Three of us were training different models at the same time, so we needed one test set that nobody trains on. We carved thirty thousand names out of the test split, ten thousand per class.
+We collected about 4.79 million names from five different sources.
 
-We moved whole name groups, kept at most three spellings of each, and dropped the remaining spellings from the data entirely. About 21 percent are real people, which is higher than in the full dataset. One design choice matters later: the Western given names used in the synthetic class-2 rows never appear in class 2 of the training data. And we checked the overlap with train, validation and the internal test split: zero names, zero groups.
+For real names, we used Wikidata with nationality information and official athlete lists. We also added synthetic personas from NVIDIA covering various countries, along with synthetic Korean names.
 
-## Slide 8 — Protocol (0:30)
+One problem was that we only had about 23,000 real Korean names. To address this, we generated multiple romanized versions of each synthetic Korean name.
 
-The protocol is the same for every method. Train on the training split, choose every setting on validation, and evaluate once on the shared test set with the settings frozen. The main metric is macro F1 over the three classes. We also report per-class F1, the confusion matrix, and binary precision and recall under both policies.
+For example, Gang can also be written as Kang. Given names can be written together, with a hyphen, or with a space. We also changed the order of the surname and given name.
 
-## Slide 9 — Three methods (0:35)
+This gave us around twelve variations per name. In the final dataset, 7.8 percent of the rows are real people's names. We did not use an LLM to generate the labels.
 
-Our research question is how much pretrained language knowledge a short-string classifier actually needs. So we compare three models that read a name in different ways. Qwen with LoRA uses a pretrained language model. The character n-gram language model is generative and learns only from character counts. The linear SVM uses character n-gram features and a few hand-designed scores. The last two use no pretraining and train on a CPU.
+## **Slide 6 — Splits and labels (0:50)**
 
-## Slide 10 — Qwen + LoRA: method (0:40)
+Since we have multiple versions of the same name, we can't simply split the dataset at random. Otherwise, different spellings of the same name could end up in both the training and test sets.
 
-The first method. The name is tokenized and passed through Qwen3 0.6B. The base weights stay frozen; we train only LoRA adapters of rank 16 and a linear head on the last token's hidden state, which outputs the three class probabilities.
+We grouped these variations together and assigned each group to a single split. We also removed groups that overlapped with our previous binary benchmark, as well as groups with conflicting labels.
 
-Training used 3.9 million names for three epochs and took a little over four hours on two GPUs. We selected the checkpoint by validation macro F1, which peaked at epoch 2.
+For labeling, we used nationality information from each source, along with two dictionaries of Korean surnames and Western given names to identify class 2.
 
-## Slide 11 — Qwen + LoRA: results (0:50)
+We had fewer than 4,000 class-2 names from the original sources, so we generated around 148,000 additional names.
 
-On the shared test set, macro F1 is 0.9959. That is 122 errors in thirty thousand names. Classes 0 and 1 are almost never wrong; 96 of the errors are in class 2, in the bottom row of the matrix.
+There are also some ambiguous cases. Jacob Chang is labeled class 0 because Chang is rarely Korean. Kim Wilson is also class 0 because our rule treats the last word as the surname.
 
-And those errors are not spread evenly. Of the 79 errors on synthetic class-2 names, 68 come from just four given names. Mirta and Mirna look like the Korean names Mira and Mina, so "Mirna Kang" is read as a Korean name. Hope and Yessenia go the other way and are read as non-Korean.
+## **Slide 7 — Shared test set (0:50)**
 
-## Slide 12 — Character LM: method (0:50)
+Since the three of us were developing different models independently, we needed a common test set for a fair comparison.
 
-The second method asks a simple question: which language model explains this name best? First, we train one character 7-gram model per class and compare the likelihoods. That alone has a weakness. In "Isaac Jang", most of the characters belong to the Western part, so the whole-name score is pulled toward non-Korean.
+We selected 30,000 names from the test split, with 10,000 names for each class.
 
-So in the second step each word is scored separately, Korean-word model against foreign-word model. In the table, Isaac gets minus twenty and Jang gets plus six: one foreign word and one Korean word, which is exactly class 2. A small logistic regression fitted on validation turns these features into three probabilities.
+We selected names by group, kept a maximum of three spelling variations per group, and removed the remaining variations from the dataset entirely. Around 21 percent of this test set consists of real people's names.
 
-## Slide 13 — Character LM: results (0:45)
+Finally, we checked for overlap with the training, validation, and internal test sets. There were no overlapping names or name groups.
 
-Macro F1 is 0.9896. The per-word scores are what make it work: without them, class-2 F1 is 0.967, and with them it is 0.986.
+## **Slide 8 — Protocol (0:30) — Yojun**
 
-The typical error is in the bottom-left of the matrix: 212 class-2 names called non-Korean, such as Vladimir Park, where the Western word dominates. A smaller group goes the other way: "Ron Son" is read as Korean because Ron looks like a Korean syllable. The cost is very low. Training takes 16 seconds on a CPU, and ten thousand names are scored in about 0.3 seconds.
+We followed the same evaluation procedure for all three models.
 
-## Slide 14 — Linear SVM: method (0:50)
+Each model was trained on the training set, and all settings were selected using the validation set. Once those settings were fixed, we evaluated the models on the shared test set.
 
-The third method is a linear SVM. The baseline uses character n-gram TF-IDF with surname-candidate and role features, about 330 thousand dimensions.
+Our main metric is macro F1 across the three classes. We also look at F1 for each class, the confusion matrix, and binary precision and recall under the two policies.
 
-To this we added just six scores. Each one comes from a small character model of one group of names: Korean given names, Chinese-sphere names, or the Western given names seen in class 2. Two scores ask whether the non-surname part looks more Korean or more Chinese. Four scores describe how Western, Korean or Chinese each given-name token looks. No external name dictionary is used. Because these scores depend on labels, they are cross-fitted in three folds by name group, so a training row is never scored by a profile built from itself.
+## **Slide 9 — Three methods (0:35)**
 
-## Slide 15 — Linear SVM: results (0:45)
+The main question we wanted to answer was how much pretrained language knowledge we actually need to classify something as short as a name.
 
-Macro F1 is 0.9955. The chart shows what the six scores do: the baseline makes 273 errors, and the selected model makes 135. Some names are fixed completely: Jeff goes from 45 errors to zero, and Mirna from 22 to zero. Others, like Autumn and Pilar, remain.
+We tested three different approaches.
 
-One caveat, stated in the report itself. These scores were designed after looking at errors on the shared test set, so for this model the test set is not fully blind. The choice among the variants was made on validation only.
+The first is Qwen with LoRA fine-tuning, which uses a pretrained language model. The second is a character n-gram language model that learns from character counts. The third is a linear SVM using character n-gram features and a few additional scores that we designed.
 
-## Slide 16 — Comparison (1:00)
+Unlike Qwen, the other two models do not use pretraining and can be trained on a CPU.
 
-Here are all three on the same thirty thousand names. Qwen has the highest macro F1 at 0.9959, the SVM is at 0.9955, and the character language model at 0.9896.
+## **Slide 10 — Qwen + LoRA: Method (0:40)**
 
-The gap between Qwen and the SVM is 13 names, so we do not claim that one is better. If you care about recall under the include policy, the SVM actually misses the fewest names, 26, against 57 for Qwen. The SVM's binary figures are derived from its confusion matrix, since it does not output probabilities.
+Let's start with Qwen.
 
-The chart shows that for every method most errors are class 2, the red part. But the direction differs. The character model calls them non-Korean, the SVM calls them Korean, and Qwen is split evenly.
+We tokenize the input name and pass it through Qwen3 0.6B. During training, we keep the original model weights frozen and train LoRA adapters with a rank of 16.
 
-## Slide 17 — Accuracy versus cost (0:45)
+We also add a linear classification head that takes the hidden state of the last token and outputs the probabilities for the three classes.
 
-Now cost. The horizontal axis is training time on a log scale. The character model trains in 16 seconds, the SVM in about ten minutes, and Qwen in four hours on two GPUs.
+We trained the model on 3.9 million names for three epochs. Training took a little over four hours using two GPUs.
 
-So on this test set, a linear model with no pretraining, trained on a CPU, is within 0.04 points of the fine-tuned language model. The character model gives up 0.6 points and trains in seconds. This is training time only. The SVM needed feature design by a person, and we measured inference speed only for the character model.
+The validation macro F1 was highest at epoch 2, so we selected that checkpoint for our final evaluation.
 
-## Slide 18 — Where they fail (0:55)
+## **Slide 11 — Qwen + LoRA: Results (0:50)**
 
-The errors have a common shape. In all three methods about 80 percent of the errors are class 2. But the names differ: Qwen fails on Mirna and Mirta, the SVM on Autumn, the character model on Vladimir and Ron.
+On the shared test set, Qwen achieved a macro F1 of 0.9959, with 122 errors out of 30,000 names.
 
-We see three causes. First, unseen Western given names, especially ones that look like Korean syllables or are not English. Second, short surnames shared across cultures: Thomas Ye is class 0 and Vladimir Park is class 2, and only the surname separates them. Third, label errors. Cuc Lim and Kalpeshkumar Baik are labeled class 2, all three models say class 0, and the models are right. Since each method fails on different names, combining them is a natural next step.
+As you can see from the confusion matrix, the model performs very well on classes 0 and 1. However, 96 of the 122 errors come from class 2.
 
-## Slide 19 — Real people (0:40)
+When we looked more closely at the synthetic class-2 samples, we found that 68 out of 79 errors came from just four given names.
 
-Most of the test set is synthetic, so here are the real people only. On the 1,205 real Korean names, accuracy is between 0.992 and 0.995 for all three methods, and Qwen makes the fewest errors on real people overall.
+For example, Mirta and Mirna are similar to the Korean given names Mira and Mina. The model classifies a name like Mirna Kang as Korean.
 
-Two gaps remain. Only 11 real people are in class 2, so we cannot say how well real overseas-Korean names are handled. And on our older binary benchmark of real people, only the character model has been run; it reaches F1 0.968, with most false positives on Chinese names.
+For Hope and Yessenia, the opposite happens. Names containing these given names are classified as non-Korean.
 
-## Slide 20 — PCSS run (0:45)
+## **Slide 12 — Character LM: Method (0:50)**
 
-Finally, we ran the Qwen model on the real PCSS list: 4.1 million DBLP author names. About 3% come out Korean and 0.27% as class 2. The whole list took about 31 minutes; a single RTX A4000 classifies more than 3,000 names per second, and a 48-core CPU about 270.
+The second approach is based on character-level language models.
 
-For 616 thousand of these names we have the current Grok score, and the two agree on 99.3%. Of the 2,595 names the model newly counts as Korean, 856 are class 2, such as Rachel Lee, which Grok scored around 0.3 or 0.4. That is the policy difference, not an error. Some new class-1 calls are Chinese names, our known weak spot, and among the dropped names there are both corrections, like Kim Bruce, and misses. Nobody has reviewed these disagreements yet.
+We first train a separate character 7-gram language model for each class. We then compare how likely the input name is under each model.
 
-## Slide 21 — Limitations (0:40)
+However, there's a problem with looking at the entire name at once. Take Isaac Jang, for example. Since Isaac makes up most of the characters in the name, the overall score tends to favor the non-Korean class.
 
-The limitations follow from that. The test set is mostly synthetic and labeled by the same rules as the training data, so these numbers are not performance in use. The classes are balanced, while DBLP is mostly non-Korean, so precision will be lower. We have no human-labeled reference. Class 2 covers only the given-name-first order. And on real DBLP names we have only measured agreement with Grok; nobody has checked the disagreements by hand.
+To address this, we also score each word separately using a Korean-word model and a foreign-word model.
 
-## Slide 22 — Conclusions (0:50)
+In the table, Isaac has a score of minus 20, while Jang has a score of plus 6. This tells us that one word looks foreign and the other looks Korean, which matches our definition of class 2.
 
-To conclude. We built a three-class dataset of 4.79 million names and a shared test set with no overlap with the training data, and compared three methods under one protocol.
+We then use logistic regression, fitted on the validation set, to convert these features into three class probabilities.
 
-All three reach a macro F1 of about 0.99. The pretrained model and the feature-engineered linear model are indistinguishable here, and a character language model comes within 0.6 points after 16 seconds of training. For this task, reading the name word by word mattered more than pretraining: that single idea lifted class-2 F1 in both lightweight models. The errors that remain come from the task itself.
+## **Slide 13 — Character LM: Results (0:45)**
 
-## Slide 23 — Closing (0:10)
+The character language model achieved a macro F1 of 0.9896.
 
-That is all from us. Thank you for listening. We are happy to take questions.
+We can see the effect of scoring each word separately by looking at the class-2 results. Without the word-level scores, the F1 is 0.967. After adding them, it increases to 0.986.
+
+Most of the errors are in the bottom-left cell of the confusion matrix. There are 212 class-2 names classified as non-Korean. Vladimir Park is one example where the Western given name has too much influence on the overall score.
+
+We also see cases like Ron Son, which is classified as Korean because Ron resembles a Korean syllable.
+
+In terms of computational cost, training takes only 16 seconds on a CPU, and the model can classify 10,000 names in about 0.3 seconds.
+
+## **Slide 14 — Linear SVM: Method (0:50)**
+
+Our third model is a linear SVM.
+
+The baseline uses character n-gram TF-IDF, along with surname-candidate and role features. This gives us around 330,000 feature dimensions.
+
+We then added six more scores using small character models trained on different groups of names: Korean given names, Chinese-sphere names, and Western given names from class 2.
+
+Two of these scores measure whether the part of the name that is not the surname looks more Korean or Chinese. The other four capture how Western, Korean, or Chinese each given-name token looks.
+
+We didn't use any external name dictionaries for these features.
+
+Since the scores are based on class labels, we used three-fold cross-fitting by name group. This prevents a training sample from being scored using a character profile that was built from that sample itself.
+
+## **Slide 15 — Linear SVM: Results (0:45)**
+
+The linear SVM achieved a macro F1 of 0.9955.
+
+The chart shows the difference after adding the six scores. The number of errors decreased from 273 in the baseline to 135 in the final model.
+
+For names containing Jeff, the number of errors went from 45 to zero. For Mirna, it went from 22 to zero. However, we still have errors on names containing Autumn and Pilar.
+
+There is one limitation with this experiment. We designed these additional scores after looking at errors on the shared test set, so the test set was not completely blind for the SVM.
+
+The final selection among the different model variants, however, was based only on validation performance.
+
+## **Slide 16 — Comparison (1:00) — Minsu**
+
+This table summarizes the performance of all three models on the same 30,000 names.
+
+Qwen achieved the highest macro F1 at 0.9959, followed by the SVM at 0.9955 and the character language model at 0.9896.
+
+The difference between Qwen and the SVM is only 13 errors. With such a small difference, we're not claiming that one model is better than the other.
+
+If we look at recall under the policy that includes class 2, the SVM actually performs better. It misses 26 names, while Qwen misses 57. Since the SVM does not output probabilities, we calculated its binary metrics from the confusion matrix.
+
+Looking at the chart below, most of the errors come from class 2 for all three models.
+
+What's interesting is that they make different kinds of mistakes. The character model tends to classify these names as non-Korean, while the SVM tends to classify them as Korean. Qwen's errors are roughly evenly distributed between the two.
+
+## **Slide 17 — Accuracy versus cost (0:45)**
+
+Now let's compare the training costs.
+
+The horizontal axis shows training time on a logarithmic scale. The character language model takes 16 seconds, the SVM takes about ten minutes, and Qwen takes around four hours on two GPUs.
+
+On our test set, the SVM achieves a macro F1 within 0.04 percentage points of Qwen, even though it uses no pretraining and runs on a CPU.
+
+The character model is about 0.6 percentage points behind Qwen, but it only takes a few seconds to train.
+
+Keep in mind that we're only comparing training time here. The SVM also required manual feature design, and we only measured inference speed for the character language model.
+
+## **Slide 18 — Where they fail (0:55)**
+
+When we compared the errors, we found that around 80 percent of them came from class 2 across all three models.
+
+However, the names that each model struggles with are different. Qwen has trouble with Mirna and Mirta, the SVM with Autumn, and the character model with Vladimir and Ron.
+
+We found three common reasons for these errors.
+
+The first is unfamiliar Western given names, particularly non-English names or names that resemble Korean syllables.
+
+The second is short surnames that are shared across different cultures. For example, Thomas Ye belongs to class 0, while Vladimir Park belongs to class 2. In these cases, the surname is what determines the class.
+
+The third is incorrect labels. Cuc Lim and Kalpeshkumar Baik are labeled as class 2, but all three models correctly classify them as class 0.
+
+Since the models struggle with different names, one direction for future work would be to combine their predictions.
+
+## **Slide 19 — Real people (0:40)**
+
+Since most of our test samples are synthetic, we also evaluated the models separately on real people's names.
+
+Among the 1,205 real Korean names, all three models achieve an accuracy between 0.992 and 0.995. Overall, Qwen makes the fewest errors on real names.
+
+However, we only have 11 real names in class 2. That's not enough to evaluate how well the models handle actual overseas-Korean names.
+
+We also have an older binary benchmark consisting of real people's names. So far, we've only evaluated the character language model on this benchmark. It achieves an F1 of 0.968, and most of its false positives are Chinese names.
+
+## **Slide 20 — PCSS run (0:45)**
+
+We also wanted to see how the model would perform on the actual PCSS data, so we ran Qwen on 4.1 million DBLP author names.
+
+Around 3 percent were classified as Korean, and 0.27 percent as class 2. Processing the entire list took about 31 minutes. A single RTX A4000 can classify over 3,000 names per second, while a 48-core CPU processes around 270.
+
+For about 616,000 names, we also had the existing Grok scores. The two models agreed on 99.3 percent of those names.
+
+Among the 2,595 names newly identified as Korean, 856 belong to class 2. One example is Rachel Lee, which received a Grok score of around 0.3 or 0.4. This difference comes from our classification policy rather than a classification error.
+
+Some of the newly identified class-1 names are Chinese names. Among the names that our model excludes, we found both corrections, such as Kim Bruce, and missed Korean names.
+
+## **Slide 21 — Limitations (0:40)**
+
+There are several limitations to our experiments.
+
+First, most of our test data is synthetic, and we used the same labeling rules for both training and test data. So the reported performance may not reflect how well the models work in practice.
+
+Second, our test set is balanced across the three classes, while most names in DBLP are non-Korean. We would therefore expect lower precision on the actual data.
+
+We also don't have a human-labeled reference dataset, and our definition of class 2 only covers names where the given name comes first.
+
+For the PCSS experiment, we've only measured agreement with Grok. A manual evaluation of the disagreements is still needed.
+
+## **Slide 22 — Conclusions (0:50)**
+
+To summarize, we built a three-class dataset containing 4.79 million names, along with a shared test set that does not overlap with the training data. We then compared three different approaches using the same evaluation procedure.
+
+All three models achieved a macro F1 of around 0.99. On our test set, the fine-tuned Qwen model and the linear SVM performed almost equally well. The character language model was only about 0.6 percentage points behind, despite taking just 16 seconds to train.
+
+One of the most useful findings was the importance of looking at each part of a name separately. Both lightweight models improved their class-2 performance by incorporating word-level information.
+
+The remaining errors suggest that many of the difficult cases come from ambiguous naming patterns rather than the choice of model alone.
+
+## **Slide 23 — Closing (0:10) — Mose**
+
+That concludes our presentation. Thank you for listening, and we're happy to take any questions.

@@ -1763,7 +1763,17 @@ text(
 )
 
 x, w = 6.95, 5.73
-text(s, x, 1.55, w, 0.25, "Against the current Grok scores (Korean if score ≥ 0.5)", 12, MUTED, True)
+text(
+    s,
+    x,
+    1.55,
+    w,
+    0.25,
+    "Against the current Grok scores (Korean if score ≥ 0.5)",
+    12,
+    MUTED,
+    True,
+)
 text(s, x, 1.85, 2.2, 0.75, "99.34%", 36, RED, True)
 text(
     s,
