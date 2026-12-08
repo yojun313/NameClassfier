@@ -465,6 +465,11 @@ reporting = [
     { name = "matplotlib" },
     { name = "python-pptx" },
 ]
+svm = [
+    { name = "joblib" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+]
 web = [
     { name = "fastapi" },
     { name = "uvicorn", extra = ["standard"] },
@@ -490,6 +495,11 @@ charlm = [
 reporting = [
     { name = "matplotlib", specifier = "==3.11.2" },
     { name = "python-pptx", specifier = "==1.0.2" },
+]
+svm = [
+    { name = "joblib", specifier = ">=1.3" },
+    { name = "scikit-learn", specifier = ">=1.3" },
+    { name = "scipy", specifier = ">=1.10" },
 ]
 web = [
     { name = "fastapi", specifier = ">=0.115,<1" },

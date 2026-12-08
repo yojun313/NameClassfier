@@ -2,7 +2,7 @@
 
 - Everything in the repository is written in English: code, comments, documentation, commit messages.
 - Code, tools and results are grouped by method: `src/<method>/`, `tools/<method>/`, `results/<method>/`.
-  The methods are `qwen3_lora` and `charlm`.
+  The methods are `qwen3_lora`, `charlm` and `svm`.
 - The released results are under `results/`. Do not overwrite them. A new training
   run writes to a new folder (for example `runs/<name>/`), never into `results/qwen3_lora/`.
 - The owner starts GPU training and GPU evaluation himself. Do not launch either unless asked.

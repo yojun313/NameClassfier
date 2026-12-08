@@ -36,6 +36,7 @@ The model is Qwen3-0.6B-Base with a LoRA adapter and a 3-class head. On a held-o
 - [Web app](#web-app)
 - [Publishing the model](#publishing-the-model)
 - [Character n-gram language model](#character-n-gram-language-model)
+- [Linear SVM](#linear-svm)
 - [Repository layout](#repository-layout)
 - [Comparison with other methods](#comparison-with-other-methods)
 - [Limitations](#limitations)
@@ -362,6 +363,41 @@ The trained model (about 400 MB) is not in Git yet and will be published separat
 predictions are in [`src/charlm/README.md`](src/charlm/README.md) and
 [`results/charlm/`](results/charlm/).
 
+## Linear SVM
+
+By Minsu Kim. Code in [`src/svm/`](src/svm/), scripts in [`tools/svm/`](tools/svm/), results in
+[`results/svm/`](results/svm/). A linear SVM on sparse features, built up from a plain character
+TF-IDF baseline by adding features where the baseline kept failing.
+
+The feature vector has three parts. The first is the character TF-IDF of the whole name. The
+second depends on surname position: if the first or last word is a known Korean surname, the
+remaining words get their own TF-IDF block, so "Kim Wilson" and "Wilson Kim" no longer look alike.
+The third is six style-profile scores from three small character models counted on train (Korean
+words, words from Chinese-sphere sources, Western given names of class-2 names). They say how
+Korean, Chinese-sphere or Western the words next to the surname look. Training rows are scored
+with 3-fold cross-fitting so that no row is scored by a model that counted it.
+
+| Added to the surname-role model | Test macro F1 | Errors |
+|---|---:|---:|
+| nothing | 0.9909 | 273 |
+| style-profile scores (final) | 0.9955 | 135 |
+
+On the shared test set the final model makes 135 errors (confusion matrix rows 0 / 1 / 2:
+9,984 11 5 / 14 9,985 1 / 12 92 9,896). Most are class-2 names read as Korean, so under the
+exclude policy precision is the lowest of the three methods (0.9898). Under the include policy
+recall is 0.9987. The scores were designed after studying earlier versions' errors on the shared
+test set, so for this model it is not a blind test.
+
+```bash
+uv run --group svm python tests/svm/test_features.py           # no data needed
+uv run --group svm python tools/svm/train.py                   # needs the dataset; CPU
+uv run --group svm python tools/svm/predict.py "Isaac Jang"
+```
+
+The trained model is not in Git. Details, the variant comparison and the caveats are in
+[`src/svm/README.md`](src/svm/README.md); the full report is
+[`docs/svm_report_ko.pdf`](docs/svm_report_ko.pdf) (in Korean).
+
 ## Repository layout
 
 Code, tools and results are grouped by method under shared top-level folders.
@@ -372,23 +408,27 @@ setup.sh                   install, download the model, smoke test
 src/
   qwen3_lora/              train.py, evaluate.py and helpers
   charlm/                  character n-gram language model package (Mose Kim)
+  svm/                     linear SVM features and model loading (Minsu Kim)
 tools/
   data/                    labeling rules, class-2 synthesis, shared test set construction
   qwen3_lora/              model export and upload, error-list export
   charlm/                  run_experiment.py (tune, words, final) and predict.py
+  svm/                     train.py, evaluate.py and predict.py
   build_slides.py          generates the presentation
 tests/
   charlm/                  checks of the n-gram language model
+  svm/                     checks of the SVM features
 configs/
   qwen3_lora/              training settings of the released model
 results/
   qwen3_lora/              settings, metrics, error lists and evaluation report
   charlm/                  metrics, validation tables and per-name predictions
+  svm/                     metrics and settings of the final SVM
 datasets/                  labeling rules, dataset card and manifests (data files are not in Git)
 testsets/                  shared test set
 web/                       web app: FastAPI server, static page, Dockerfile, deployment examples
 presentations/             slides (pptx, pdf) and speaker scripts
-docs/                      paper, character n-gram LM report
+docs/                      paper, character n-gram LM and SVM reports (in Korean)
 ```
 
 ## Comparison with other methods
@@ -403,8 +443,7 @@ test set:
 | Character n-gram language model (Mose Kim) | 0.9896 | 312 | CPU, 16 s |
 
 The gap between the first two is 13 names out of 30,000. All three make most of their errors in
-class 2, but on different names. The paper and the slides go through the comparison. The SVM
-numbers are as reported by its author; its code is not in this repository.
+class 2, but on different names. The paper and the slides go through the comparison.
 
 ## Limitations
 

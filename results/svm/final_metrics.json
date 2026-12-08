@@ -1,0 +1,148 @@
+{
+  "model": "Linear SVM: character TF-IDF + surname-role features + six style-profile scores",
+  "author": "Minsu Kim",
+  "selection": "highest validation macro F1 among the role model and three variants with added scores",
+  "configuration": {
+    "C": 1,
+    "class_weight": "balanced",
+    "dual": false,
+    "seed": 42,
+    "features": 332778,
+    "added_features": [
+      "first_body_K_minus_C",
+      "last_body_K_minus_C",
+      "last_body_W_max",
+      "last_body_W_mean",
+      "last_body_K_max",
+      "last_body_C_max"
+    ],
+    "tf_idf": "char_wb 1-4, min_df 3, 100,000 terms, sublinear tf, fitted on train",
+    "max_iter": 10000,
+    "tol": 0.0001,
+    "threads": 2
+  },
+  "shared_test": {
+    "sha256": "a0c26d92b682ed7b9e4cf211948564477bce0b9eab03cd48e7d927cfc6e1a383",
+    "n": 30000,
+    "accuracy": 0.9955,
+    "macro_f1": 0.9954999376821302,
+    "weighted_f1": 0.9954999376821303,
+    "confusion_matrix": [
+      [
+        9984,
+        11,
+        5
+      ],
+      [
+        14,
+        9985,
+        1
+      ],
+      [
+        12,
+        92,
+        9896
+      ]
+    ],
+    "classification_report": {
+      "non_korean": {
+        "precision": 0.9974025974025974,
+        "recall": 0.9984,
+        "f1-score": 0.9979010494752624,
+        "support": 10000.0
+      },
+      "korean": {
+        "precision": 0.9897898493259318,
+        "recall": 0.9985,
+        "f1-score": 0.9941258462763839,
+        "support": 10000.0
+      },
+      "mixed": {
+        "precision": 0.9993940618056958,
+        "recall": 0.9896,
+        "f1-score": 0.9944729172947443,
+        "support": 10000.0
+      },
+      "accuracy": 0.9955,
+      "macro avg": {
+        "precision": 0.995528836178075,
+        "recall": 0.9955000000000002,
+        "f1-score": 0.9954999376821302,
+        "support": 30000.0
+      },
+      "weighted avg": {
+        "precision": 0.9955288361780751,
+        "recall": 0.9955,
+        "f1-score": 0.9954999376821303,
+        "support": 30000.0
+      }
+    },
+    "errors": 135
+  },
+  "validation": {
+    "n": 484344,
+    "macro_f1": 0.9952791449079044,
+    "confusion_matrix": [
+      [
+        276453,
+        203,
+        131
+      ],
+      [
+        71,
+        191841,
+        27
+      ],
+      [
+        20,
+        199,
+        15399
+      ]
+    ]
+  },
+  "data": {
+    "train": {
+      "rows": 3883091,
+      "sha256": "02469ec9fb0dc2c9ac6a969dd4fcb83792666df8a33e607f1cacc156a532bbbd"
+    },
+    "validation": {
+      "rows": 484344,
+      "sha256": "88b2dabc039882310276cc0d7a61364f351cc7b508e7e1130110fcb678781a7a"
+    },
+    "test": {
+      "rows": 421232,
+      "sha256": "83cf4cb6f0941ac22494cb962988a93d002029e176b4fee81ca7f08698c03af3"
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "report": "docs/svm_report_ko.pdf",
+  "note": "The shared test set was used to analyze the errors of earlier SVM versions before the style-profile scores were designed, so it is not a blind test for this model.",
+  "reproduction": {
+    "note": "Retrained with tools/svm/train.py on Linux (original run: Windows).",
+    "validation_macro_f1": 0.9952562908625661,
+    "shared_test_macro_f1": 0.9954667481855627,
+    "shared_test_errors": 136,
+    "shared_test_confusion_matrix": [
+      [
+        9983,
+        12,
+        5
+      ],
+      [
+        14,
+        9985,
+        1
+      ],
+      [
+        12,
+        92,
+        9896
+      ]
+    ]
+  }
+}

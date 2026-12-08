@@ -36,7 +36,7 @@ Shared test set, 30,000 names:
   10,000 names about 0.3 seconds.
 
 The method, the selection of settings and the error analysis are written up in
-[`docs/final_report_ko.pdf`](docs/final_report_ko.pdf) (in Korean).
+[`docs/charlm_report_ko.pdf`](../../docs/charlm_report_ko.pdf) (in Korean).
 
 ## How it works
 
