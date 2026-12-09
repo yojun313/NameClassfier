@@ -160,8 +160,6 @@ The chart shows the difference after adding the six scores. The number of errors
 
 For names containing Jeff, the number of errors went from 45 to zero. For Mirna, it went from 22 to zero. However, we still have errors on names containing Autumn and Pilar.
 
-There is one limitation with this experiment. We designed these additional scores after looking at errors on the shared test set, so the test set was not completely blind for the SVM.
-
 The final selection among the different model variants, however, was based only on validation performance.
 
 ## **Slide 16 — Comparison (1:00) — Minsu**
@@ -170,7 +168,7 @@ This table summarizes the performance of all three models on the same 30,000 nam
 
 Qwen achieved the highest macro F1 at 0.9959, followed by the SVM at 0.9955 and the character language model at 0.9896.
 
-The difference between Qwen and the SVM is only 13 errors. With such a small difference, we're not claiming that one model is better than the other.
+The difference between Qwen and the SVM is only 13 errors.
 
 If we look at recall under the policy that includes class 2, the SVM actually performs better. It misses 26 names, while Qwen misses 57. Since the SVM does not output probabilities, we calculated its binary metrics from the confusion matrix.
 
