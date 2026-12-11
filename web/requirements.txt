@@ -5,3 +5,9 @@ safetensors>=0.4
 huggingface_hub>=0.30
 fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
+# Linear SVM and character n-gram LM (src/svm, src/charlm). scikit-learn is pinned to the
+# version the released models were saved with.
+scikit-learn==1.9.1
+scipy>=1.10
+pandas>=2.0
+joblib>=1.3

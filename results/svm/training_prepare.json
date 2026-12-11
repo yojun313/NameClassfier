@@ -1,0 +1,41 @@
+{
+  "train_sha256": "0b67517fbd15edb5f9e9d2cd312e091b425cbdd1e74e9338a1727883f98eb95d",
+  "rows": 4283816,
+  "donor_rows_C": 42134,
+  "donor_rows_K": 1901034,
+  "donor_rows_W": 77458,
+  "donor_rows_by_fold_K_C_W": [
+    [
+      637711,
+      14029,
+      26562
+    ],
+    [
+      626309,
+      13869,
+      25139
+    ],
+    [
+      637014,
+      14236,
+      25757
+    ]
+  ],
+  "score_names": [
+    "first_body_K_minus_C",
+    "last_body_K_minus_C",
+    "last_body_W_max",
+    "last_body_W_mean",
+    "last_body_K_max",
+    "last_body_C_max"
+  ],
+  "score_std": [
+    2.6444226380985505,
+    2.696775783958643,
+    0.9886505831800894,
+    1.0260499230363358,
+    1.1118350001709345,
+    0.8355133040394752
+  ],
+  "seconds": 509.9
+}

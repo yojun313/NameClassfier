@@ -4,6 +4,16 @@
   python tools/charlm/run_experiment.py words   # stage 2 (train + validation): per-word score features and their n
   python tools/charlm/run_experiment.py final   # refit the frozen config, calibrate on validation, score test sets ONCE
 
+Everything is written to --out (default runs/charlm/), in the layout of the Qwen runs:
+
+  model/model.pkl                       the fitted classifier
+  evaluation/<test>-<policy>/           metrics.json, predictions.jsonl, truth.jsonl (see src/evaluation_output.py)
+  evaluation/summary.json               breakdowns, the whole-name-only ablation and the binary benchmark
+  evaluation/benchmark_predictions.csv  per-name predictions on the binary benchmark
+  selected_config.json, val_tuning*.csv the validation choices
+
+`final` takes selected_config.json from --out, or from results/charlm/ when --out has none.
+
 All selection uses 2-fold cross-validation over validation halves (split by name group): calibrate on one half,
 score the other. Rule fixed in advance: highest macro-F1; within 0.0005, lower log loss, then smaller n.
 """
@@ -38,6 +48,7 @@ from charlm import (
 )  # noqa: E402
 from charlm.classifier import subgroup  # noqa: E402
 from charlm.normalize import normalize  # noqa: E402
+from evaluation_output import read_rows, write_evaluation  # noqa: E402
 
 T0 = time.time()
 log = lambda *x: print(f"[{time.time() - T0:6.0f}s]", *x, flush=True)
@@ -47,7 +58,8 @@ log = lambda *x: print(f"[{time.time() - T0:6.0f}s]", *x, flush=True)
 def load(path, cache_dir):
     """Read a dataset JSONL file into a DataFrame (cached as pickle)."""
     path = Path(path)
-    cache = cache_dir / f"{path.parent.name}_{path.stem}.pkl"
+    # The file size is part of the cache name, so a rebuilt dataset is read again.
+    cache = cache_dir / f"{path.parent.name}_{path.stem}_{path.stat().st_size}.pkl"
     if cache.exists():
         return pd.read_pickle(cache)
     rows = []
@@ -238,27 +250,13 @@ def report(D, prob, name):
     return out
 
 
-def save_predictions(D, prob, path):
-    D.assign(pred=prob.argmax(1), p0=prob[:, 0], p1=prob[:, 1], p2=prob[:, 2])[
-        [
-            "text",
-            "y",
-            "pred",
-            "p0",
-            "p1",
-            "p2",
-            "stratum",
-            "source",
-            "synthetic",
-            "country",
-            "basis",
-            "aug_style",
-        ]
-    ].to_csv(path, index=False)
-
-
 def final(a):
-    cfg = json.loads((a.out / "selected_config.json").read_text())
+    config_file = a.out / "selected_config.json"
+    if not config_file.exists():
+        config_file.write_text(
+            (ROOT / "results/charlm/selected_config.json").read_text()
+        )
+    cfg = json.loads(config_file.read_text())
     log("frozen config:", cfg)
     TR, VA = (
         load(a.data / "train.jsonl", a.cache),
@@ -275,13 +273,20 @@ def final(a):
     whole_only = make_calibrator().fit(
         feature_matrix(clf.whole.loglik(VA.norm.values, clf.n)), VA.y.values
     )
-    with open(a.out / "model.pkl", "wb") as f:
+    (a.out / "model").mkdir(exist_ok=True)
+    evaluation = a.out / "evaluation"
+    evaluation.mkdir(exist_ok=True)
+    with open(a.out / "model/model.pkl", "wb") as f:
         pickle.dump(clf, f)
     log(f"fit {fit_s:.1f}s; calibrated on validation; model saved")
 
-    def evaluate(D, name, pred_file):
+    def evaluate(path, name, folder):
+        D = load(path, a.cache)
         prob = clf.predict_proba(D.norm.values, normalized=True)
-        save_predictions(D, prob, a.out / pred_file)
+        rows = read_rows(path)
+        if [r["text"] for r in rows] != D.text.tolist():
+            raise ValueError(f"{path}: the cached table does not match the file")
+        write_evaluation(evaluation, folder, path, rows, probabilities=prob)
         ablation = whole_only.predict_proba(
             feature_matrix(clf.whole.loglik(D.norm.values, clf.n))
         )
@@ -291,11 +296,11 @@ def final(a):
 
     res = dict(config=cfg, fit_s=fit_s)
     res["test"], res["test_whole_name_only"] = evaluate(
-        load(a.data / "test.jsonl", a.cache), "internal test", "test_predictions.csv"
+        a.data / "test.jsonl", "internal test", "internal-test"
     )
     if a.common and Path(a.common).exists():
         res["common"], res["common_whole_name_only"] = evaluate(
-            load(a.common, a.cache), "shared test set", "common_predictions.csv"
+            a.common, "shared test set", "shared-test"
         )
         log(
             f"COMMON macro-F1 {res['common']['macro_f1']:.4f} (whole-name only {res['common_whole_name_only']['macro_f1']:.4f})"
@@ -319,8 +324,8 @@ def final(a):
         )
         B.assign(pred=pb.argmax(1), p1=pb[:, 1])[
             ["name", "label", "pred", "p1", "category", "country"]
-        ].to_csv(a.out / "benchmark_predictions.csv", index=False)
-    (a.out / "final_metrics.json").write_text(json.dumps(res, indent=1, default=float))
+        ].to_csv(evaluation / "benchmark_predictions.csv", index=False)
+    (evaluation / "summary.json").write_text(json.dumps(res, indent=1, default=float))
     log(f"TEST macro-F1 {res['test']['macro_f1']:.4f}")
 
 
@@ -336,9 +341,9 @@ if __name__ == "__main__":
     ap.add_argument(
         "--benchmark", type=Path, default=ROOT / "testsets/binary-benchmark.jsonl"
     )
-    ap.add_argument("--out", type=Path, default=ROOT / "results/charlm")
+    ap.add_argument("--out", type=Path, default=ROOT / "runs/charlm")
     a = ap.parse_args()
-    a.out.mkdir(exist_ok=True)
+    a.out.mkdir(parents=True, exist_ok=True)
     a.cache = a.out / "cache"
     a.cache.mkdir(exist_ok=True)
     {"tune": tune, "words": words, "final": final}[a.stage](a)

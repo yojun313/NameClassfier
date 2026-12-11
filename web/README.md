@@ -1,18 +1,41 @@
 # Web app
 
-A small FastAPI server and a static page for the Qwen3 + LoRA classifier.
+A small FastAPI server and a static page for the three classifiers of the project:
 
-- **Classify**: paste names or load a `.txt` / `.csv` file (up to 20,000 names), switch between the
-  include and exclude policy, move the threshold, sort and filter the table, and download the
-  results as CSV or JSON. Changing the policy or threshold does not call the server again.
-  Recent inputs are kept in the browser's local storage only.
-- **Results**: test-set metrics, confusion matrix, accuracy by kind of name, and a searchable list
-  of all 122 misclassified names. This page reads `static/results.json` and needs no model.
+| `model` | Model | By | Output |
+|---|---|---|---|
+| `qwen3_lora` (default) | Qwen3-0.6B + LoRA | Yojun Moon | probabilities |
+| `svm` | Linear SVM | Minsu Kim | margins |
+| `charlm` | Character n-gram language model | Mose Kim | probabilities |
+
+- **Classify**: choose a model, or compare all three side by side (one row per name, rows where
+  the models disagree are highlighted). Paste names or load a `.txt` / `.csv` file (up to 20,000
+  names), switch between the include and exclude policy, move the threshold, sort and filter the
+  table, and download the results as CSV or JSON. Changing the policy or threshold does not call
+  the server again. The chosen model and recent inputs are kept in the browser's local storage
+  only.
+- **Results**: for the chosen model, test-set metrics, confusion matrix, accuracy by kind of name,
+  and a searchable list of every misclassified name. This page reads `static/results.json` and
+  needs no model.
 - **API**: `POST /api/classify`, `GET /api/classify?name=`, `GET /api/info`, `GET /api/health`,
-  with interactive documentation at `/api/docs`.
+  with interactive documentation at `/api/docs`. `model` selects the classifier; a request
+  without it uses `qwen3_lora`, as before the other two were added.
 
-The server keeps one model in memory and runs requests one at a time. On a CPU a request with a
-few names takes well under a second; a GPU is only worth it for large batches.
+The SVM gives margins, not probabilities. For `model: "svm"` the response has `p: null` and
+`margins` (three numbers), `score` is 1 or 0 depending on whether the predicted class counts as
+Korean under the policy, and `threshold` has no effect; the page disables the threshold slider.
+The character n-gram LM also returns `words`, one score per word (positive = looks Korean).
+
+The server keeps the models in memory and runs the requests for one model one at a time. On a CPU
+a request with a few names takes well under a second with any of them; for Qwen3 + LoRA a GPU is
+only worth it for large batches, and the other two always run on the CPU.
+
+Memory, measured on a CPU after a 1,000-name request: about 4.1 GB with all three models, 3.0 GB
+with `MODELS=qwen3_lora`, 1.1 GB with `MODELS=charlm` and 0.8 GB with `MODELS=svm` (the last two
+figures include about 0.7 GB for the libraries). The character n-gram LM file is about 400 MB on
+disk and has to be downloaded and unpickled at startup, so allow for more than its file size in
+RAM. On a small machine set `MODELS=qwen3_lora` for the light setup; the page then shows the other
+models as not loaded.
 
 ## Run locally
 
@@ -22,8 +45,11 @@ From the repository root, after `./setup.sh`:
 uv run --group web python web/app.py
 ```
 
-Open http://localhost:8000. The model is taken from `models/` if `setup.sh` downloaded it,
-otherwise from the Hugging Face Hub.
+Open http://localhost:8000. The Qwen3 + LoRA model is taken from `models/` if `setup.sh` downloaded
+it, otherwise from the Hugging Face Hub. The SVM and the character n-gram LM are taken from
+`results/svm/model/model.joblib` and `results/charlm/model/model.pkl` if they exist (they do after
+training), otherwise from the same Hub repo. A model that fails to load does not stop the server:
+the others are served, and `/api/info` and `/api/health` report the error.
 
 ## Deploy on another server
 
@@ -37,10 +63,11 @@ cd NameClassfier
 docker compose -f web/docker-compose.yml up -d --build
 ```
 
-The image contains only `predict.py` and `web/`, with the CPU build of PyTorch. On first start the
-container downloads the model (1.2 GB) into the `hf-cache` volume; later restarts reuse it. Check
-progress with `docker compose -f web/docker-compose.yml logs -f`; the app answers once
-`/api/health` returns 200.
+The image contains only `predict.py`, `src/svm`, `src/charlm` and `web/`, with the CPU build of
+PyTorch (`web/Dockerfile.dockerignore` keeps everything else out of the build context). On first
+start the container downloads the models (1.2 GB, 0.4 GB and 11 MB) into the `hf-cache` volume;
+later restarts reuse them. Check progress with `docker compose -f web/docker-compose.yml logs -f`;
+the app answers once `/api/health` returns 200.
 
 Settings are passed as environment variables, for example in a `.env` file next to
 `docker-compose.yml` (that is, `web/.env`):
@@ -48,11 +75,14 @@ Settings are passed as environment variables, for example in a `.env` file next 
 | Variable | Default | Meaning |
 |---|---|---|
 | `PUBLISH_PORT` | `8000` | port on the host |
-| `MODEL` | `yojun313/korean-name-pattern-qwen3-0.6b` | Hub repo id, or `/model` with the volume line uncommented |
-| `DEVICE` | `auto` | `auto`, `cpu` or `cuda` |
+| `MODELS` | `qwen3_lora,svm,charlm` | models to serve; `qwen3_lora` alone is the light setup |
+| `MODEL` | `yojun313/korean-name-pattern-classification` | Qwen3 + LoRA: Hub repo id, or `/model` with the volume line uncommented |
+| `SVM_MODEL` | empty | path of a `model.joblib`; empty: `results/svm/model/` if present, else the Hub |
+| `CHARLM_MODEL` | empty | path of a `model.pkl`; empty: `results/charlm/model/` if present, else the Hub |
+| `DEVICE` | `auto` | `auto`, `cpu` or `cuda`, for Qwen3 + LoRA |
 | `MAX_NAMES` | `1000` | names per request |
 | `ALLOW_ORIGINS` | empty | comma-separated origins allowed to call the API from other sites |
-| `HF_TOKEN` | empty | only needed if `MODEL` is a private repo |
+| `HF_TOKEN` | empty | only needed if the Hub repo is private |
 | `TORCH_INDEX` | CPU wheels | build argument; `https://download.pytorch.org/whl/cu126` for CUDA |
 
 For a GPU, set `TORCH_INDEX` to the CUDA index, uncomment the `deploy` block in
@@ -89,7 +119,13 @@ Run the app on `127.0.0.1` or behind a firewall and put a reverse proxy in front
 
 The app reads environment variables, and `web/.env` if it exists (variables already set in the
 environment win). See `web/.env.example` for every key. Unknown keys in `web/.env` are rejected
-at startup so that typos do not pass silently.
+at startup so that typos do not pass silently, and so is an unknown id in `MODELS`.
+
+If `MODELS` leaves out `qwen3_lora`, the first model in the list becomes the default for requests
+without `model`. `/api/health` returns 200 when the default model is loaded.
+
+The SVM and the character n-gram LM are scikit-learn pickles: `scikit-learn` is pinned to the
+version they were saved with, and the server should only be pointed at model files you trust.
 
 ## Notes for operators
 
@@ -101,8 +137,12 @@ at startup so that typos do not pass silently.
 
 ## Updating the Results page
 
-`static/results.json` is generated from the per-name predictions of the shared-test evaluation:
+`static/results.json` is generated for all three models from the shared-test evaluation in
+`results/<method>/evaluation/shared-test-include/` (`metrics.json`, `predictions.jsonl`,
+`truth.jsonl`):
 
 ```bash
-uv run python tools/qwen3_lora/build_web_results.py
+uv run python tools/build_web_results.py
 ```
+
+`/api/info` takes its headline metrics from the same file.

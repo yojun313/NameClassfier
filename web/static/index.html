@@ -32,6 +32,12 @@
     <span class="key k2">2</span> a Western given name with a Korean surname (David Kim).
     The result describes how a name is written, not who a person is.</p>
 
+  <div class="model-bar">
+    <span class="label" id="model-label">Model</span>
+    <div class="segmented" id="model-select" role="radiogroup" aria-labelledby="model-label"></div>
+    <span class="hint" id="model-note"></span>
+  </div>
+
   <form id="form" class="composer" autocomplete="off">
     <div class="input-col">
       <label for="names" class="label">Names <span class="hint">one per line</span></label>
@@ -58,7 +64,7 @@
       </fieldset>
       <label class="label" for="threshold">Threshold <output id="threshold-out">0.50</output></label>
       <input id="threshold" type="range" min="0.05" max="0.95" step="0.05" value="0.5">
-      <p class="hint">Lower favors recall. The model was evaluated at 0.50.</p>
+      <p class="hint" id="threshold-hint">Lower favors recall. The models were evaluated at 0.50.</p>
       <button id="run" class="primary" type="submit">Classify</button>
       <span class="hint kbd-hint">or Ctrl + Enter</span>
     </div>
@@ -71,14 +77,7 @@
       <p id="summary" class="summary"></p>
       <div class="tools">
         <label class="hint" for="filter">Show</label>
-        <select id="filter">
-          <option value="all">all</option>
-          <option value="yes">counted as Korean</option>
-          <option value="no">not counted</option>
-          <option value="0">class 0</option>
-          <option value="1">class 1</option>
-          <option value="2">class 2</option>
-        </select>
+        <select id="filter"></select>
         <button type="button" id="copy" class="ghost">Copy</button>
         <button type="button" id="dl-csv" class="ghost">CSV</button>
         <button type="button" id="dl-json" class="ghost">JSON</button>
@@ -86,10 +85,7 @@
     </div>
     <div class="table-scroll">
       <table class="results">
-        <thead><tr>
-          <th class="num col-index">#</th><th data-sort="name">Name</th><th data-sort="class">Class</th>
-          <th class="probs-head">P(0) · P(1) · P(2)</th><th data-sort="score" class="num">Score</th><th>Korean?</th>
-        </tr></thead>
+        <thead id="head"></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -112,8 +108,14 @@
   <h1 id="results-title">How well it works</h1>
   <p class="lede">Scores on the shared test set: <span data-r="rows"></span> names,
     <span data-r="per_class"></span> per class, none of them seen in training. The test set file is
-    in the repository, so these numbers can be reproduced with
-    <code>predict.py --eval</code>.</p>
+    in the repository, so these numbers can be reproduced. All three models were scored on the
+    same names.</p>
+
+  <div class="model-bar">
+    <span class="label" id="results-model-label">Model</span>
+    <div class="segmented" id="results-model" role="radiogroup" aria-labelledby="results-model-label"></div>
+    <span class="hint" id="results-model-note"></span>
+  </div>
 
   <div class="figures">
     <div><span class="figure" data-r="macro_f1"></span><span class="hint">macro F1</span></div>
@@ -126,7 +128,7 @@
     <div>
       <h2>Per class</h2>
       <table class="plain" id="per-class"></table>
-      <h2>Binary decision at 0.50</h2>
+      <h2 id="binary-title">Binary decision at 0.50</h2>
       <table class="plain" id="binary"></table>
     </div>
     <div>
@@ -150,7 +152,7 @@
   </div>
   <div class="table-scroll scroll-box">
     <table class="results" id="errors">
-      <thead><tr><th>Name</th><th>True</th><th>Predicted</th><th class="probs-head">P(0) · P(1) · P(2)</th><th>Kind</th></tr></thead>
+      <thead><tr><th>Name</th><th>True</th><th>Predicted</th><th class="probs-head" id="err-values-head">P(0) · P(1) · P(2)</th><th>Kind</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -177,12 +179,17 @@
   <table class="plain fields">
     <tr><th>names</th><td>list of names, at most <span data-i="max_names"></span> per request,
       each up to <span data-i="max_name_length"></span> characters</td></tr>
+    <tr><th>model</th><td><code>qwen3_lora</code> (default), <code>svm</code> or <code>charlm</code>.
+      An unknown id gives 422; a model that is not enabled or failed to load gives 503.</td></tr>
     <tr><th>policy</th><td><code>include</code> (default) or <code>exclude</code></td></tr>
-    <tr><th>threshold</th><td>0 to 1, default 0.5</td></tr>
+    <tr><th>threshold</th><td>0 to 1, default 0.5. No effect for <code>svm</code>.</td></tr>
   </table>
-  <p>Each result has <code>class</code> (0, 1 or 2), <code>p</code> = [P(0), P(1), P(2)],
-    <code>score</code> under the chosen policy and <code>korean</code> = score &ge; threshold.</p>
+  <p>The response names the <code>model</code>. Each result has <code>class</code> (0, 1 or 2),
+    <code>p</code> = [P(0), P(1), P(2)], <code>score</code> under the chosen policy and
+    <code>korean</code> = score &ge; threshold. <code>charlm</code> adds <code>words</code>: one
+    score per word, positive when the word looks Korean.</p>
   <pre id="response-example">{
+  "model": "qwen3_lora",
   "policy": "include",
   "threshold": 0.5,
   "results": [
@@ -192,26 +199,48 @@
   "elapsed_ms": 21.4
 }</pre>
 
+  <h3>The SVM gives margins, not probabilities</h3>
+  <pre id="curl-svm"></pre>
+  <p>With <code>"model": "svm"</code>, <code>p</code> is null and <code>margins</code> holds the three
+    one-vs-rest margins; the class is the largest one. <code>score</code> is 1 or 0: whether the
+    predicted class counts as Korean under the policy. <code>threshold</code> is accepted and
+    ignored, and the response says so in <code>note</code>.</p>
+  <pre id="response-svm">{
+  "model": "svm",
+  "policy": "include",
+  "threshold": 0.5,
+  "note": "The SVM gives margins, not probabilities: score is 1 or 0 from the predicted class, and threshold has no effect.",
+  "results": [
+    {"name": "David Kim", "class": 2, "label": "Western given + Korean surname",
+     "p": null, "margins": [-0.737095, -2.67888, 1.082148], "score": 1.0, "korean": true}
+  ],
+  "elapsed_ms": 8.0
+}</pre>
+
   <h2><code>GET /api/classify?name=…</code></h2>
   <pre id="curl-get"></pre>
+  <p>Takes the same <code>model</code>, <code>policy</code> and <code>threshold</code> as query parameters.</p>
 
   <h2>Other endpoints</h2>
   <table class="plain fields">
-    <tr><th><code>GET /api/info</code></th><td>model, device and limits</td></tr>
-    <tr><th><code>GET /api/health</code></th><td>200 when the model is loaded, 503 while loading or after a load error</td></tr>
+    <tr><th><code>GET /api/info</code></th><td>the models (id, name, author, kind of output, status,
+      device, shared-test metrics), the default model and the limits</td></tr>
+    <tr><th><code>GET /api/health</code></th><td>200 when the default model is loaded, 503 while it is
+      loading or after a load error; the body lists the status of every model</td></tr>
   </table>
 
   <h2>This server</h2>
+  <div class="table-scroll"><table class="plain" id="server-models"></table></div>
   <table class="plain fields" id="server-info"></table>
 </section>
 
 </main>
 
 <footer class="site-foot"><div class="wrap foot">
-  <span>CSED490E course project, POSTECH. Model: Qwen3-0.6B-Base + LoRA.</span>
+  <span>CSED490E course project, POSTECH. Models: Qwen3-0.6B + LoRA, linear SVM, character n-gram LM.</span>
   <span class="foot-links">
     <a href="https://github.com/yojun313/NameClassfier" rel="noopener">Source code</a>
-    <a href="https://huggingface.co/yojun313/korean-name-pattern-qwen3-0.6b" rel="noopener">Model card</a>
+    <a href="https://huggingface.co/yojun313/korean-name-pattern-classification" rel="noopener">Model card</a>
   </span>
 </div></footer>
 </body>

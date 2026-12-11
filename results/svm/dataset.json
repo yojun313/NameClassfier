@@ -1,0 +1,27 @@
+{
+  "id": "korean-name-patterns",
+  "manifest_path": "datasets/korean-name-patterns/manifest.json",
+  "manifest_sha256": "4e4905772138bf16a64689027766593cb1173155c3587fbf764f6699a82ed518",
+  "splits": {
+    "train": {
+      "path": "datasets/korean-name-patterns/train.jsonl",
+      "sha256": "0b67517fbd15edb5f9e9d2cd312e091b425cbdd1e74e9338a1727883f98eb95d",
+      "rows": 4283816
+    },
+    "validation": {
+      "path": "datasets/korean-name-patterns/validation.jsonl",
+      "sha256": "200fe322daab06e2ca7fb03f1f6a579ccfb7876652a8d393d4feb02055502ac5",
+      "rows": 534030
+    },
+    "test": {
+      "path": "datasets/korean-name-patterns/test.jsonl",
+      "sha256": "08df09de998ddbf157aa149d5a049fce5247ddbd8d66f5e32b22a5860254a6aa",
+      "rows": 462902
+    }
+  },
+  "shared_test_set": {
+    "path": "testsets/shared-test-set/test.jsonl",
+    "sha256": "a0c26d92b682ed7b9e4cf211948564477bce0b9eab03cd48e7d927cfc6e1a383",
+    "rows": 30000
+  }
+}

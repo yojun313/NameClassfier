@@ -20,6 +20,9 @@ RUN pip install "torch==${TORCH_VERSION}" --index-url "${TORCH_INDEX}" \
  && pip install -r web/requirements.txt
 
 COPY predict.py .
+# The svm and charlm packages; their model files are read through pickle and need them.
+COPY src/svm src/svm
+COPY src/charlm src/charlm
 COPY web/app.py web/
 COPY web/static web/static
 
@@ -28,7 +31,7 @@ USER app
 VOLUME ["/cache"]
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=300s --retries=3 \
   CMD python -c "import os,urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\",\"8000\")}/api/health', timeout=4)"
 
 CMD ["python", "web/app.py"]

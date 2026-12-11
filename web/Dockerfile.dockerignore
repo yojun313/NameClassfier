@@ -1,0 +1,10 @@
+# Build context for web/Dockerfile (the context is the repository root). This file takes
+# the place of the .dockerignore in the repository root for this Dockerfile.
+*
+!predict.py
+!src/svm/
+!src/charlm/
+!web/app.py
+!web/requirements.txt
+!web/static/
+**/__pycache__/

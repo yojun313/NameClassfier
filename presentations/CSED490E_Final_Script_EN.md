@@ -38,7 +38,7 @@ This is slightly different from our original proposal, where we planned to predi
 
 ## **Slide 5 — Data (0:50)**
 
-We collected about 4.79 million names from five different sources.
+Our dataset has about 5.28 million names.
 
 For real names, we used Wikidata with nationality information and official athlete lists. We also added synthetic personas from NVIDIA covering various countries, along with synthetic Korean names.
 
@@ -46,17 +46,19 @@ One problem was that we only had about 23,000 real Korean names. To address this
 
 For example, Gang can also be written as Kang. Given names can be written together, with a hyphen, or with a space. We also changed the order of the surname and given name.
 
-This gave us around twelve variations per name. In the final dataset, 7.8 percent of the rows are real people's names. We did not use an LLM to generate the labels.
+This gave us around twelve variations per name. The dataset also has about 480,000 Korean names in other spellings: older romanizations, rare surname spellings such as Choy, Bahk, or Namgung, given names written as separate syllables, and names with initials like S. W. Park.
+
+In the final dataset, 7.1 percent of the rows are real people's names. We did not use an LLM to generate the labels.
 
 ## **Slide 6 — Splits and labels (0:50)**
 
 Since we have multiple versions of the same name, we can't simply split the dataset at random. Otherwise, different spellings of the same name could end up in both the training and test sets.
 
-We grouped these variations together and assigned each group to a single split. We also removed groups that overlapped with our previous binary benchmark, as well as groups with conflicting labels.
+We grouped these variations together and assigned each group to a single split. We also removed groups that overlapped with our separate binary benchmark, as well as groups with conflicting labels.
 
 For labeling, we used nationality information from each source, along with two dictionaries of Korean surnames and Western given names to identify class 2.
 
-We had fewer than 4,000 class-2 names from the original sources, so we generated around 148,000 additional names.
+We had fewer than 4,000 class-2 names from the original sources, so we generated around 159,000 additional names.
 
 There are also some ambiguous cases. Jacob Chang is labeled class 0 because Chang is rarely Korean. Kim Wilson is also class 0 because our rule treats the last word as the surname.
 
@@ -96,21 +98,21 @@ We tokenize the input name and pass it through Qwen3 0.6B. During training, we k
 
 We also add a linear classification head that takes the hidden state of the last token and outputs the probabilities for the three classes.
 
-We trained the model on 3.9 million names for three epochs. Training took a little over four hours using two GPUs.
+We trained the model on 4.3 million names for three epochs. Training took about four and a half hours using two A100 GPUs.
 
-The validation macro F1 was highest at epoch 2, so we selected that checkpoint for our final evaluation.
+The validation macro F1 kept improving at every epoch, so the checkpoint we released is the last one, epoch 3.
 
 ## **Slide 11 — Qwen + LoRA: Results (0:50)**
 
-On the shared test set, Qwen achieved a macro F1 of 0.9959, with 122 errors out of 30,000 names.
+On the shared test set, Qwen achieved a macro F1 of 0.9944, with 169 errors out of 30,000 names.
 
-As you can see from the confusion matrix, the model performs very well on classes 0 and 1. However, 96 of the 122 errors come from class 2.
+As you can see from the confusion matrix, the model performs very well on classes 0 and 1. However, 146 of the 169 errors come from class 2.
 
-When we looked more closely at the synthetic class-2 samples, we found that 68 out of 79 errors came from just four given names.
+When we looked more closely at the synthetic class-2 samples, we found that 98 out of 128 errors came from just four given names.
 
-For example, Mirta and Mirna are similar to the Korean given names Mira and Mina. The model classifies a name like Mirna Kang as Korean.
+For example, Mirna is similar to the Korean given names Mira and Mina. The model classifies a name like Mirna Kang as Korean.
 
-For Hope and Yessenia, the opposite happens. Names containing these given names are classified as non-Korean.
+For Paulina, Yessenia, and Marcelino, the opposite happens. Names like Paulina Kim are classified as non-Korean. In our training data, these given names only appear inside non-Korean names.
 
 ## **Slide 12 — Character LM: Method (0:50)**
 
@@ -122,21 +124,21 @@ However, there's a problem with looking at the entire name at once. Take Isaac J
 
 To address this, we also score each word separately using a Korean-word model and a foreign-word model.
 
-In the table, Isaac has a score of minus 20, while Jang has a score of plus 6. This tells us that one word looks foreign and the other looks Korean, which matches our definition of class 2.
+In the first row of the table, Isaac has a score of about minus 22, while Jang has a score of plus 6. This tells us that one word looks foreign and the other looks Korean, which matches our definition of class 2. The other two rows are names the model gets wrong, and I'll come back to them on the next slide.
 
 We then use logistic regression, fitted on the validation set, to convert these features into three class probabilities.
 
 ## **Slide 13 — Character LM: Results (0:45)**
 
-The character language model achieved a macro F1 of 0.9896.
+The character language model achieved a macro F1 of 0.9892.
 
-We can see the effect of scoring each word separately by looking at the class-2 results. Without the word-level scores, the F1 is 0.967. After adding them, it increases to 0.986.
+We can see the effect of scoring each word separately by looking at the class-2 results. Without the word-level scores, the F1 is 0.961. After adding them, it increases to 0.986.
 
-Most of the errors are in the bottom-left cell of the confusion matrix. There are 212 class-2 names classified as non-Korean. Vladimir Park is one example where the Western given name has too much influence on the overall score.
+Most of the errors are in the bottom-left cell of the confusion matrix. There are 189 class-2 names classified as non-Korean. Vladimir Park is one example: the word Vladimir scores minus 42, so the Western given name has too much influence.
 
 We also see cases like Ron Son, which is classified as Korean because Ron resembles a Korean syllable.
 
-In terms of computational cost, training takes only 16 seconds on a CPU, and the model can classify 10,000 names in about 0.3 seconds.
+In terms of computational cost, fitting the model on 4.3 million names takes under three minutes on a CPU, and inference runs at about 3,400 names per second on a single CPU process.
 
 ## **Slide 14 — Linear SVM: Method (0:50)**
 
@@ -154,45 +156,45 @@ Since the scores are based on class labels, we used three-fold cross-fitting by 
 
 ## **Slide 15 — Linear SVM: Results (0:45)**
 
-The linear SVM achieved a macro F1 of 0.9955.
+The linear SVM achieved a macro F1 of 0.9927, with 220 errors.
 
-The chart shows the difference after adding the six scores. The number of errors decreased from 273 in the baseline to 135 in the final model.
+Of those, 184 are in class 2, and 160 of them are read as Korean. Almost all of them come from the eight given names in the table. For example, the model reads most names containing Autumn, Pilar, or Dillon as Korean.
 
-For names containing Jeff, the number of errors went from 45 to zero. For Mirna, it went from 22 to zero. However, we still have errors on names containing Autumn and Pilar.
+None of these given names appears in class 2 of the training data. And because the SVM reads them as Korean rather than non-Korean, these names are still candidates under the include policy.
 
-The final selection among the different model variants, however, was based only on validation performance.
+One caveat is that we designed these scores after looking at errors on the shared test set, so the test set is not fully blind for this model.
 
 ## **Slide 16 — Comparison (1:00) — Minsu**
 
 This table summarizes the performance of all three models on the same 30,000 names.
 
-Qwen achieved the highest macro F1 at 0.9959, followed by the SVM at 0.9955 and the character language model at 0.9896.
+Qwen achieved the highest macro F1 at 0.9944, followed by the SVM at 0.9927 and the character language model at 0.9892.
 
-The difference between Qwen and the SVM is only 13 errors.
+In terms of errors, that is 169 for Qwen, 220 for the SVM, and 323 for the character model. We did not run a significance test.
 
-If we look at recall under the policy that includes class 2, the SVM actually performs better. It misses 26 names, while Qwen misses 57. Since the SVM does not output probabilities, we calculated its binary metrics from the confusion matrix.
+If we look at recall under the policy that includes class 2, the SVM actually performs better. It misses 29 names, while Qwen misses 99. Since the SVM does not output probabilities, we calculated its binary metrics from the predicted class.
 
 Looking at the chart below, most of the errors come from class 2 for all three models.
 
-What's interesting is that they make different kinds of mistakes. The character model tends to classify these names as non-Korean, while the SVM tends to classify them as Korean. Qwen's errors are roughly evenly distributed between the two.
+What's interesting is that they make different kinds of mistakes. The SVM tends to classify these names as Korean, which is why it misses so few names under the include policy. The character model and Qwen more often classify them as non-Korean.
 
-## **Slide 17 — Accuracy versus cost (0:45)**
+## **Slide 17 — Accuracy versus cost (0:50)**
 
-Now let's compare the training costs.
+Now let's compare the costs.
 
-The horizontal axis shows training time on a logarithmic scale. The character language model takes 16 seconds, the SVM takes about ten minutes, and Qwen takes around four hours on two GPUs.
+In the chart, the horizontal axis shows training time on a logarithmic scale. The character language model and the SVM are both fitted in about three minutes on a CPU. Qwen takes about four and a half hours on two GPUs.
 
-On our test set, the SVM achieves a macro F1 within 0.04 percentage points of Qwen, even though it uses no pretraining and runs on a CPU.
+Qwen is the most accurate model, but it is also by far the most expensive to train. The SVM is about 0.17 percentage points behind, and the character model is about 0.5 percentage points behind, even though neither uses pretraining.
 
-The character model is about 0.6 percentage points behind Qwen, but it only takes a few seconds to train.
+The table below shows inference speed, measured on the 4.1 million PCSS author names. Qwen processes about 13,600 names per second on two A100 GPUs used in parallel. The SVM reaches about 15,200 names per second on a single CPU process, and the character model about 3,400. So the whole list takes around five minutes for Qwen and the SVM, and about twenty minutes for the character model.
 
-Keep in mind that we're only comparing training time here. The SVM also required manual feature design, and we only measured inference speed for the character language model.
+Keep in mind that the training time is only the fit of the final models. The SVM also required manual feature design and extra time to build its features.
 
 ## **Slide 18 — Where they fail (0:55)**
 
-When we compared the errors, we found that around 80 percent of them came from class 2 across all three models.
+When we compared the errors, we found that more than 80 percent of them came from class 2 across all three models.
 
-However, the names that each model struggles with are different. Qwen has trouble with Mirna and Mirta, the SVM with Autumn, and the character model with Vladimir and Ron.
+However, the names that each model struggles with are mostly different. Qwen has trouble with Mirna and Paulina, the SVM with Autumn and Pilar, and the character model with Ron and Vladimir. Out of 600 names that at least one model gets wrong, only 18 are wrong for all three.
 
 We found three common reasons for these errors.
 
@@ -202,29 +204,31 @@ The second is short surnames that are shared across different cultures. For exam
 
 The third is incorrect labels. Cuc Lim and Kalpeshkumar Baik are labeled as class 2, but all three models correctly classify them as class 0.
 
-Since the models struggle with different names, one direction for future work would be to combine their predictions.
+Since the models mostly struggle with different names, one direction for future work would be to combine their predictions.
 
 ## **Slide 19 — Real people (0:40)**
 
 Since most of our test samples are synthetic, we also evaluated the models separately on real people's names.
 
-Among the 1,205 real Korean names, all three models achieve an accuracy between 0.992 and 0.995. Overall, Qwen makes the fewest errors on real names.
+Among the 1,205 real Korean names, all three models achieve an accuracy of 0.998 or higher. Overall, Qwen makes the fewest errors on real names, 13 out of about 6,200. Most of these errors are Chinese names that are classified as Korean.
 
 However, we only have 11 real names in class 2. That's not enough to evaluate how well the models handle actual overseas-Korean names.
 
-We also have an older binary benchmark consisting of real people's names. So far, we've only evaluated the character language model on this benchmark. It achieves an F1 of 0.968, and most of its false positives are Chinese names.
+We also have a separate binary benchmark consisting of real people's names. On this benchmark, the character language model achieves an F1 of 0.962 and the SVM 0.968. Most of the false positives of the character model are Chinese names. We did not run Qwen on this benchmark.
 
-## **Slide 20 — PCSS run (0:45)**
+## **Slide 20 — PCSS run (1:10)**
 
-We also wanted to see how the model would perform on the actual PCSS data, so we ran Qwen on 4.1 million DBLP author names.
+We also ran all three models on the actual PCSS data, which is 4.1 million author names from DBLP.
 
-Around 3 percent were classified as Korean, and 0.27 percent as class 2. Processing the entire list took about 31 minutes. A single RTX A4000 can classify over 3,000 names per second, while a 48-core CPU processes around 270.
+Each model classifies a bit more than 96 percent of the names as non-Korean. Under the include policy, Qwen calls about 141,000 names Korean, the SVM 147,000, and the character model 161,000.
 
-For about 616,000 names, we also had the existing Grok scores. The two models agreed on 99.3 percent of those names.
+About 616,000 of these names already have a score from the external API that PCSS uses now. On those names, Qwen makes the same decision as the API for 99.33 percent, the SVM for 99.12 percent, and the character model for 98.75 percent.
 
-Among the 2,595 names newly identified as Korean, 856 belong to class 2. One example is Rachel Lee, which received a Grok score of around 0.3 or 0.4. This difference comes from our classification policy rather than a classification error.
+The disagreements go both ways. For Qwen, about 1,000 names are Korean only for the API, and about 3,100 are Korean only for our model. Rachel Lee and Theodore Park are examples of the second kind. Our models put them in class 2, while the API gives them a score just below its threshold. Kim Bruce and Lee Spector are examples of the first kind.
 
-Some of the newly identified class-1 names are Chinese names. Among the names that our model excludes, we found both corrections, such as Kim Bruce, and missed Korean names.
+We also compared the three models with each other. About 134,000 names are called Korean by all three, and each pair of models agrees on more than 99.2 percent of the names.
+
+There is one important caveat. The API scores are not ground truth, so agreement is not accuracy. Nobody has reviewed the disagreements, and we picked the examples on the slide by hand.
 
 ## **Slide 21 — Limitations (0:40)**
 
@@ -236,18 +240,20 @@ Second, our test set is balanced across the three classes, while most names in D
 
 We also don't have a human-labeled reference dataset, and our definition of class 2 only covers names where the given name comes first.
 
-For the PCSS experiment, we've only measured agreement with Grok. A manual evaluation of the disagreements is still needed.
+Finally, we have no human-labeled evaluation on real author names. For the PCSS data, we only measured agreement with the API, and the API is not ground truth.
 
 ## **Slide 22 — Conclusions (0:50)**
 
-To summarize, we built a three-class dataset containing 4.79 million names, along with a shared test set that does not overlap with the training data. We then compared three different approaches using the same evaluation procedure.
+To summarize, we built a three-class dataset containing 5.28 million names, along with a shared test set that does not overlap with the training data. We then compared three different approaches using the same evaluation procedure.
 
-All three models achieved a macro F1 of around 0.99. On our test set, the fine-tuned Qwen model and the linear SVM performed almost equally well. The character language model was only about 0.6 percentage points behind, despite taking just 16 seconds to train.
+All three models achieved a macro F1 of around 0.99. The fine-tuned Qwen model was the most accurate. The linear SVM and the character language model were about 0.2 and 0.5 percentage points behind, with only about three minutes of fitting on a CPU.
 
-One of the most useful findings was the importance of looking at each part of a name separately. Both lightweight models improved their class-2 performance by incorporating word-level information.
+One of the most useful findings was the importance of looking at each part of a name separately. For the character model, this single idea improved the class-2 F1 from 0.961 to 0.986.
+
+On 4.1 million real PCSS author names, all three models agree with the external API on about 99 percent of the names that have an API score, and each model processes the whole list in about five to twenty minutes, without any external request.
 
 The remaining errors suggest that many of the difficult cases come from ambiguous naming patterns rather than the choice of model alone.
 
 ## **Slide 23 — Closing (0:10) — Mose**
 
-That concludes our presentation. Thank you for listening, and we're happy to take any questions.
+That concludes our presentation. All three models are available in a single repository on the Hugging Face Hub, and the address is on the slide. Thank you for listening, and we're happy to take any questions.

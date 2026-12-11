@@ -2,12 +2,12 @@
 
 Work by Mose Kim. The same three-class task as the rest of the repository, solved without a
 neural network: one character language model per class, a per-word score, and a small logistic
-regression on top. It trains on a CPU in about 16 seconds.
+regression on top. It trains on a CPU in a few minutes.
 
 | Class | Meaning | Examples |
 |---|---|---|
 | 0 | non-Korean | Wei Zhang, Susan Gilbert, Kim Wilson |
-| 1 | Korean | Jihoon Kim, Kim Minsoo |
+| 1 | Korean | Jihoon Kim, Kim Minsoo, S. W. Park |
 | 2 | Western given name + Korean surname (surname last) | Isaac Jang, Daniel Minsoo Kim |
 
 The output describes how a name is written. It does not verify anyone's nationality or ethnicity.
@@ -18,25 +18,28 @@ Shared test set, 30,000 names:
 
 | Model | Macro F1 | F1 class 0 | F1 class 1 | F1 class 2 |
 |---|---:|---:|---:|---:|
-| Whole-name language models only | 0.9774 | 0.9759 | 0.9894 | 0.9668 |
-| + per-word scores (final) | 0.9896 | 0.9872 | 0.9959 | 0.9857 |
+| Whole-name language models only | 0.9736 | 0.9740 | 0.9854 | 0.9614 |
+| + per-word scores (final) | 0.9892 | 0.9878 | 0.9942 | 0.9856 |
 
 | true \ predicted | 0 | 1 | 2 |
 |---|---:|---:|---:|
-| 0 | 9,965 | 17 | 18 |
-| 1 | 12 | 9,979 | 9 |
-| 2 | 212 | 44 | 9,744 |
+| 0 | 9,951 | 32 | 17 |
+| 1 | 7 | 9,988 | 5 |
+| 2 | 189 | 73 | 9,738 |
 
-- Include policy (classes 1 and 2 positive): precision 0.9982, recall 0.9891, F1 0.9936.
-- Exclude policy (class 1 positive): precision 0.9940, recall 0.9979, F1 0.9960.
-- Internal test split (421,232 names): macro F1 0.9854.
-- Binary benchmark of 30,550 real people from Wikidata, with class 1 as positive: precision 0.9520,
-  recall 0.9851, F1 0.9683. Most of the 140 false positives are Chinese-sphere names.
-- CPU only. Fitting the language models on 3.9 million names takes about 16 seconds, and scoring
-  10,000 names about 0.3 seconds.
+- Include policy (classes 1 and 2 positive): precision 0.9975, recall 0.9902, F1 0.9939.
+- Exclude policy (class 1 positive): precision 0.9898, recall 0.9987, F1 0.9942.
+- Internal test split (462,902 names): macro F1 0.9866.
+- Binary benchmark of 30,550 real people from Wikidata, with class 1 as positive: precision 0.9327,
+  recall 0.9933, F1 0.9620 (202 false positives, 19 misses).
+- All 4,112,253 PCSS author names: same include-policy decision as the scores PCSS uses now on
+  98.75% of the 616,508 names that have one; 3,387 names per second on one CPU process.
+- CPU only. Fitting on 4.3 million names takes under 3 minutes.
 
-The method, the selection of settings and the error analysis are written up in
-[`docs/charlm_report_ko.pdf`](../../docs/charlm_report_ko.pdf) (in Korean).
+The trained model is on the Hub:
+[`yojun313/korean-name-pattern-classification`](https://huggingface.co/yojun313/korean-name-pattern-classification/tree/main/charlm) (folder `charlm/`).
+The evaluation report, in the same layout as the other two methods, is
+[`results/charlm/evaluation/REPORT.md`](../../results/charlm/evaluation/REPORT.md).
 
 ## How it works
 
@@ -49,7 +52,7 @@ The method, the selection of settings and the error analysis are written up in
        |
        |-- 2. Per-word scores: a Korean-word LM against a foreign-word LM
        |      for each word, log P(word | Korean) - log P(word | foreign)
-       |      isaac -20.1, jang +6.3 -> max, min, mean, first, last, number of Korean-like words,
+       |      isaac -21.6, jang +6.2 -> max, min, mean, first, last, number of Korean-like words,
        |      number of words (7 features)
        |
        '-- 3. Calibration: multinomial logistic regression on the 9 features, fitted on validation
@@ -78,12 +81,14 @@ uv run --group charlm python tools/charlm/predict.py --words "Isaac Jang" "Vladi
 ```
 
 ```
-Isaac Jang      P(0)=0.043  P(1)=0.000  P(2)=0.957  ->  2 Western given + Korean surname   words: isaac(-20.1) jang(+6.3)
-Vladimir Park   P(0)=0.790  P(1)=0.000  P(2)=0.210  ->  0 non-Korean   words: vladimir(-40.2) park(+6.4)
+Isaac Jang      P(0)=0.042  P(1)=0.000  P(2)=0.958  ->  2 Western given + Korean surname   words: isaac(-21.6) jang(+6.2)
+Vladimir Park   P(0)=0.670  P(1)=0.000  P(2)=0.330  ->  0 non-Korean   words: vladimir(-42.4) park(+6.4)
 ```
 
-`predict.py` needs `results/qwen3_lora/model.pkl`, which `final` writes. The trained model is about 400 MB
-and is not in Git; it will be published separately. Without `uv`, `pip install -r requirements.txt`
+`final` writes to `runs/charlm/`: the model to `model/model.pkl` (which `predict.py` reads) and one
+folder per test set and policy to `evaluation/`, in the same format as the Qwen evaluation. The trained model is about 400 MB
+and is not in Git; the released one is on the Hub and `predict.py` reads it from
+`results/charlm/model/model.pkl`. Without `uv`, `pip install -r requirements.txt`
 inside this folder works as well. Other data locations can be given with `--data`, `--common` and
 `--benchmark`.
 
@@ -106,23 +111,19 @@ charlm/
   ngram_lm.py        interpolated Kneser-Ney character LM in numpy (each n-gram packed into one int64)
   classifier.py      WholeNameLMs, PerWordScores, NamePatternClassifier
   normalize.py       name normalization (strip accents, lowercase, Ji-hoon -> jihoon)
-scripts/
-  run_experiment.py  tune -> words -> final
-  predict.py         classify names with a trained model
-tests/
-  test_ngram_lm.py   checks the numpy LM against a dictionary-based reference implementation
-  reference_dict_lm.py
-results/             metrics, validation comparison tables and per-name predictions of the final run
-docs/                final report (PDF, Korean)
 ```
 
-| File in `results/qwen3_lora/` | Content |
+Elsewhere in the repository: `tools/charlm/` (`run_experiment.py`: tune -> words -> final;
+`predict.py`; `hf_release.py`), `tests/charlm/` (checks the numpy LM against a dictionary-based
+reference implementation).
+
+| File in `results/charlm/` | Content |
 |---|---|
-| `final_metrics.json` | metrics, confusion matrices and breakdowns for the internal test split, the shared test set and the binary benchmark |
+| `evaluation/REPORT.md` | evaluation report |
+| `evaluation/<test>-<policy>/` | `metrics.json` and error lists of one evaluation |
+| `evaluation/summary.json` | breakdowns, the whole-name-only ablation and the binary benchmark |
 | `selected_config.json` | the settings chosen on validation (`n=7`, `words_n=7`, mixture, no dedup) |
 | `val_tuning.csv`, `val_tuning_words.csv` | validation comparison tables of stages 1 and 2 |
-| `common_predictions.csv` | per-name predictions and probabilities on the shared test set |
-| `benchmark_predictions.csv` | predictions on the binary benchmark |
 
 ## Limitations
 

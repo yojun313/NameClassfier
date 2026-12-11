@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-10T16:52:36.730283+00:00",
+  "model_run": "charlm",
+  "evaluation_id": "internal-test-exclude",
+  "benchmark_path": "results/charlm/evaluation/internal-test-exclude/truth.jsonl",
+  "benchmark_sha256": "ad93c4f17168b5a34c4f561a2231c4f587336418dda6e7b8207914d19f8c6e62",
+  "predictions_sha256": "d7f28a0be0375dbb0e83f3f7d43db1629281212423a0c3e5b787c02968a4dd3c",
+  "text_field": "text",
+  "score_field": "policy_label",
+  "threshold": 0.5,
+  "total_rows": 462902,
+  "error_rows": 750,
+  "error_rate": 0.0016202133496938877,
+  "confusion_matrix": {
+    "tp": 187039,
+    "tn": 275113,
+    "fp": 476,
+    "fn": 274
+  },
+  "files": {
+    "errors.jsonl": {
+      "sha256": "9fd4bb0b40804dc2dfcf20c1f689dc17baab5210c1c3be9a07ddc7cf966d025e"
+    },
+    "false_negatives.jsonl": {
+      "sha256": "cc0bc7d0751acbf0234eb11c82527532e39dd3da254fad843e76c6cf9c27c477"
+    },
+    "false_positives.jsonl": {
+      "sha256": "944cfe813857ad0da475421e77f2e75f634f81a69283e345be0004def0ec3eb4"
+    },
+    "ERRORS.md": {
+      "sha256": "5b1438736408f7a40aedaabd5dce71897eb260cd4862c315349c288697870fc8"
+    }
+  }
+}

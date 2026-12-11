@@ -1,0 +1,109 @@
+{
+  "method": "qwen3_lora",
+  "names": 4112253,
+  "source": "PCSS author names (pcss.name_class3), Grok scores from pcss.llm_names",
+  "speed": {
+    "hardware": "2 x NVIDIA A100 80GB PCIe, used in parallel",
+    "precision": "bf16, LoRA adapter merged into the base model",
+    "batch_size": 2048,
+    "wall_seconds": 316.3,
+    "inference_seconds": 302.6,
+    "names_per_second": 13590,
+    "names_per_second_per_gpu": 6795,
+    "per_device": [
+      {
+        "device": "NVIDIA A100 80GB PCIe",
+        "names": 2056126,
+        "load_seconds": 1.9,
+        "inference_seconds": 301.2,
+        "peak_memory_gib": 6.78
+      },
+      {
+        "device": "NVIDIA A100 80GB PCIe",
+        "names": 2056127,
+        "load_seconds": 1.8,
+        "inference_seconds": 302.6,
+        "peak_memory_gib": 6.6
+      }
+    ]
+  },
+  "predicted_class": {
+    "0": {
+      "names": 3971234,
+      "share": 0.965707606025213
+    },
+    "1": {
+      "names": 130636,
+      "share": 0.031767500686363415
+    },
+    "2": {
+      "names": 10383,
+      "share": 0.002524893288423645
+    }
+  },
+  "korean_include": 141104,
+  "korean_exclude": 130606,
+  "grok": {
+    "rule": "Grok says Korean when its score is >= 0.5; first = Grok, second = this model",
+    "names_without_score": 3495745,
+    "include": {
+      "names": 616508,
+      "same": 612389,
+      "share_same": 0.9933188214913675,
+      "both_korean": 26108,
+      "only_first": 1027,
+      "only_second": 3092,
+      "neither": 586281
+    },
+    "exclude": {
+      "names": 616508,
+      "same": 611544,
+      "share_same": 0.9919481985635223,
+      "both_korean": 24407,
+      "only_first": 2728,
+      "only_second": 2236,
+      "neither": 587137
+    },
+    "by_grok_score": {
+      "0": {
+        "names": 574465,
+        "called_korean_include": 1061
+      },
+      "0.05-0.45": {
+        "names": 14908,
+        "called_korean_include": 2031
+      },
+      "0.5-0.65": {
+        "names": 1822,
+        "called_korean_include": 1064
+      },
+      "0.85-0.98": {
+        "names": 7836,
+        "called_korean_include": 7598
+      },
+      "1": {
+        "names": 17477,
+        "called_korean_include": 17446
+      }
+    },
+    "only_model_by_class": {
+      "0": 11,
+      "1": 2237,
+      "2": 844
+    }
+  },
+  "first_release": {
+    "rule": "include policy; first = the first released Qwen model, second = this model",
+    "names": 4112253,
+    "same": 4099386,
+    "share_same": 0.9968710582738951,
+    "both_korean": 131264,
+    "only_first": 3027,
+    "only_second": 9840,
+    "neither": 3968122
+  },
+  "names_without_grok_score": {
+    "names": 3495745,
+    "korean_include": 111904
+  }
+}

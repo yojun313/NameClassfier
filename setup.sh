@@ -9,8 +9,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-MODEL_REPO="${MODEL_REPO:-yojun313/korean-name-pattern-qwen3-0.6b}"
-MODEL_DIR="models/${MODEL_REPO##*/}"
+MODEL_REPO="${MODEL_REPO:-yojun313/korean-name-pattern-classification}"
+MODEL_ROOT="models/${MODEL_REPO##*/}"
+MODEL_DIR="${MODEL_ROOT}/qwen3_lora"   # the repo holds one folder per method
 
 if ! command -v uv >/dev/null 2>&1; then
   echo "uv is not installed. Install it first:" >&2
@@ -22,12 +23,12 @@ echo "[1/3] Installing Python dependencies"
 uv sync --locked
 
 echo "[2/3] Downloading ${MODEL_REPO} to ${MODEL_DIR}"
-uv run python - "$MODEL_REPO" "$MODEL_DIR" <<'PY'
+uv run python - "$MODEL_REPO" "$MODEL_ROOT" <<'PY'
 import sys
 from huggingface_hub import snapshot_download
 
 repo, target = sys.argv[1:3]
-snapshot_download(repo, local_dir=target, allow_patterns=["*.json", "*.txt", "*.jinja", "model.safetensors"])
+snapshot_download(repo, local_dir=target, allow_patterns=[f"qwen3_lora/{p}" for p in ("*.json", "*.txt", "*.jinja", "model.safetensors")])
 PY
 
 if [[ "${1:-}" == "--no-test" ]]; then

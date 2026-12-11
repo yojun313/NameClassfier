@@ -17,7 +17,7 @@
 | Seed | 42 |
 | Dataset | `korean-name-patterns` |
 
-Validation macro F1 was 0.99474, 0.99576 and 0.99533 after epochs 1, 2 and 3. The epoch-2
+Validation macro F1 was 0.99315, 0.99412 and 0.99476 after epochs 1, 2 and 3. The epoch-3
 checkpoint is the released model.
 
 The keys under `training` map one-to-one to the command-line flags of `src/qwen3_lora/train.py`

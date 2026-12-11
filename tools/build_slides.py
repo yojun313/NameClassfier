@@ -3,7 +3,7 @@
 Theme follows tools/build_csed490e_proposal.py: Arial, navy cover, the same palette.
 Speaker notes are read from presentations/CSED490E_Final_Script_EN.md ("## Slide N" sections).
 
-    uv run --locked python tools/build_slides.py
+    uv run --locked --group reporting python tools/build_slides.py
 """
 
 import re
@@ -397,7 +397,7 @@ def notes_from_script():
     if not SCRIPT.is_file():
         return {}
     parts = re.split(
-        r"^## Slide (\d+)[^\n]*\n", SCRIPT.read_text(encoding="utf-8"), flags=re.M
+        r"^## \**Slide (\d+)[^\n]*\n", SCRIPT.read_text(encoding="utf-8"), flags=re.M
     )
     return {int(parts[i]): parts[i + 1].strip() for i in range(1, len(parts), 2)}
 
@@ -563,12 +563,12 @@ s = new("Three classes, so one model serves two screening policies")
 rows = [
     ["Class", "Meaning", "Examples", "Rows in the dataset"],
     ["0", "Not Korean", "Wei Zhang, Kim Wilson", "2,753,783"],
-    ["1", "Korean", "Kim Minsoo, Min-soo Kim", "1,882,514"],
+    ["1", "Korean", "Kim Minsoo, Min-soo Kim", "2,364,035"],
     [
         "2",
         "Western given name + Korean surname (surname last)",
         "David Kim, Daniel Minsoo Kim",
-        "152,370",
+        "162,930",
     ],
 ]
 table(
@@ -616,7 +616,7 @@ text(
 )
 
 # 5 ─ Data sources and romanization
-s = new("Data: 4.79M names built around a real-person core")
+s = new("Data: 5.28M names built around a real-person core")
 rows = [
     ["Source", "Type", "Rows", "Label basis"],
     ["Wikidata", "real people", "268,974", "nationality"],
@@ -638,8 +638,14 @@ rows = [
         "1,859,438",
         "Korean source name",
     ],
-    ["Western given name + Korean surname", "synthetic", "148,526", "combination rule"],
-    ["Total", "", "4,788,667", ""],
+    ["Western given name + Korean surname", "synthetic", "159,086", "combination rule"],
+    [
+        "Korean names in other spellings and with initials",
+        "synthetic",
+        "481,521",
+        "spelling tables",
+    ],
+    ["Total", "", "5,280,748", ""],
 ]
 yb = table(
     s,
@@ -648,17 +654,17 @@ yb = table(
     [3.75, 1.15, 1.15, 1.6],
     rows,
     13,
-    0.47,
+    0.43,
     [L, L, R, L],
-    bold={(6, 0), (6, 2)},
-    color={(i, 1): MUTED for i in range(1, 6)},
-    heights=[0.4, 0.47, 0.62, 0.47, 0.47, 0.47, 0.47],
+    bold={(7, 0), (7, 2)},
+    color={(i, 1): MUTED for i in range(1, 7)},
+    heights=[0.4, 0.4, 0.58, 0.4, 0.4, 0.4, 0.58, 0.4],
 )
-text(s, X0, yb + 0.45, 1.9, 0.6, "7.8%", 36, RED, True)
+text(s, X0, yb + 0.33, 1.9, 0.6, "7.1%", 36, RED, True)
 text(
     s,
     X0 + 1.55,
-    yb + 0.5,
+    yb + 0.38,
     6.0,
     0.9,
     [
@@ -718,7 +724,21 @@ text(
     MUTED,
     space=3,
 )
-text(s, x, 6.2, 3.83, 0.3, "159K names × ~12 spellings ≈ 1.86M rows", 13, INK, True)
+text(
+    s,
+    x,
+    6.1,
+    3.83,
+    0.7,
+    [
+        "**159K names × ~12 spellings ≈ 1.86M rows**",
+        "0.48M more rows: older romanizations (Young, Hyun), rare surname spellings (Choy, Bahk, Namgung, Jegal), "
+        "spaced syllables (Un Mee Shim), initials (S. W. Park)",
+    ],
+    11,
+    INK,
+    space=3,
+)
 
 # 6 ─ Splits and labels
 s = new("Splits by name group, labels by rule")
@@ -766,7 +786,7 @@ text(
     2.9,
     [
         "The class comes from the source (Korean or foreign) and two dictionaries: Korean surnames and Western given names.",
-        "The sources contained only 3,844 class-2 names, so 148,526 were synthesized as given name + surname.",
+        "The sources contained only 3,844 class-2 names, so 159,086 were synthesized as given name + surname.",
         "**Jacob Chang → 0.** Chang is rarely a Korean surname.",
         "**Kim Wilson → 0.** The last token is the surname.",
     ],
@@ -776,9 +796,9 @@ text(
 )
 rows = [
     ["Split", "Total", "Class 0", "Class 1", "Class 2"],
-    ["train", "3,883,091", "2,210,152", "1,543,719", "129,220"],
-    ["validation", "484,344", "276,787", "191,939", "15,618"],
-    ["internal test", "421,232", "266,844", "146,856", "7,532"],
+    ["train", "4,283,816", "2,210,152", "1,936,069", "137,595"],
+    ["validation", "534,030", "276,787", "240,653", "16,590"],
+    ["internal test", "462,902", "266,844", "187,313", "8,745"],
 ]
 table(
     s,
@@ -820,7 +840,7 @@ text(
     yb + 0.25,
     6.1,
     0.6,
-    "10,000 names per class. 6,216 are real people (20.7%), against 7.8% in the full dataset.",
+    "10,000 names per class. 6,216 are real people (20.7%), against 7.1% in the full dataset.",
     13,
     MUTED,
 )
@@ -867,8 +887,8 @@ text(
 # 8 ─ Protocol
 s = new("Evaluation protocol")
 steps = [
-    ("train", "3,883,091 names", "fit the model"),
-    ("validation", "484,344 names", "choose settings and checkpoints"),
+    ("train", "4,283,816 names", "fit the model"),
+    ("validation", "534,030 names", "choose settings and checkpoints"),
     ("shared test set", "30,000 names", "evaluate once, with settings frozen"),
 ]
 for i, (a, b, c) in enumerate(steps):
@@ -991,9 +1011,9 @@ text(
 )
 rows = [
     ["Training", ""],
-    ["Training names", "3,883,091"],
+    ["Training names", "4,283,816"],
     ["Epochs", "3"],
-    ["Time", "4 h 09 min on 2 GPUs"],
+    ["Time", "4 h 34 min on 2 A100 GPUs"],
     ["Checkpoint selection", "validation macro F1"],
 ]
 table(
@@ -1001,9 +1021,9 @@ table(
 )
 rows = [
     ["Epoch", "Validation macro F1", ""],
-    ["1", "0.99474", ""],
-    ["2", "0.99576", "selected"],
-    ["3", "0.99533", ""],
+    ["1", "0.99315", ""],
+    ["2", "0.99412", ""],
+    ["3", "0.99476", "released"],
 ]
 table(
     s,
@@ -1014,8 +1034,8 @@ table(
     14,
     0.45,
     [L, R, L],
-    bold={(2, 0), (2, 1), (2, 2)},
-    color={(2, 1): RED, (2, 2): RED},
+    bold={(3, 0), (3, 1), (3, 2)},
+    color={(3, 1): RED, (3, 2): RED},
 )
 text(
     s,
@@ -1023,7 +1043,7 @@ text(
     5.85,
     5.48,
     0.5,
-    "After epoch 2 the validation loss rises and class-2 recall drops.",
+    "Validation macro F1 rose at every epoch, so the released checkpoint is the last one.",
     12,
     MUTED,
 )
@@ -1057,16 +1077,16 @@ def result_left(s, score, color, f1s, matrix, extra):
 
 
 # 11 ─ Qwen results
-s = new("Qwen + LoRA: 122 errors in 30,000 names")
+s = new("Qwen + LoRA: 169 errors in 30,000 names")
 result_left(
     s,
-    "0.9959",
+    "0.9944",
     RED,
-    ("0.9964", "0.9965", "0.9950"),
-    [[9986, 12, 2], [10, 9988, 2], [49, 47, 9904]],
+    ("0.9942", "0.9964", "0.9925"),
+    [[9984, 15, 1], [6, 9993, 1], [95, 51, 9854]],
     [
-        "Include policy: F1 0.9982  (FP 14, FN 57)",
-        "Exclude policy: F1 0.9966  (FP 57, FN 12)",
+        "Include policy: F1 0.9971  (FP 16, FN 99)",
+        "Exclude policy: F1 0.9964  (FP 65, FN 7)",
     ],
 )
 x = 7.1
@@ -1077,8 +1097,8 @@ text(
     5.58,
     0.9,
     [
-        "**96 of the 122 errors are class 2.**",
-        "Of the 79 errors on synthetic class 2, 68 come from four Western given names.",
+        "**146 of the 169 errors are class 2.**",
+        "Of the 128 errors on synthetic class 2, 98 come from four Western given names.",
     ],
     15,
     space=4,
@@ -1099,11 +1119,11 @@ bar_chart(
     2.95,
     5.4,
     2.6,
-    ["Mirta", "Mirna", "Hope", "Yessenia", "8 other names"],
-    [("errors", [24, 24, 13, 7, 11])],
+    ["Mirna", "Paulina", "Yessenia", "Marcelino", "9 other names"],
+    [("errors", [34, 29, 24, 11, 30])],
     [RED],
     point_colors=[RED, RED, RED, RED, GREY],
-    vmax=28,
+    vmax=40,
     gap=45,
 )
 text(
@@ -1113,8 +1133,9 @@ text(
     5.58,
     1.1,
     [
-        "Mirta and Mirna resemble Korean given names (Mira, Mina) and are read as Korean: Mirta Kim, Mirna Kang.",
-        "Hope and Yessenia are read as non-Korean: Hope An, Yessenia Oh.",
+        "Mirna resembles Korean given names (Mira, Mina) and is read as Korean: Mirna Kang, Mirna Jo.",
+        "Paulina, Yessenia and Marcelino are read as non-Korean: Paulina Kim, Yessenia Kang. "
+        "In the training data these names occur only inside non-Korean names.",
     ],
     12,
     MUTED,
@@ -1151,42 +1172,47 @@ rows = [
         "Name",
         "Per-word score (first / last)",
         "True class",
-        "P(0) / P(1) / P(2)",
+        "Model output",
         "Reading",
     ],
-    ["Jihoon Kim", "+4.0 / +3.7", "1", "0.00 / 1.00 / 0.00", "both words look Korean"],
     [
         "Isaac Jang",
-        "−20.1 / +6.3",
+        "−21.6 / +6.2",
         "2",
-        "0.04 / 0.00 / 0.96",
-        "Western given name + Korean surname",
+        "class 2,  P(2) = 0.96",
+        "foreign word + Korean word: the shape of class 2",
     ],
     [
-        "Susan Gilbert",
-        "−4.3 / −24.1",
-        "0",
-        "1.00 / 0.00 / 0.00",
-        "both words look foreign",
+        "Vladimir Park",
+        "−42.4 / +6.4",
+        "2",
+        "class 0,  P(0) = 0.67",
+        "error: the long Western word dominates",
     ],
-    ["Wei Zhang", "−11.8 / −19.0", "0", "1.00 / 0.00 / 0.00", "Chinese"],
+    [
+        "Ron Son",
+        "−0.7 / +4.0",
+        "2",
+        "class 1,  P(1) = 0.97",
+        "error: Ron is close to a Korean syllable",
+    ],
 ]
 table(
     s,
     X0,
     3.85,
-    [2.0, 2.7, 1.2, 2.3, 3.83],
+    [2.0, 2.7, 1.2, 2.5, 3.63],
     rows,
     14,
-    0.45,
+    0.5,
     [L, L, L, L, L],
-    bold={(i, 0) for i in range(1, 5)} | {(2, 1)},
-    color={(2, 1): RED},
+    bold={(i, 0) for i in range(1, 4)} | {(1, 1)},
+    color={(1, 1): RED},
 )
 text(
     s,
     X0,
-    6.3,
+    6.2,
     W0,
     0.4,
     "A positive score means a Korean-like word. The whole-name model alone is pulled toward the longer Western part; "
@@ -1196,24 +1222,24 @@ text(
 )
 
 # 13 ─ Character LM results
-s = new("Character n-gram LM: macro F1 0.9896, trained in 16 seconds")
+s = new("Character n-gram LM: macro F1 0.9892, fitted in under 3 minutes")
 result_left(
     s,
-    "0.9896",
+    "0.9892",
     INK,
-    ("0.9872", "0.9959", "0.9857"),
-    [[9965, 17, 18], [12, 9979, 9], [212, 44, 9744]],
+    ("0.9878", "0.9942", "0.9856"),
+    [[9951, 32, 17], [7, 9988, 5], [189, 73, 9738]],
     [
-        "Include policy: F1 0.9936  (FP 36, FN 219)",
-        "Exclude policy: F1 0.9960  (FP 60, FN 21)",
+        "Include policy: F1 0.9939  (FP 49, FN 196)",
+        "Exclude policy: F1 0.9942  (FP 103, FN 13)",
     ],
 )
 x = 7.1
 text(s, x, 1.55, 5.58, 0.3, "Effect of the per-word scores", 15, INK, True)
 rows = [
     ["Setting", "Macro F1", "Class-2 F1"],
-    ["whole-name models only", "0.9774", "0.9668"],
-    ["+ per-word scores (final)", "0.9896", "0.9857"],
+    ["whole-name models only", "0.9736", "0.9614"],
+    ["+ per-word scores (final)", "0.9892", "0.9856"],
 ]
 yb = table(
     s,
@@ -1233,10 +1259,10 @@ text(
     5.58,
     3.2,
     [
-        "256 of the 312 errors are class 2 (82%); 230 of those are two-word names.",
-        "**Class 2 → 0 (212):** the Western word dominates. Vladimir Park, Pilar Chung, Jalen Lim.",
-        "**Class 2 → 1 (44):** the given name looks like a Korean syllable. Ron Son, Ron Jun.",
-        "Training takes 16 s on a CPU; scoring 10,000 names takes about 0.3 s.",
+        "262 of the 323 errors are class 2 (81%); 233 of those are two-word names.",
+        "**Class 2 → 0 (189):** the Western word dominates. Vladimir Park, Pilar Chung, Jalen Lim.",
+        "**Class 2 → 1 (73):** the given name looks like a Korean syllable. Ron Son, Lora Mun.",
+        "Fitting on 4.28M names takes 165 s on a CPU. Inference runs at 3,387 names per second on one CPU process.",
     ],
     14,
     bullet=True,
@@ -1322,56 +1348,65 @@ text(
 )
 
 # 15 ─ SVM results
-s = new("Linear SVM: macro F1 0.9955; six scores halve the errors")
+s = new("Linear SVM: macro F1 0.9927, 220 errors in 30,000 names")
 result_left(
     s,
-    "0.9955",
+    "0.9927",
     BLUE,
-    ("0.9979", "0.9941", "0.9945"),
-    [[9984, 11, 5], [14, 9985, 1], [12, 92, 9896]],
+    ("0.9971", "0.9905", "0.9904"),
+    [[9971, 24, 5], [5, 9993, 2], [24, 160, 9816]],
     [
-        "SVM fit takes about 10 min on a CPU.",
-        "The variant was selected on validation macro F1.",
+        "Include policy: F1 0.9986  (FP 29, FN 29)",
+        "Exclude policy: F1 0.9905  (FP 184, FN 7)",
+        "LinearSVC fit takes 194 s on a CPU. Validation macro F1 0.9933.",
     ],
 )
 x = 7.1
-text(s, x, 1.55, 5.58, 0.25, "Errors on the shared test set, by feature set", 11, MUTED)
-bar_chart(
-    s,
-    x - 0.1,
-    1.8,
-    5.6,
-    2.15,
-    [
-        "baseline features",
-        "+ Korean/Chinese contrast",
-        "+ mixed-name components",
-        "+ both (selected)",
-    ],
-    [("errors", [273, 161, 146, 135])],
-    [GREY],
-    point_colors=[GREY, GREY, GREY, BLUE],
-    vmax=320,
-    gap=45,
-)
-rows = [
-    ["Errors by given name", "Baseline", "Selected"],
-    ["Jeff", "45", "0"],
-    ["Mirna", "22", "0"],
-    ["Vladimir", "23", "2"],
-    ["Autumn", "52", "43"],
-    ["Pilar", "28", "21"],
-]
-table(
+text(
     s,
     x,
-    4.15,
-    [2.9, 1.3, 1.38],
+    1.55,
+    5.58,
+    0.9,
+    [
+        "**184 of the 220 errors are class 2; 160 are read as Korean.**",
+        "172 of the 176 errors on synthetic class 2 come from eight given names.",
+    ],
+    13,
+    space=4,
+)
+rows = [
+    ["Given name in class 2", "Rows", "Errors", "Mostly read as"],
+    ["Autumn", "58", "48", "Korean"],
+    ["Pilar", "37", "33", "Korean"],
+    ["Dillon", "42", "33", "Korean"],
+    ["Reina", "42", "28", "Korean"],
+    ["Keri", "43", "14", "Korean"],
+    ["Jalen", "55", "11", "non-Korean"],
+    ["Ileana", "55", "3", "Korean"],
+    ["Chelsea", "68", "2", "Korean"],
+]
+yb = table(
+    s,
+    x,
+    2.5,
+    [2.3, 0.9, 0.9, 1.48],
     rows,
     13,
-    0.36,
-    [L, R, R],
-    bold={(i, 2) for i in range(1, 6)},
+    0.33,
+    [L, R, R, L],
+    bold={(i, 2) for i in range(1, 9)},
+)
+text(
+    s,
+    x,
+    yb + 0.2,
+    5.58,
+    0.6,
+    "None of these given names is in a class-2 training row. Read as Korean, such a name is still "
+    "a candidate under the include policy, which is why only 29 names are missed there.",
+    12,
+    INK,
 )
 text(
     s,
@@ -1399,33 +1434,33 @@ rows = [
     ],
     [
         "Qwen3-0.6B + LoRA",
-        "0.9959",
+        "0.9944",
+        "0.9942",
         "0.9964",
-        "0.9965",
+        "0.9925",
+        "169",
         "0.9950",
-        "122",
-        "0.9972",
-        "57",
+        "99",
     ],
     [
         "Linear SVM + style-profile scores",
-        "0.9955",
-        "0.9979",
-        "0.9941",
-        "0.9945",
-        "135",
-        "0.9987*",
-        "26*",
+        "0.9927",
+        "0.9971",
+        "0.9905",
+        "0.9904",
+        "220",
+        "0.9986*",
+        "29*",
     ],
     [
         "Character n-gram LM",
-        "0.9896",
-        "0.9872",
-        "0.9959",
-        "0.9857",
-        "312",
-        "0.9891",
-        "219",
+        "0.9892",
+        "0.9878",
+        "0.9942",
+        "0.9856",
+        "323",
+        "0.9902",
+        "196",
     ],
 ]
 table(
@@ -1468,7 +1503,7 @@ bar_chart(
     6.5,
     2.85,
     ["Qwen + LoRA", "Linear SVM", "Character LM"],
-    [("class 0", [14, 16, 35]), ("class 1", [12, 15, 21]), ("class 2", [96, 104, 256])],
+    [("class 0", [16, 29, 49]), ("class 1", [7, 7, 12]), ("class 2", [146, 184, 262])],
     ["C9CFDB", GREY, RED],
     stacked=True,
     legend=True,
@@ -1481,9 +1516,9 @@ text(
     5.18,
     2.6,
     [
-        "Qwen and the SVM differ by 13 names out of 30,000. We do not claim that one is better.",
-        "Under the include policy the SVM misses the fewest names: 26, against 57 and 219.",
-        "Class-2 errors go in different directions: the character LM calls them non-Korean (212), the SVM calls them Korean (92), Qwen splits evenly (49 / 47).",
+        "Qwen makes the fewest errors: 169, against 220 for the SVM and 323 for the character LM. No significance test was run.",
+        "Under the include policy the SVM misses the fewest names: 29, against 99 and 196. Its class-2 errors stay on the Korean side.",
+        "Class-2 errors go in different directions: the SVM calls them Korean (160 of 184); the character LM (189 of 262) and Qwen (95 of 146) call them non-Korean.",
     ],
     14,
     bullet=True,
@@ -1495,14 +1530,14 @@ text(
     6.42,
     5.18,
     0.45,
-    "* Derived from the SVM confusion matrix (argmax). The SVM outputs margins, not probabilities.",
+    "* From the predicted class (argmax). The SVM outputs margins, not probabilities.",
     10,
     MUTED,
 )
 
 # 17 ─ Accuracy versus cost
-s = new("Accuracy versus training cost")
-ax0, ax1, ay0, ay1 = 1.75, 9.3, 5.25, 2.0  # plot area: x left/right, y bottom/top
+s = new("Accuracy versus cost: training time and inference speed")
+ax0, ax1, ay0, ay1 = 1.75, 9.3, 4.45, 1.95  # plot area: x left/right, y bottom/top
 
 
 def px(log_seconds):
@@ -1529,20 +1564,20 @@ for v in (0.990, 0.992, 0.994, 0.996):
     line(s, ax0, py(v), ax1 + 0.2, py(v), LINE, 0.5)
     text(s, ax0 - 0.75, py(v) - 0.11, 0.62, 0.22, f"{v:.3f}", 11, MUTED, align=R)
 text(
-    s, ax0, ay0 + 0.42, ax1 - ax0, 0.22, "training time (log scale)", 11, MUTED, align=C
+    s, ax0, ay0 + 0.38, ax1 - ax0, 0.22, "training time (log scale)", 11, MUTED, align=C
 )
 text(s, X0, ay1 - 0.42, 1.6, 0.22, "macro F1", 11, MUTED)
 points = [
-    (1.2041, 0.9896, INK, "Character n-gram LM", "0.9896  ·  16 s  ·  CPU", 0.2, -0.2),
-    (2.7782, 0.9955, BLUE, "Linear SVM", "0.9955  ·  about 10 min  ·  CPU", -1.1, 0.25),
+    (2.2175, 0.9892, INK, "Character n-gram LM", "0.9892  ·  165 s  ·  CPU", 0.2, -0.2),
+    (2.2878, 0.9927, BLUE, "Linear SVM", "0.9927  ·  194 s  ·  CPU", 0.2, -0.2),
     (
-        4.1744,
-        0.9959,
+        4.2153,
+        0.9944,
         RED,
         "Qwen + LoRA",
-        "0.9959  ·  4 h 09 min  ·  2 GPUs",
+        "0.9944  ·  4 h 34 min  ·  2 GPUs",
         -1.2,
-        -0.75,
+        -0.6,
     ),
 ]
 for v, f, c, name, detail, dx, dy in points:
@@ -1561,30 +1596,51 @@ for v, f, c, name, detail, dx, dy in points:
 text(
     s,
     9.95,
-    2.0,
+    1.6,
     2.73,
     3.3,
     [
-        "Without pretraining and on a CPU, the linear SVM is within **0.04 points** of Qwen on this test set.",
-        "The character LM is **0.6 points** lower and trains in 16 seconds.",
+        "Qwen is the most accurate and by far the most expensive to train.",
+        "Without pretraining and on a CPU, the linear SVM is **0.17 points** behind and the character LM **0.52 points** behind.",
+        "Both CPU models are fitted in about three minutes.",
     ],
-    15,
+    14,
     INK,
-    space=14,
+    space=10,
+)
+rows = [
+    [
+        "Inference on 4,112,253 PCSS author names",
+        "Hardware",
+        "Names per second",
+        "Whole list",
+    ],
+    ["Qwen3-0.6B + LoRA", "2 × A100 80GB, in parallel", "13,590", "303 s"],
+    ["Linear SVM", "one CPU process", "15,213", "270 s"],
+    ["Character n-gram LM", "one CPU process", "3,387", "1,214 s"],
+]
+table(
+    s,
+    X0,
+    5.22,
+    [4.4, 3.6, 2.2, 1.83],
+    rows,
+    13,
+    0.31,
+    [L, L, R, R],
+    bold={(1, 0), (2, 0), (3, 0), (2, 2), (2, 3)},
+    color={(1, 0): RED, (2, 0): BLUE},
 )
 text(
     s,
     X0,
-    6.2,
+    6.56,
     W0,
-    0.7,
-    [
-        "Training time only. The SVM also needed feature design and repeated experiments; the reported run took 87 min in total.",
-        "Inference speed was measured only for the character LM: about 0.3 s for 10,000 names on a CPU.",
-    ],
-    12,
+    0.4,
+    "Training time is the fit of the final model only: building the SVM features and cross-fitted scores takes another 510 s, "
+    "and the whole final stage of the character LM about 8 minutes. Qwen inference: 6,795 names per second per GPU.",
+    10,
     MUTED,
-    space=3,
 )
 
 # 18 ─ Shared failure modes
@@ -1595,21 +1651,21 @@ text(
     1.58,
     6.4,
     0.3,
-    "Share of errors in class 2:  **Qwen 79%,  SVM 77%,  character LM 82%**",
+    "Share of errors in class 2:  **Qwen 86%,  SVM 84%,  character LM 81%**",
     13,
     INK,
 )
 rows = [
     ["Given name in class 2", "Qwen", "SVM", "Char LM"],
-    ["Mirna", "24", "0", "–"],
-    ["Mirta", "24", "–", "–"],
-    ["Hope", "13", "–", "–"],
-    ["Autumn", "0", "43", "27"],
-    ["Vladimir", "0", "2", "24"],
-    ["Ron", "0", "–", "29"],
-    ["Pilar", "2", "21", "–"],
+    ["Mirna", "34", "0", "0"],
+    ["Paulina", "29", "0", "0"],
+    ["Yessenia", "24", "0", "0"],
+    ["Autumn", "6", "48", "25"],
+    ["Pilar", "0", "33", "8"],
+    ["Ron", "0", "0", "35"],
+    ["Vladimir", "0", "1", "22"],
 ]
-hot = {(1, 1), (2, 1), (3, 1), (4, 2), (4, 3), (5, 3), (6, 3), (7, 2)}
+hot = {(1, 1), (2, 1), (3, 1), (4, 2), (4, 3), (5, 2), (6, 3), (7, 3)}
 yb = table(
     s,
     X0,
@@ -1628,7 +1684,8 @@ text(
     yb + 0.15,
     6.3,
     0.5,
-    "Errors on synthetic class-2 names containing each given name.  – : not listed in that method’s report.",
+    "Errors on synthetic class-2 names containing each given name. "
+    "600 names are wrong for at least one method; only 18 are wrong for all three.",
     11,
     MUTED,
 )
@@ -1641,7 +1698,7 @@ text(
     5.13,
     3.9,
     [
-        "**Unseen Western given names.** Names that look like Korean syllables (Mirna, Ron) or are not English (Vladimir, Pilar).",
+        "**Unseen Western given names.** Names that look like Korean syllables (Mirna, Ron) or are not English (Paulina, Vladimir, Pilar).",
         "**Short surnames shared across cultures.** Thomas Ye is class 0 and Vladimir Park is class 2. The structure is identical; only the surname decides.",
         "**Label errors.** Cuc Lim, Socheata Lim and Kalpeshkumar Baik are labeled class 2. All three models say class 0, and the models are right.",
     ],
@@ -1655,7 +1712,7 @@ text(
     6.05,
     5.13,
     0.6,
-    "Each method fails on different names, which is the argument for combining them.",
+    "The methods mostly fail on different names, which is the argument for combining them.",
     14,
     INK,
     True,
@@ -1671,10 +1728,10 @@ rows = [
         "Linear SVM",
         "Character LM",
     ],
-    ["All real people: errors", "6,216", "17", "21", "–"],
-    ["Class 0, real people: accuracy", "5,000", "0.9978", "–", "0.9950"],
-    ["Class 1, real people: accuracy", "1,205", "0.9950", "0.9917", "0.9925"],
-    ["Chinese-sphere sources (CN, HK, TW, MO): errors", "756", "8", "10", "–"],
+    ["All real people: errors", "6,216", "13", "20", "38"],
+    ["Class 0, real people: accuracy", "5,000", "0.9978", "0.9960", "0.9930"],
+    ["Class 1, real people: accuracy", "1,205", "0.9992", "1.0000", "0.9983"],
+    ["Chinese-sphere sources (CN, HK, TW, MO): errors", "756", "8", "14", "23"],
 ]
 yb = table(
     s,
@@ -1687,7 +1744,16 @@ yb = table(
     [L, R, R, R, R],
     color={(i, 1): MUTED for i in range(1, 5)},
 )
-text(s, X0, yb + 0.12, W0, 0.25, "– : not reported for that method.", 11, MUTED)
+text(
+    s,
+    X0,
+    yb + 0.12,
+    W0,
+    0.25,
+    "Almost all of these errors are non-Korean names read as Korean, most of them from Chinese-sphere sources.",
+    11,
+    MUTED,
+)
 text(
     s,
     X0,
@@ -1710,122 +1776,149 @@ text(
     1.9,
     [
         "**Binary benchmark: 30,550 real people (Wikidata)**",
-        "Character LM: precision 0.9520, recall 0.9851, F1 0.9683. Most of its 140 false positives are Chinese-sphere names.",
-        "Qwen + LoRA and the SVM have not been evaluated on it yet.",
+        "Character LM: precision 0.9327, recall 0.9933, F1 0.9620. 183 of its 202 false positives are Chinese-sphere names.",
+        "Linear SVM (exclude policy): precision 0.9410, recall 0.9957, F1 0.9676, with 176 false positives.",
+        "Qwen + LoRA was not run on it.",
     ],
     14,
     INK,
     space=5,
 )
 
-# 20 ─ PCSS run
-s = new("Qwen + LoRA on all 4.1 million PCSS author names")
-text(s, X0, 1.55, 5.6, 0.25, "Predicted class, 4,112,253 DBLP names", 12, MUTED, True)
-yb = table(
-    s,
-    X0,
-    1.9,
-    [3.8, 1.2, 0.95],
-    [
-        ["Class", "Names", "Share"],
-        ["0  non-Korean", "3,978,130", "96.74%"],
-        ["1  Korean", "123,039", "2.99%"],
-        ["2  Western given + Korean surname", "11,084", "0.27%"],
-    ],
-    14,
-    0.44,
-    [L, R, R],
-)
-text(s, X0, yb + 0.4, 5.6, 0.25, "Speed", 12, MUTED, True)
-yb = table(
-    s,
-    X0,
-    yb + 0.75,
-    [3.95, 2.0],
-    [
-        ["Hardware", "Names per second"],
-        ["GPU, RTX A4000", "{{3,000+}}"],
-        ["CPU, Xeon Gold 6442Y (48 cores)", "about 270"],
-    ],
-    14,
-    0.44,
-    [L, R],
-)
+# 20 ─ Full PCSS run of the three models
+s = new("PCSS: all 4.1 million author names, classified by each model")
 text(
     s,
     X0,
-    yb + 0.15,
-    5.6,
-    0.5,
-    "The whole list took 1,833 s, about 31 minutes, with no external request.",
-    13,
-    INK,
-)
-
-x, w = 6.95, 5.73
-text(
-    s,
-    x,
-    1.55,
-    w,
+    1.45,
+    W0,
     0.25,
-    "Against the current Grok scores (Korean if score ≥ 0.5)",
-    12,
+    "4,112,253 PCSS author names (DBLP)  ·  Korean = include policy  ·  "
+    "API columns: the 616,508 names that have an external-API (Grok) score",
+    11,
     MUTED,
-    True,
 )
-text(s, x, 1.85, 2.2, 0.75, "99.34%", 36, RED, True)
-text(
-    s,
-    x + 2.3,
-    1.93,
-    w - 2.3,
-    0.7,
-    "same decision on the 616,508 names that already had a score (include policy, P(1) + P(2) ≥ 0.5)",
-    13,
-    INK,
-)
+rows = [
+    [
+        "Method",
+        "Predicted class 0 / 1 / 2",
+        "Called Korean",
+        "Same as API",
+        "API only",
+        "Model only",
+        "Names / s",
+        "Whole list",
+    ],
+    [
+        "Qwen3-0.6B + LoRA",
+        "96.57 / 3.18 / 0.25%",
+        "141,104",
+        "99.33%",
+        "1,027",
+        "3,092",
+        "13,590",
+        "303 s",
+    ],
+    [
+        "Linear SVM",
+        "96.42 / 3.29 / 0.29%",
+        "147,399",
+        "99.12%",
+        "966",
+        "4,468",
+        "15,213",
+        "270 s",
+    ],
+    [
+        "Character n-gram LM",
+        "96.09 / 3.44 / 0.47%",
+        "161,354",
+        "98.75%",
+        "832",
+        "6,880",
+        "3,387",
+        "1,214 s",
+    ],
+]
 yb = table(
     s,
-    x,
-    2.85,
-    [4.33, 1.4],
-    [
-        ["Decision changed", "Names"],
-        ["Newly counted as Korean", "2,595"],
-        ["      predicted class 1", "1,734"],
-        ["      predicted class 2", "856"],
-        ["      predicted class 0, but P(1) + P(2) ≥ 0.5", "5"],
-        ["No longer counted as Korean", "1,459"],
-    ],
-    14,
-    0.37,
-    [L, R],
-    bold={(1, 0), (5, 0), (1, 1), (5, 1)},
-    color={(i, j): MUTED for i in (2, 3, 4) for j in (0, 1)},
-)
-text(
-    s,
-    x,
-    yb + 0.15,
-    w,
-    1.7,
-    [
-        "**Class 2 is mostly a policy difference.** Rachel Lee, William Seo: Grok gave most of these 0.3–0.4.",
-        "**Some new class-1 calls are Chinese names,** such as Junyu Wang and Huihui Sun, the known weak spot.",
-        "**Dropped names go both ways.** Kim Bruce and Lee Spector are right; Jinkyu Yim and S. H. Rhee look like misses.",
-    ],
-    12,
-    INK,
-    space=6,
+    X0,
+    1.8,
+    [2.6, 2.5, 1.35, 1.3, 1.0, 1.15, 1.05, 1.08],
+    rows,
+    13,
+    0.4,
+    [L, L, R, R, R, R, R, R],
+    bold={(1, 0), (2, 0), (3, 0), (1, 3), (2, 3), (3, 3)},
+    color={(1, 0): RED, (2, 0): BLUE, (1, 3): RED},
 )
 text(
     s,
     X0,
-    6.74,
+    yb + 0.08,
+    W0,
+    0.25,
+    "Speed: Qwen on 2 × A100 80GB used in parallel; SVM and character LM on one CPU process each. No external request.",
+    11,
+    MUTED,
+)
+y = yb + 0.5
+w = 5.5
+text(s, X0, y, w, 0.3, "The three models against each other", 15, INK, True)
+text(s, X0, y + 0.4, 2.2, 0.6, "133,925", 30, RED, True)
+text(
+    s,
+    X0 + 2.15,
+    y + 0.42,
+    w - 2.15,
+    0.6,
+    "names are called Korean by all three models; 10,908 by two of them and 26,266 by only one",
+    12,
+    INK,
+)
+table(
+    s,
+    X0,
+    y + 1.22,
+    [3.5, 2.0],
+    [
+        ["Pair of models", "Same decision"],
+        ["Qwen + LoRA  /  linear SVM", "99.61%"],
+        ["Qwen + LoRA  /  character LM", "99.27%"],
+        ["Linear SVM  /  character LM", "99.32%"],
+    ],
+    13,
+    0.3,
+    [L, R],
+)
+x, w = 6.75, 5.93
+line(s, x - 0.25, y, x - 0.25, 6.3, LINE, 0.75)
+text(s, x, y, w, 0.3, "Where model and API disagree", 15, INK, True)
+text(
+    s,
+    x,
+    y + 0.45,
+    w,
+    2.2,
+    [
+        "**Model only** (Korean for the model, not for the API): Rachel Lee and Theodore Park are class 2, "
+        "with an API score of 0.4; Joong Chae Na and Chunhong Pan are read as class 1.",
+        "**API only** (Korean for the API, not for the model): Kim Bruce, Lee Spector, Young June Sah.",
+        "**The API scores are not ground truth, so agreement is not accuracy.** "
+        "The disagreements were not reviewed by a person.",
+    ],
+    12,
+    INK,
+    space=7,
+)
+text(
+    s,
+    X0,
+    6.58,
     W0,
     0.3,
-    "3,495,745 names had no Grok score. The disagreements have not been reviewed by a person; the examples were picked by hand.",
+    "The API says Korean at score ≥ 0.5 (27,135 of the 616,508 names); 3,495,745 names have no API score. "
+    "Examples picked by hand; each is a disagreement for all three models.",
     10,
     MUTED,
 )
@@ -1851,11 +1944,11 @@ rows = [
     ],
     [
         "Not fully blind",
-        "Some features were designed after looking at errors on the shared test set.",
+        "Some SVM features were designed after looking at shared-test errors, so the shared test set is not a blind test for that model.",
     ],
     [
-        "No human check on real names",
-        "On real DBLP names we only measured agreement with the Grok scores; nobody has reviewed the disagreements.",
+        "No human-labeled evaluation on real names",
+        "On the PCSS author names only agreement with the API scores was measured. The API is not ground truth, and no disagreement was reviewed by a person.",
     ],
 ]
 table(
@@ -1868,53 +1961,66 @@ table(
     0.8,
     header=False,
     bold={(i, 0) for i in range(6)},
-    heights=[0.78, 0.78, 0.95, 0.72, 0.72, 0.72],
+    heights=[0.78, 0.78, 0.95, 0.72, 0.78, 0.9],
 )
 
 # 22 ─ Conclusions
 s = new("Conclusions")
 items = [
     (
-        "4.79M names",
+        "5.28M + 30,000 names",
         INK,
-        "A 3-class dataset built from 375K real people, romanization augmentation and rule-based labels.",
+        "A 3-class dataset built from 375K real people, romanization augmentation and rule-based labels, "
+        "and a shared test set with no name or name-group overlap, used by all three methods.",
     ),
     (
-        "30,000 names",
-        INK,
-        "A shared test set with no name or name-group overlap, used by all three methods under one protocol.",
-    ),
-    (
-        "0.9959  /  0.9955  /  0.9896",
+        "0.9944  /  0.9927  /  0.9892",
         RED,
-        "Macro F1 of Qwen + LoRA, the linear SVM and the character LM. The pretrained model and the "
-        "feature-engineered linear model are indistinguishable here; the character LM comes within 0.6 points after 16 seconds of training.",
+        "Macro F1 of Qwen + LoRA, the linear SVM and the character LM. The pretrained model is the most accurate "
+        "(169, 220 and 323 errors); the two CPU models come within 0.17 and 0.52 points after about three minutes of fitting.",
     ),
     (
-        "0.9668 → 0.9857",
+        "0.9614 → 0.9856",
         RED,
-        "Reading the name word by word mattered more than pretraining. Per-word scores raised the class-2 F1 of the "
-        "character LM; component scores raised the SVM from 0.9876 to 0.9945.",
+        "Reading the name word by word matters more than that gap. Class-2 F1 of the character LM without and with "
+        "per-word scores; its macro F1 is 0.9736 without them and 0.9892 with them.",
+    ),
+    (
+        "99.33  /  99.12  /  98.75%",
+        RED,
+        "Same decision as the external API on 616,508 real PCSS author names. All 4.1M names are classified in "
+        "303 s (Qwen, 2 GPUs), 270 s (SVM, CPU) and 1,214 s (character LM, CPU). Agreement is not accuracy.",
     ),
 ]
-y = 1.65
+y = 1.6
 for big, c, body in items:
-    tall = len(body) > 150
-    text(s, X0, y, 4.3, 0.5, big, 22, c, True)
-    text(s, 5.2, y + 0.02, 7.48, 1.1, body, 15, INK)
-    y += 1.3 if tall else 1.02
-    line(s, X0, y - 0.2, X0 + W0, y - 0.2, LINE, 0.75)
+    text(s, X0, y, 4.3, 0.5, big, 21, c, True)
+    text(s, 5.2, y + 0.02, 7.48, 1.0, body, 14, INK)
+    y += 1.12
+    line(s, X0, y - 0.17, X0 + W0, y - 0.17, LINE, 0.75)
 text(
     s,
     X0,
-    y + 0.05,
+    y + 0.02,
     W0,
-    0.6,
-    "The remaining errors come from the task rather than the method: unseen given names, surnames shared "
-    "across cultures, and label errors.",
-    15,
+    0.8,
+    [
+        "The remaining errors come from the task rather than the method: unseen given names, surnames shared "
+        "across cultures, and label errors.",
+    ],
+    14,
     INK,
     True,
+)
+text(
+    s,
+    X0,
+    6.7,
+    W0,
+    0.25,
+    "All three models: huggingface.co/yojun313/korean-name-pattern-classification",
+    11,
+    MUTED,
 )
 
 # 23 ─ Closing (same treatment as the cover)
@@ -1925,6 +2031,20 @@ rect(s, 11.5, -0.1, 3.3, 3.3, RED, None, oval=True)
 rect(s, -1, 6.15, 2.5, 2.5, "263756", None, oval=True)
 text(s, 0.8, 2.6, 10, 0.9, "Thank you for listening", 42, WHITE, True)
 text(s, 0.83, 3.75, 9.5, 0.5, "We are happy to take questions.", 22, "C2CDE0")
+text(
+    s,
+    0.83,
+    4.6,
+    10,
+    0.6,
+    [
+        "All three models are in one repository on the Hugging Face Hub (qwen3_lora/, svm/, charlm/):",
+        "huggingface.co/yojun313/korean-name-pattern-classification",
+    ],
+    13,
+    "C2CDE0",
+    space=3,
+)
 text(
     s,
     0.83,

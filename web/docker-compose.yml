@@ -1,6 +1,7 @@
 # From the repository root:
 #   docker compose -f web/docker-compose.yml up -d --build
-# The first start downloads the model (1.2 GB) into the `hf-cache` volume.
+# The first start downloads the models (1.2 GB for Qwen3 + LoRA, 0.4 GB for the character
+# n-gram LM, 11 MB for the SVM) into the `hf-cache` volume.
 services:
   web:
     build:
@@ -13,7 +14,10 @@ services:
     ports:
       - "${PUBLISH_PORT:-8000}:8000"
     environment:
-      MODEL: ${MODEL:-yojun313/korean-name-pattern-qwen3-0.6b}
+      # All three by default (about 4 GB of RAM on a CPU). MODELS=qwen3_lora is the light
+      # setup; it leaves out the 400 MB character n-gram LM and the SVM.
+      MODELS: ${MODELS:-qwen3_lora,svm,charlm}
+      MODEL: ${MODEL:-yojun313/korean-name-pattern-classification}
       DEVICE: ${DEVICE:-auto}
       MAX_NAMES: ${MAX_NAMES:-1000}
       ALLOW_ORIGINS: ${ALLOW_ORIGINS:-}
@@ -21,7 +25,10 @@ services:
     volumes:
       - hf-cache:/cache
       # To serve a model from disk instead of the Hub, mount it and set MODEL=/model:
-      # - ../models/korean-name-pattern-qwen3-0.6b:/model:ro
+      # - ../models/korean-name-pattern-classification/qwen3_lora:/model:ro
+      # The same for the other two, with SVM_MODEL and CHARLM_MODEL set below `environment`:
+      # - ../results/svm/model/model.joblib:/svm.joblib:ro        # SVM_MODEL: /svm.joblib
+      # - ../results/charlm/model/model.pkl:/charlm.pkl:ro        # CHARLM_MODEL: /charlm.pkl
     # GPU: build with TORCH_INDEX=https://download.pytorch.org/whl/cu126 and uncomment.
     # deploy:
     #   resources:

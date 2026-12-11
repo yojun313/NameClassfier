@@ -1,0 +1,503 @@
+{
+ "config": {
+  "dedup": false,
+  "mixture": true,
+  "n": 7,
+  "words_n": 7
+ },
+ "fit_s": 164.83402919769287,
+ "test": {
+  "set": "internal test",
+  "n": 462902,
+  "macro_f1": 0.986599145845756,
+  "acc": 0.9973795749424285,
+  "logloss": 0.008067901143894178,
+  "per_class": {
+   "0": {
+    "precision": 0.9989638083796366,
+    "recall": 0.9971518939904963,
+    "f1": 0.9980570288294911,
+    "support": 266844
+   },
+   "1": {
+    "precision": 0.9974297582799644,
+    "recall": 0.9985905943527679,
+    "f1": 0.9980098387595907,
+    "support": 187313
+   },
+   "2": {
+    "precision": 0.9495061591388303,
+    "recall": 0.9783876500857633,
+    "f1": 0.9637305699481865,
+    "support": 8745
+   }
+  },
+  "confusion": [
+   [
+    266084,
+    421,
+    339
+   ],
+   [
+    148,
+    187049,
+    116
+   ],
+   [
+    128,
+    61,
+    8556
+   ]
+  ],
+  "real_vs_synthetic": {
+   "real": {
+    "n": 32039,
+    "acc": 0.9937888198757764
+   },
+   "synthetic": {
+    "n": 430863,
+    "acc": 0.9976465837168659
+   }
+  },
+  "class2_recall_by_style": {
+   "given_SURNAME": {
+    "n": 409,
+    "recall": 0.9633251833740831
+   },
+   "given_initial_surname": {
+    "n": 1180,
+    "recall": 0.9915254237288136
+   },
+   "given_korean_surname": {
+    "n": 1744,
+    "recall": 0.9982798165137615
+   },
+   "given_surname": {
+    "n": 4612,
+    "recall": 0.9705117085862967
+   },
+   "korean_given_surname": {
+    "n": 579,
+    "recall": 0.9896373056994818
+   },
+   "source:nvidia_foreign": {
+    "n": 191,
+    "recall": 0.9162303664921466
+   },
+   "source:nvidia_korean": {
+    "n": 13,
+    "recall": 0.7692307692307693
+   },
+   "source:sports_foreign": {
+    "n": 12,
+    "recall": 1.0
+   },
+   "source:wikidata": {
+    "n": 5,
+    "recall": 1.0
+   }
+  },
+  "binary": {
+   "include (1+2)": {
+    "precision": 0.9961180953737668,
+    "recall": 0.9986330575645982,
+    "f1": 0.997373991049665,
+    "fp": 763,
+    "fn": 268
+   },
+   "exclude (1 only)": {
+    "precision": 0.9974615364104205,
+    "recall": 0.9985372077752211,
+    "f1": 0.9979990822457234,
+    "fp": 476,
+    "fn": 274
+   }
+  }
+ },
+ "test_whole_name_only": {
+  "set": "internal test, whole-name LMs only",
+  "n": 462902,
+  "macro_f1": 0.9751520382620019,
+  "acc": 0.9961784567791887,
+  "logloss": 0.013546100346634218,
+  "per_class": {
+   "0": {
+    "precision": 0.997985240101601,
+    "recall": 0.9968221132946591,
+    "f1": 0.9974033376017338,
+    "support": 266844
+   },
+   "1": {
+    "precision": 0.9966476933572098,
+    "recall": 0.9983450160960531,
+    "f1": 0.997495632692795,
+    "support": 187313
+   },
+   "2": {
+    "precision": 0.9309831750028614,
+    "recall": 0.9301315037164094,
+    "f1": 0.930557144491477,
+    "support": 8745
+   }
+  },
+  "confusion": [
+   [
+    265996,
+    402,
+    446
+   ],
+   [
+    153,
+    187003,
+    157
+   ],
+   [
+    384,
+    227,
+    8134
+   ]
+  ],
+  "real_vs_synthetic": {
+   "real": {
+    "n": 32039,
+    "acc": 0.9915103467648803
+   },
+   "synthetic": {
+    "n": 430863,
+    "acc": 0.9965255777358464
+   }
+  },
+  "class2_recall_by_style": {
+   "given_SURNAME": {
+    "n": 409,
+    "recall": 0.9095354523227384
+   },
+   "given_initial_surname": {
+    "n": 1180,
+    "recall": 0.9711864406779661
+   },
+   "given_korean_surname": {
+    "n": 1744,
+    "recall": 0.9432339449541285
+   },
+   "given_surname": {
+    "n": 4612,
+    "recall": 0.9245446660884649
+   },
+   "korean_given_surname": {
+    "n": 579,
+    "recall": 0.8791018998272885
+   },
+   "source:nvidia_foreign": {
+    "n": 191,
+    "recall": 0.9057591623036649
+   },
+   "source:nvidia_korean": {
+    "n": 13,
+    "recall": 0.7692307692307693
+   },
+   "source:sports_foreign": {
+    "n": 12,
+    "recall": 0.8333333333333334
+   },
+   "source:wikidata": {
+    "n": 5,
+    "recall": 1.0
+   }
+  },
+  "binary": {
+   "include (1+2)": {
+    "precision": 0.9955602171013106,
+    "recall": 0.9973273215069011,
+    "f1": 0.9964429858534796,
+    "fp": 872,
+    "fn": 524
+   },
+   "exclude (1 only)": {
+    "precision": 0.9967430530013486,
+    "recall": 0.9982649362297331,
+    "f1": 0.9975034141345169,
+    "fp": 611,
+    "fn": 325
+   }
+  }
+ },
+ "common": {
+  "set": "shared test set",
+  "n": 30000,
+  "macro_f1": 0.9892146625037158,
+  "acc": 0.9892333333333333,
+  "logloss": 0.031053190543622385,
+  "per_class": {
+   "0": {
+    "precision": 0.9806839459938899,
+    "recall": 0.9951,
+    "f1": 0.987839380552936,
+    "support": 10000
+   },
+   "1": {
+    "precision": 0.9895967502229268,
+    "recall": 0.9988,
+    "f1": 0.9941770765938387,
+    "support": 10000
+   },
+   "2": {
+    "precision": 0.9977459016393443,
+    "recall": 0.9738,
+    "f1": 0.9856275303643725,
+    "support": 10000
+   }
+  },
+  "confusion": [
+   [
+    9951,
+    32,
+    17
+   ],
+   [
+    7,
+    9988,
+    5
+   ],
+   [
+    189,
+    73,
+    9738
+   ]
+  ],
+  "real_vs_synthetic": {
+   "real": {
+    "n": 6216,
+    "acc": 0.9938867438867439
+   },
+   "synthetic": {
+    "n": 23784,
+    "acc": 0.9880171543895055
+   }
+  },
+  "class2_recall_by_style": {
+   "given_SURNAME": {
+    "n": 361,
+    "recall": 0.9584487534626038
+   },
+   "given_initial_surname": {
+    "n": 1354,
+    "recall": 0.9889217134416544
+   },
+   "given_korean_surname": {
+    "n": 2397,
+    "recall": 0.9987484355444305
+   },
+   "given_surname": {
+    "n": 4903,
+    "recall": 0.95941260452784
+   },
+   "korean_given_surname": {
+    "n": 761,
+    "recall": 0.9868593955321945
+   },
+   "source:nvidia_foreign": {
+    "n": 203,
+    "recall": 0.916256157635468
+   },
+   "source:nvidia_korean": {
+    "n": 10,
+    "recall": 0.8
+   },
+   "source:sports_foreign": {
+    "n": 8,
+    "recall": 0.875
+   },
+   "source:wikidata": {
+    "n": 3,
+    "recall": 1.0
+   }
+  },
+  "by_stratum": {
+   "class0_generated_source": {
+    "n": 5000,
+    "acc": 0.9972
+   },
+   "class0_real_person": {
+    "n": 5000,
+    "acc": 0.993
+   },
+   "class1_generated_source": {
+    "n": 8795,
+    "acc": 0.9988629903354178
+   },
+   "class1_real_person": {
+    "n": 1205,
+    "acc": 0.9983402489626556
+   },
+   "class2_from_sources": {
+    "n": 224,
+    "acc": 0.9107142857142857
+   },
+   "class2_synthetic_combination": {
+    "n": 9776,
+    "acc": 0.9752454991816694
+   }
+  },
+  "binary": {
+   "include (1+2)": {
+    "precision": 0.9975318591648618,
+    "recall": 0.9902,
+    "f1": 0.9938524075979224,
+    "fp": 49,
+    "fn": 196
+   },
+   "exclude (1 only)": {
+    "precision": 0.9897918731417245,
+    "recall": 0.9987,
+    "f1": 0.9942259830761573,
+    "fp": 103,
+    "fn": 13
+   }
+  }
+ },
+ "common_whole_name_only": {
+  "set": "shared test set, whole-name LMs only",
+  "n": 30000,
+  "macro_f1": 0.9736094991739384,
+  "acc": 0.9738,
+  "logloss": 0.08908581133942835,
+  "per_class": {
+   "0": {
+    "precision": 0.953970080552359,
+    "recall": 0.9948,
+    "f1": 0.9739573134912864,
+    "support": 10000
+   },
+   "1": {
+    "precision": 0.9732761143080074,
+    "recall": 0.9979,
+    "f1": 0.9854342566533353,
+    "support": 10000
+   },
+   "2": {
+    "precision": 0.9965661551668634,
+    "recall": 0.9287,
+    "f1": 0.9614369273771934,
+    "support": 10000
+   }
+  },
+  "confusion": [
+   [
+    9948,
+    31,
+    21
+   ],
+   [
+    10,
+    9979,
+    11
+   ],
+   [
+    470,
+    243,
+    9287
+   ]
+  ],
+  "real_vs_synthetic": {
+   "real": {
+    "n": 6216,
+    "acc": 0.9932432432432432
+   },
+   "synthetic": {
+    "n": 23784,
+    "acc": 0.9687184661957619
+   }
+  },
+  "class2_recall_by_style": {
+   "given_SURNAME": {
+    "n": 361,
+    "recall": 0.925207756232687
+   },
+   "given_initial_surname": {
+    "n": 1354,
+    "recall": 0.9771048744460856
+   },
+   "given_korean_surname": {
+    "n": 2397,
+    "recall": 0.9411764705882353
+   },
+   "given_surname": {
+    "n": 4903,
+    "recall": 0.9141342035488477
+   },
+   "korean_given_surname": {
+    "n": 761,
+    "recall": 0.9080157687253614
+   },
+   "source:nvidia_foreign": {
+    "n": 203,
+    "recall": 0.9064039408866995
+   },
+   "source:nvidia_korean": {
+    "n": 10,
+    "recall": 0.8
+   },
+   "source:sports_foreign": {
+    "n": 8,
+    "recall": 0.75
+   },
+   "source:wikidata": {
+    "n": 3,
+    "recall": 1.0
+   }
+  },
+  "by_stratum": {
+   "class0_generated_source": {
+    "n": 5000,
+    "acc": 0.9968
+   },
+   "class0_real_person": {
+    "n": 5000,
+    "acc": 0.9928
+   },
+   "class1_generated_source": {
+    "n": 8795,
+    "acc": 0.9980670835702103
+   },
+   "class1_real_person": {
+    "n": 1205,
+    "acc": 0.9966804979253112
+   },
+   "class2_from_sources": {
+    "n": 224,
+    "acc": 0.8973214285714286
+   },
+   "class2_synthetic_combination": {
+    "n": 9776,
+    "acc": 0.9294189852700491
+   }
+  },
+  "binary": {
+   "include (1+2)": {
+    "precision": 0.9971904372701267,
+    "recall": 0.97605,
+    "f1": 0.9865069739235901,
+    "fp": 55,
+    "fn": 479
+   },
+   "exclude (1 only)": {
+    "precision": 0.973553235093198,
+    "recall": 0.9976,
+    "f1": 0.98542994023806,
+    "fp": 271,
+    "fn": 24
+   }
+  }
+ },
+ "benchmark_binary": {
+  "n": 30550,
+  "precision": 0.9327115256495669,
+  "recall": 0.9932600212841434,
+  "f1": 0.9620340147740938,
+  "pr_auc": 0.9963848178823705,
+  "roc_auc": 0.9996616508656768,
+  "fp": 202,
+  "fn": 19
+ }
+}

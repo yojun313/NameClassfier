@@ -1,0 +1,39 @@
+{
+  "names": 4112253,
+  "rule": "Korean under the include policy",
+  "called_korean_by": {
+    "all_three": 133925,
+    "two": 10908,
+    "one": 26266,
+    "none": 3941154
+  },
+  "pairs": {
+    "qwen3_lora vs svm": {
+      "names": 4112253,
+      "same": 4096156,
+      "share_same": 0.9960856007643498,
+      "both_korean": 136203,
+      "only_first": 4901,
+      "only_second": 11196,
+      "neither": 3959953
+    },
+    "qwen3_lora vs charlm": {
+      "names": 4112253,
+      "same": 4082067,
+      "share_same": 0.9926594983333954,
+      "both_korean": 136136,
+      "only_first": 4968,
+      "only_second": 25218,
+      "neither": 3945931
+    },
+    "svm vs charlm": {
+      "names": 4112253,
+      "same": 4084188,
+      "share_same": 0.9931752739921401,
+      "both_korean": 140344,
+      "only_first": 7055,
+      "only_second": 21010,
+      "neither": 3943844
+    }
+  }
+}

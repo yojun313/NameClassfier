@@ -3,15 +3,19 @@
     uv run --group svm python tools/svm/predict.py "David Kim" "Kim Minsoo" "Wei Zhang"
     uv run --group svm python tools/svm/predict.py --file names.txt
 
-The numbers printed are raw SVM margins, one per class; the largest wins. They are not probabilities.
+The default model is results/svm/model/model.joblib, or the model.joblib next to this file in a
+clone of the Hub repo. The numbers printed are raw SVM margins, one per class; the largest wins. They are not probabilities.
 """
 
 import argparse
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
+HERE = Path(__file__).resolve().parent
+HUB_CLONE = (HERE / "svm").is_dir()  # the package sits next to this file on the Hub
+ROOT = HERE if HUB_CLONE else HERE.parents[1]
+sys.path.insert(0, str(ROOT if HUB_CLONE else ROOT / "src"))
+MODEL = ROOT / ("model.joblib" if HUB_CLONE else "results/svm/model/model.joblib")
 import svm  # noqa: E402
 
 
@@ -21,7 +25,7 @@ def main():
     )
     parser.add_argument("names", nargs="*")
     parser.add_argument("--file", type=Path, help="one name per line")
-    parser.add_argument("--model", type=Path, default=ROOT / "runs/svm/model.joblib")
+    parser.add_argument("--model", type=Path, default=MODEL)
     args = parser.parse_args()
     names = list(args.names)
     if args.file:

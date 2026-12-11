@@ -1,13 +1,18 @@
 """Score a trained SVM on the shared test set, the internal test split and the binary benchmark.
 
-    uv run --group svm python tools/svm/evaluate.py --model runs/svm/model.joblib
+    uv run --group svm python tools/svm/evaluate.py --model runs/svm/model/model.joblib
 
-Writes metrics.json and shared_test_errors.csv next to the model (or to --out). Run it once, after
-the model is fixed; the shared test set is not for choosing settings.
+Writes to --out (default: `evaluation/` beside the model folder), in the layout of the Qwen runs:
+
+  <test>-<policy>/   metrics.json, predictions.jsonl, truth.jsonl (see src/evaluation_output.py)
+  summary.json       breakdowns by source and stratum, and the binary benchmark
+
+The SVM has margins, not probabilities, so the binary score of a policy is 1 or 0 from the
+predicted class. Run it once, after the model is fixed; the shared test set is not for choosing
+settings.
 """
 
 import argparse
-import csv
 import json
 import sys
 import time
@@ -18,6 +23,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 import svm  # noqa: E402
+from evaluation_output import write_evaluation  # noqa: E402
 from svm.text import batches, binary, metric  # noqa: E402
 
 
@@ -29,11 +35,12 @@ def projections(y, pred):
     }
 
 
-def score_split(bundle, path, by=()):
+def score_split(bundle, path, out, folder, by=()):
     rows = [r for batch in batches(path) for r in batch]
     start = time.time()
     m = svm.margins(bundle, [r["text"] for r in rows])
     seconds = time.time() - start
+    write_evaluation(out, folder, path, rows, margins=m)
     y = np.array([r["pattern_class"] for r in rows])
     pred = bundle["classifier"].classes_[m.argmax(axis=1)]
     result = {
@@ -50,14 +57,16 @@ def score_split(bundle, path, by=()):
         result[f"by_{field}"] = {
             v: metric(y[values == v], pred[values == v]) for v in sorted(set(values))
         }
-    return result, rows, m, pred
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--model", type=Path, default=ROOT / "runs/svm/model.joblib")
+    parser.add_argument(
+        "--model", type=Path, default=ROOT / "runs/svm/model/model.joblib"
+    )
     parser.add_argument(
         "--data", type=Path, default=ROOT / "datasets/korean-name-patterns"
     )
@@ -67,50 +76,27 @@ def main():
     parser.add_argument(
         "--benchmark", type=Path, default=ROOT / "testsets/binary-benchmark.jsonl"
     )
-    parser.add_argument("--out", type=Path, help="default: the model's folder")
+    parser.add_argument(
+        "--out", type=Path, help="default: evaluation/ beside the model folder"
+    )
     args = parser.parse_args()
-    out = args.out or args.model.parent
+    out = args.out or args.model.resolve().parent.parent / "evaluation"
     out.mkdir(parents=True, exist_ok=True)
     bundle = svm.load(args.model)
 
     metrics = {}
-    shared, rows, m, pred = score_split(bundle, args.test_set, by=("stratum",))
+    shared = score_split(bundle, args.test_set, out, "shared-test", by=("stratum",))
     metrics["shared_test"] = shared
     print(
         f"shared test: macro F1 {shared['all']['macro_f1']:.4f}, {shared['errors']} errors",
         flush=True,
     )
 
-    with (out / "shared_test_errors.csv").open("w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(
-            [
-                "line",
-                "name",
-                "true",
-                "predicted",
-                "margin0",
-                "margin1",
-                "margin2",
-                "stratum",
-            ]
-        )
-        for i, (r, mm, p) in enumerate(zip(rows, m, pred), 1):
-            if p != r["pattern_class"]:
-                writer.writerow(
-                    [
-                        i,
-                        r["text"],
-                        r["pattern_class"],
-                        int(p),
-                        *(f"{v:.4f}" for v in mm),
-                        r.get("stratum"),
-                    ]
-                )
-
     internal = args.data / "test.jsonl"
     if internal.exists():
-        metrics["internal_test"] = score_split(bundle, internal, by=("source",))[0]
+        metrics["internal_test"] = score_split(
+            bundle, internal, out, "internal-test", by=("source",)
+        )
         print(
             f"internal test: macro F1 {metrics['internal_test']['all']['macro_f1']:.4f}",
             flush=True,
@@ -135,7 +121,7 @@ def main():
             flush=True,
         )
 
-    (out / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    (out / "summary.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(f"written to {out}")
 
 

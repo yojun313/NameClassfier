@@ -472,6 +472,10 @@ svm = [
 ]
 web = [
     { name = "fastapi" },
+    { name = "joblib" },
+    { name = "pandas" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -503,6 +507,10 @@ svm = [
 ]
 web = [
     { name = "fastapi", specifier = ">=0.115,<1" },
+    { name = "joblib", specifier = ">=1.3" },
+    { name = "pandas", specifier = ">=2.0" },
+    { name = "scikit-learn", specifier = "==1.9.1" },
+    { name = "scipy", specifier = ">=1.10" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30,<1" },
 ]
 

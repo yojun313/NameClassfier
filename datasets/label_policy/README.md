@@ -18,6 +18,8 @@ Generated and used by `tools/data/three_class_labels.py`. Labels are assigned fr
 | ambiguous_given.json | Spellings used both as Western and as Korean given names (Anna, Ian, etc.). Treated the same as Korean given names |
 | uncertain_given.json | Spellings that appear in the Western sources but could not be confirmed as Western. Rows where they occur with a Korean surname are excluded from training |
 | korean_given.json | Korean given name and syllable dictionary (romanized Hangul names + real Korean sources) |
+| surname_spellings.json | Romanized spellings of each Korean surname, written by hand (한: Han, Hahn). Used by `tools/data/add_korean_coverage.py` |
+| syllable_spellings.json | Common spellings of given-name syllables with weights, written by hand (영: young 55, yeong 25, yung 10, yong 10). Used by the same tool |
 
 ## Surname scope
 
@@ -37,6 +39,7 @@ The surname position is taken from source metadata (`order` for Wikidata and the
 | F3 | Foreign source, Western given name + another given name that is not Korean (Eugene Seng Lee) | 0 |
 | F0 | Any other foreign source row | 0 |
 | A2 | Augmentation: Western given name × eligible surname | 2 |
+| A1 | Augmentation: a Korean name in another spelling or with initials, no Western given name in it (`tools/data/add_korean_coverage.py`) | 1 |
 | X1·X2 | Korean source, Western given name, but the surname is unknown or not eligible | Excluded |
 | X3 | Foreign source outside East Asia, Korean surname + Korean given name (Myung Kim in the US) | Excluded |
 | X4·X5 | Uncertain given-name spelling | Excluded |

@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T16:19:48.232344+00:00",
-  "model_run": "qwen3-lora",
+  "generated_at": "2026-12-10T16:52:47.119481+00:00",
+  "model_run": "qwen3_lora",
   "evaluation_id": "internal-test-exclude",
   "benchmark_path": "results/qwen3_lora/evaluation/internal-test-exclude/truth.jsonl",
-  "benchmark_sha256": "711527f672f592ba748bcfccd29865dc3c28b421f136118320bda05b420b65ef",
-  "predictions_sha256": "6dcd77ee4d6307ade7eeba00a9a084ce8ed7fdc7377464e215a96365a5d5214d",
+  "benchmark_sha256": "ad93c4f17168b5a34c4f561a2231c4f587336418dda6e7b8207914d19f8c6e62",
+  "predictions_sha256": "0b9070b4a87e121076f2742bf91ffa158e120808803948ebec19708a86a05e78",
   "text_field": "text",
   "score_field": "policy_label",
   "threshold": 0.5,
-  "total_rows": 421232,
-  "error_rows": 310,
-  "error_rate": 0.0007359364910548106,
+  "total_rows": 462902,
+  "error_rows": 415,
+  "error_rate": 0.0008965180534972845,
   "confusion_matrix": {
-    "tp": 146749,
-    "tn": 274173,
-    "fp": 203,
-    "fn": 107
+    "tp": 187161,
+    "tn": 275326,
+    "fp": 263,
+    "fn": 152
   },
   "files": {
     "errors.jsonl": {
-      "sha256": "7b7c4ca46b8a6a75e3beb541b4223cb2f65daf92732878ba8b5ba8ff0332481f"
+      "sha256": "4dd3ce974fa5bc8d507863c31bbf101fffbda1db7e192959f8aa1711e04cf9d0"
     },
     "false_negatives.jsonl": {
-      "sha256": "de64586362b42d5d8a308e3c7fe2b579368233cc6c0ce00c454d2ea8b06b3873"
+      "sha256": "e4ec69bebcbda7ebc51dc46ff4476c5feee9850dec5aa88799ea7061861b3afd"
     },
     "false_positives.jsonl": {
-      "sha256": "de41e8a3ffde1a63316fad143746080ae8dc78f6d77c5515e63e0933f231805d"
+      "sha256": "2ada60717e4e065e5f305920974477db8b099178167f554ce30190a62fe8ed59"
     },
     "ERRORS.md": {
-      "sha256": "608abe1675872c7ec392a9644cfbeccafa489585671000acd7203ad08d2fd9ed"
+      "sha256": "ece23c44449b8734c5783d6f835d7dfdfb32a6d582d258bc4cb9049968884104"
     }
   }
 }

@@ -1,4 +1,7 @@
-"""Classify names with a trained model (results/charlm/model.pkl, produced by `run_experiment.py final`).
+"""Classify names with the trained character n-gram LM.
+
+In the repository the default model is results/charlm/model/model.pkl (see `run_experiment.py final`);
+in a clone of the Hub repo it is the model.pkl next to this file.
 
 python tools/charlm/predict.py "Isaac Jang" "Jihoon Kim" "Wei Zhang"
 python tools/charlm/predict.py --words "Vladimir Park"     # also show the per-word scores
@@ -9,8 +12,11 @@ import pickle
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
+HERE = Path(__file__).resolve().parent
+HUB_CLONE = (HERE / "charlm").is_dir()  # the package sits next to this file on the Hub
+ROOT = HERE if HUB_CLONE else HERE.parents[1]
+sys.path.insert(0, str(ROOT if HUB_CLONE else ROOT / "src"))
+MODEL = ROOT / ("model.pkl" if HUB_CLONE else "results/charlm/model/model.pkl")
 from charlm.normalize import normalize  # noqa: E402
 
 CLASSES = ["0 non-Korean", "1 Korean", "2 Western given + Korean surname"]
@@ -18,7 +24,7 @@ CLASSES = ["0 non-Korean", "1 Korean", "2 Western given + Korean surname"]
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="+")
-    ap.add_argument("--model", type=Path, default=ROOT / "results/charlm/model.pkl")
+    ap.add_argument("--model", type=Path, default=MODEL)
     ap.add_argument(
         "--words",
         action="store_true",

@@ -1,23 +1,21 @@
-# Final model: training record and evaluation results
+# Qwen3-0.6B-Base + LoRA: training record and evaluation results
 
-The released model: Qwen3-0.6B-Base + LoRA (rank 16) + 3-class head, trained on `korean-name-patterns`.
+LoRA (rank 16) and a 3-class head on Qwen3-0.6B-Base, trained on `korean-name-patterns`.
+Hub: https://huggingface.co/yojun313/korean-name-pattern-classification/tree/main/qwen3_lora
 
 | File | Content |
 |---|---|
-| `config.json` | training settings |
-| `run.json` | timeline of training and evaluation, with the commands as they were run |
-| `environment.json` | hardware and package versions |
+| `dataset.json` | files and hashes of the dataset splits and the shared test set this model was trained and scored on |
 | `training_metrics.json` | final training and validation metrics |
-| `dataset.json`, `dataset_manifest.json` | the dataset files and hashes the run was trained on |
-| `model/final/` | LoRA adapter, classification head and tokenizer (not in Git; published on the Hub) |
-| `model/trainer_state.json` | per-step training log |
-| `evaluation/REPORT.md` | evaluation report |
-| `evaluation/<id>/` | metrics, error lists and summaries of one evaluation |
+| `environment.json` | hardware and package versions |
+| `model/trainer_state.json` | per-step training log (not in Git) |
+| `model/` | `final/`: LoRA adapter, classification head and tokenizer (not in Git; published on the Hub) |
+| `evaluation/REPORT.md` | evaluation report, written by `tools/evaluation_report.py` |
+| `evaluation/<test>-<policy>/` | `metrics.json` and the error lists of one evaluation |
+| `evaluation/pcss/summary.json` | run over all PCSS author names: class counts, speed, agreement with the scores PCSS uses now |
 
-Evaluation IDs: `shared-test-*` is the shared test set, `internal-test-*` is the internal
-test split. The suffix is the binary policy: `incl` scores P(1) + P(2), `excl` scores P(1).
-
-`run.json` records commands from the experiment manager that was used during development. That
-script and the per-run source snapshot it refers to (`source/`) are not part of this release; the
-equivalent direct commands are in the top-level README. Per-name predictions and logs are kept
-locally and are not in Git.
+`<test>` is `shared-test` (the shared test set) or `internal-test` (the internal test split).
+`<policy>` is the binary rule: `include` counts classes 1 and 2 as Korean, `exclude` counts class 1
+only. The folder layout and the fields of `metrics.json` are the same for all three methods.
+Per-name predictions (`predictions.jsonl`, `truth.jsonl`, and every per-name file of the PCSS run)
+are kept locally and are not in Git.

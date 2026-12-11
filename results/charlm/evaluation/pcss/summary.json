@@ -1,0 +1,90 @@
+{
+  "method": "charlm",
+  "names": 4112253,
+  "source": "PCSS author names (pcss.name_class3), Grok scores from pcss.llm_names",
+  "speed": {
+    "hardware": "CPU (x86_64), 32 cores",
+    "wall_seconds": 1215.9,
+    "inference_seconds": 1214.2,
+    "names_per_second": 3387
+  },
+  "predicted_class": {
+    "0": {
+      "names": 3951288,
+      "share": 0.9608572235219963
+    },
+    "1": {
+      "names": 141480,
+      "share": 0.03440449797227943
+    },
+    "2": {
+      "names": 19485,
+      "share": 0.0047382785057242345
+    }
+  },
+  "korean_include": 161354,
+  "korean_exclude": 141185,
+  "grok": {
+    "rule": "Grok says Korean when its score is >= 0.5; first = Grok, second = this model",
+    "names_without_score": 3495745,
+    "include": {
+      "names": 616508,
+      "same": 608796,
+      "share_same": 0.9874908354798315,
+      "both_korean": 26303,
+      "only_first": 832,
+      "only_second": 6880,
+      "neither": 582493
+    },
+    "exclude": {
+      "names": 616508,
+      "same": 609387,
+      "share_same": 0.9884494605098393,
+      "both_korean": 24415,
+      "only_first": 2720,
+      "only_second": 4401,
+      "neither": 584972
+    },
+    "by_grok_score": {
+      "0": {
+        "names": 574465,
+        "called_korean_include": 3191
+      },
+      "0.05-0.45": {
+        "names": 14908,
+        "called_korean_include": 3689
+      },
+      "0.5-0.65": {
+        "names": 1822,
+        "called_korean_include": 1210
+      },
+      "0.85-0.98": {
+        "names": 7836,
+        "called_korean_include": 7628
+      },
+      "1": {
+        "names": 17477,
+        "called_korean_include": 17465
+      }
+    },
+    "only_model_by_class": {
+      "0": 55,
+      "1": 4439,
+      "2": 2386
+    }
+  },
+  "first_release": {
+    "rule": "include policy; first = the first released Qwen model, second = this model",
+    "names": 4112253,
+    "same": 4077694,
+    "share_same": 0.9915960909992649,
+    "both_korean": 130543,
+    "only_first": 3748,
+    "only_second": 30811,
+    "neither": 3947151
+  },
+  "names_without_grok_score": {
+    "names": 3495745,
+    "korean_include": 128171
+  }
+}

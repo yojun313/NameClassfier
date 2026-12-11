@@ -11,7 +11,7 @@ Steps:
   4. training matrix: role vector + six scaled scores from the model that did not see the row
   5. LinearSVC(C=1, class_weight="balanced"), checked on validation, saved as model.joblib
 
-Everything is written to --out (default runs/svm/). The training matrix needs about 3.5 GB of disk.
+Everything is written to --out (default runs/svm/model/). The training matrix needs about 3.5 GB of disk.
 The settings are the ones fixed before the shared test set was scored; do not tune them on it.
 """
 
@@ -327,7 +327,7 @@ def main():
         default=ROOT / "testsets/shared-test-set/test.jsonl",
         help="names that must not appear in train",
     )
-    parser.add_argument("--out", type=Path, default=ROOT / "runs/svm")
+    parser.add_argument("--out", type=Path, default=ROOT / "runs/svm/model")
     parser.add_argument(
         "--keep-cache",
         action="store_true",

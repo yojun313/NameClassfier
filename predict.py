@@ -30,8 +30,13 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-HUB_REPO = "yojun313/korean-name-pattern-qwen3-0.6b"
-LOCAL_DIR = Path(__file__).resolve().parent / "models" / HUB_REPO.split("/")[1]
+HUB_REPO = "yojun313/korean-name-pattern-classification"
+HUB_SUBFOLDER = (
+    "qwen3_lora"  # the Hub repo holds the three methods of the project, one per folder
+)
+LOCAL_DIR = (
+    Path(__file__).resolve().parent / "models" / HUB_REPO.split("/")[1] / HUB_SUBFOLDER
+)
 LABELS = ["non-Korean", "Korean", "Western given + Korean surname"]
 MAX_TOKENS = 64
 
@@ -59,16 +64,32 @@ class NameClassifier:
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         dtype = (
             torch.bfloat16
-            if self.device == "cuda" and torch.cuda.is_bf16_supported()
+            if str(self.device).startswith("cuda") and torch.cuda.is_bf16_supported()
             else torch.float32
         )
-        self.tokenizer = AutoTokenizer.from_pretrained(source)
+        where = {"subfolder": HUB_SUBFOLDER} if source == HUB_REPO else {}
+        self.tokenizer = AutoTokenizer.from_pretrained(source, **where)
         self.tokenizer.padding_side = (
             "right"  # the classifier reads the last non-padding token
         )
-        self.model = AutoModelForSequenceClassification.from_pretrained(
-            source, dtype=dtype
-        )
+        if (Path(source) / "adapter_config.json").is_file():
+            # A training output folder (LoRA adapter, not merged): load the base model with
+            # three classes first, then the adapter.
+            from peft import PeftModel
+
+            run = json.loads((Path(source) / "run_config.json").read_text())
+            base = AutoModelForSequenceClassification.from_pretrained(
+                run["base_model"],
+                revision=run["base_revision"],
+                num_labels=3,
+                dtype=dtype,
+                pad_token_id=self.tokenizer.pad_token_id,
+            )
+            self.model = PeftModel.from_pretrained(base, source)
+        else:
+            self.model = AutoModelForSequenceClassification.from_pretrained(
+                source, dtype=dtype, **where
+            )
         self.model.to(self.device).eval()
 
     @torch.inference_mode()

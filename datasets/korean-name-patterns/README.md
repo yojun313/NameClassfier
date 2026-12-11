@@ -12,14 +12,15 @@ Prediction target: three-class classification of the Korean naming and romanizat
 - Label policy: `datasets/label_policy`. Labels were assigned from the source class and dictionary rules. No model was used.
 - Build tool: `tools/data/three_class_labels.py`. The recipe is `recipe.json`.
 - Label validation results and method: [VALIDATION.md](VALIDATION.md)
+- Revision on 2026-12-10: 492,081 rows were added for Korean-name spellings the base data lacked (older romanizations, rare surname spellings, initials). The totals in the table above include them; the per-source and per-rule tables further down describe the data before this revision. See [Korean spelling coverage](#korean-spelling-coverage).
 - Two revisions on 2026-12-04: 28,822 class 2 rows with the surname first were removed, and 62,365 rows were taken out of the test split to create the three-class shared test set `testsets/shared-test-set`. All figures below are after both revisions. Details are in [Word order of class 2](#word-order-of-class-2), [Shared test set](#shared-test-set) and [Revision history](#revision-history).
 
 | split | Total | Class 0 | Class 1 | Class 2 |
 |---|---:|---:|---:|---:|
-| train | 3,883,091 | 2,210,152 | 1,543,719 | 129,220 |
-| validation | 484,344 | 276,787 | 191,939 | 15,618 |
-| test | 421,232 | 266,844 | 146,856 | 7,532 |
-| Total | 4,788,667 | 2,753,783 | 1,882,514 | 152,370 |
+| train | 4,283,816 | 2,210,152 | 1,936,069 | 137,595 |
+| validation | 534,030 | 276,787 | 240,653 | 16,590 |
+| test | 462,902 | 266,844 | 187,313 | 8,745 |
+| Total | 5,280,748 | 2,753,783 | 2,364,035 | 162,930 |
 
 ## How the data is composed
 
@@ -151,6 +152,53 @@ Both are "Korean surname spelling + Western word", so the string alone cannot te
 - Class 0 and class 1 were not changed. If the given-name part is Korean, as in `Kim Minsoo`, the name is class 1 regardless of word order.
 - As a result, overseas Korean spellings with the surname first, such as `Lee Vicki`, are not a training target.
 
+## Korean spelling coverage
+
+The base class-1 rows spell every synthetic Korean name by the Revised Romanization only
+(`Gwangsu Go`), with at most two spellings per surname, and contain no initials. A model trained on
+them was run on 4.1 million DBLP author names and compared with older scores from an external
+LLM. Reading the disagreements showed three gaps:
+
+- surname spellings the data never used: Hahn, Koh, Yim, Rhim, Bahk, Pahk, Namkoong, Joe, Shon, Choy
+- given names in older or personal spellings: Younghwan, Minsoo, Sungkee, Hung Soon, Kwang Moo
+- initials: S. W. Park, C. S. Kim
+
+`tools/data/add_korean_coverage.py` adds rows for these. All of them have `coverage_style`.
+
+| `coverage_style` | Class | Rows | What it is | Examples |
+|---|---:|---:|---|---|
+| `respelled` | 1 | 357,452 | an existing Korean name with a new surname and given-name spelling; same name group and split as the name it comes from | Kwangsoo Koh, Young Hwan Kim, Hahn Sang-Ik |
+| `rare_surname` | 1 | 64,069 | a new name composed for a surname spelling that had fewer than 600 rows | Jongseo Jekal, Deok-Ku Namgoong |
+| `initials` | 1 | 60,000 | given name reduced to initials | S. W. Park, H.-J. Pyun, Sang H. Hwang |
+| `western_given` | 2 | 10,560 | Western given name + a surname spelling that is new and distinctly Korean | Mackenzie Namkoong, Trent Lym |
+
+How the rows are made:
+
+- Spellings come from two tables in `datasets/label_policy`: `surname_spellings.json`
+  (114 Korean surnames, 379 spellings, including two-syllable surnames such as 남궁 and 제갈) and
+  `syllable_spellings.json` (common spellings of given-name syllables: 영 as Young, Yeong or Yung).
+  A surname spelling is drawn in proportion to how many real Korean people in the sources use it,
+  so most rows pair a common surname with a new given-name spelling.
+- The given name is written joined, hyphenated, as separate syllables or in camel case, and three
+  rows in four put the given name first.
+- Initials are added only for a surname spelling whose Korean share in the label policy is at
+  least 0.5, or that does not occur on class-0 names. A single initial (`S. Kim`) needs a share of
+  0.9. `K. Koh` and `W. Hahn` are therefore not added.
+- A one-syllable given name is not combined with a surname spelling shared with other naming
+  cultures (`Yi Hong`, `Dong Jin`).
+- A row is dropped if any word of it is in the Western given-name dictionary (`Jean Kim` stays
+  class 2), if its text already exists, or if it matches a row of another class, a shared-test row
+  or a binary-benchmark name when case, punctuation and word order are ignored.
+- Names in the shared test set and their held-out spellings are never used, so the shared test set
+  still shares no name and no name group with train or validation.
+
+Western given names with a surname such as Koh, Hahn, Yim or Soh (`Andrew Koh`) are left as they
+were. These surnames are also Singaporean, German or Cantonese, and the name alone does not decide.
+
+Counts by split, the skipped rows and the surname spellings used for each style are in
+`coverage_report.json`. Running the tool again removes the rows it added before and writes them
+anew, so the result is the same however often it runs.
+
 ## Shared test set
 
 `testsets/shared-test-set/test.jsonl` is the three-class shared test set taken out of the test split of this version. It has 10,000 rows per class, 30,000 rows in total.
@@ -226,6 +274,10 @@ Main fields:
 - `source_pattern_score`: binary source label of the base version. It is not the training label.
 
 ## Revision history
+
+### 2026-12-10: Korean spelling coverage
+
+492,081 rows added by `tools/data/add_korean_coverage.py`; the dataset went from 4,788,667 to 5,280,748 rows. See [Korean spelling coverage](#korean-spelling-coverage).
 
 ### 2026-12-04: removal of surname-first rows from class 2
 

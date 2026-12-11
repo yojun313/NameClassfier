@@ -30,7 +30,8 @@
     "X2_korean_source_western_given_overlapping_surname": 26,
     "X3_foreign_source_korean_pattern_outside_east_asia": 2429,
     "X4_korean_source_uncertain_given": 130,
-    "X5_foreign_source_korean_surname_uncertain_given": 410
+    "X5_foreign_source_korean_surname_uncertain_given": 410,
+    "A1_synthetic_korean_spelling": 481521
   },
   "excluded": {
     "X4_korean_source_uncertain_given": 130,
@@ -49,56 +50,59 @@
   "split_method": "base rows keep the base connected-component split; augmentation rows split by Western given name",
   "splits": {
     "train": {
-      "rows": 3883091,
+      "rows": 4283816,
       "labels": {
         "0": 2210152,
-        "1": 1543719,
-        "2": 129220
+        "1": 1936069,
+        "2": 137595
       },
       "sources": {
         "wikidata": 218519,
         "sports_foreign": 85645,
         "nvidia_foreign": 1928635,
         "nvidia_korean": 1524288,
-        "aug_western_given_korean_surname": 126004
+        "aug_western_given_korean_surname": 134379,
+        "aug_korean_coverage": 392350
       },
-      "sha256": "02469ec9fb0dc2c9ac6a969dd4fcb83792666df8a33e607f1cacc156a532bbbd"
+      "sha256": "0b67517fbd15edb5f9e9d2cd312e091b425cbdd1e74e9338a1727883f98eb95d"
     },
     "validation": {
-      "rows": 484344,
+      "rows": 534030,
       "labels": {
         "0": 276787,
-        "1": 191939,
-        "2": 15618
+        "1": 240653,
+        "2": 16590
       },
       "sources": {
         "wikidata": 27735,
         "sports_foreign": 10633,
         "nvidia_foreign": 241367,
         "nvidia_korean": 189398,
-        "aug_western_given_korean_surname": 15211
+        "aug_western_given_korean_surname": 16183,
+        "aug_korean_coverage": 48714
       },
-      "sha256": "88b2dabc039882310276cc0d7a61364f351cc7b508e7e1130110fcb678781a7a"
+      "sha256": "200fe322daab06e2ca7fb03f1f6a579ccfb7876652a8d393d4feb02055502ac5"
     },
     "test": {
-      "rows": 421232,
+      "rows": 462902,
       "labels": {
         "0": 266844,
-        "1": 146856,
-        "2": 7532
+        "1": 187313,
+        "2": 8745
       },
       "sources": {
         "wikidata": 22720,
         "sports_foreign": 9319,
         "nvidia_foreign": 236130,
         "nvidia_korean": 145752,
-        "aug_western_given_korean_surname": 7311
+        "aug_western_given_korean_surname": 8524,
+        "aug_korean_coverage": 40457
       },
-      "sha256": "83cf4cb6f0941ac22494cb962988a93d002029e176b4fee81ca7f08698c03af3"
+      "sha256": "08df09de998ddbf157aa149d5a049fce5247ddbd8d66f5e32b22a5860254a6aa"
     }
   },
-  "merged_rows": 4788667,
-  "merged_sha256": "b8dc193faa7e2cbcd4548b3ebcf888c717186bf1dd5a347d86cdc30fc3d60cc4",
+  "merged_rows": 5280748,
+  "merged_sha256": "cbe3b31fef17145b48b539acfb1b0d8c65df7aa6fe2558a148649745cdbe55dc",
   "class2_order": "given_first",
   "revisions": [
     {
@@ -126,6 +130,39 @@
         "text_field": "text",
         "label_field": "pattern_class"
       }
+    },
+    {
+      "at": "2026-12-10T08:20:22.144338+00:00",
+      "tool": "tools/data/add_korean_coverage.py",
+      "change": "added Korean-name spellings the base data lacked: older and personal romanizations, rare surname spellings, initials",
+      "added": {
+        "initials": {
+          "rows": 60000,
+          "train": 48009,
+          "validation": 5935,
+          "test": 6056
+        },
+        "rare_surname": {
+          "rows": 64069,
+          "train": 51353,
+          "validation": 6397,
+          "test": 6319
+        },
+        "respelled": {
+          "rows": 357452,
+          "train": 292988,
+          "validation": 36382,
+          "test": 28082
+        },
+        "western_given": {
+          "rows": 10560,
+          "train": 8375,
+          "validation": 972,
+          "test": 1213
+        }
+      },
+      "previous_merged_rows": 4788667,
+      "report": "coverage_report.json"
     }
   ],
   "benchmarks": [
